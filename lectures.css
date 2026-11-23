@@ -181,3 +181,11 @@ html[data-theme=dark] .lecture-page {
 }
 .lab-source{margin-top:10px;font-size:.84rem;color:var(--muted)}
 .lab-source summary{cursor:pointer}
+.wiki-article .lab-layout.playback-only {grid-template-columns:minmax(0,1fr)}
+.lab-drawing .parcel-fold {fill:none;stroke:var(--paper);stroke-width:2}
+.lab-drawing .queue-wait {fill:var(--wash);stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2}
+.lab-drawing .npv-a,.lab-drawing .npv-b,.lab-drawing .ci-miss {fill:none;stroke:var(--plot)}
+.lab-drawing .npv-b,.lab-drawing .ci-miss {stroke:var(--point);stroke-dasharray:6 3}
+.lecture-photo {margin:18px 0;max-width:36rem}
+.lecture-photo img {display:block;width:auto;max-width:100%;height:auto;border-radius:12px}
+.lecture-photo figcaption {margin-top:8px;font-size:.9rem;line-height:1.65;color:var(--muted)}

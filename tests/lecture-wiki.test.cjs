@@ -45,3 +45,31 @@ test('실험의 기준값, 경계값과 교육용 가정',async()=>{
   assert.match(l.schedule.frame({dependency:'두 작업 동시 시작',days:3},4).caption,/4일/);
   assert.match(l.balance.frame({layout:'U자 배치'},3).caption,/100%/);
 });
+
+test('사건 순서, 투자안 순위, DSM 행과 열을 독립 기준과 대조',async()=>{
+  const {processVisuals:v}=await import('../lecture-process-visuals.js');
+  assert.match(v.airportQueue.frame({service:4},2).caption,/3분.*2명/);
+  assert.match(v.airportQueue.frame({service:4},5).caption,/12분.*2.67분/);
+  assert.match(v.airportQueue.frame({service:2},5).caption,/6분.*0.67분/);
+  assert.match(v.projectNPV.frame({rate:5},7).caption,/14.29만원.*15.73만원.*B의/);
+  assert.match(v.projectNPV.frame({rate:10},7).caption,/9.09만원.*-2.63만원.*A의/);
+  assert.match(v.projectNPV.frame({rate:25},7).caption,/두 안 모두 순현가가 음수/);
+  assert.match(v.dsm.frame({task:'D',reading:'행으로 읽기 (받음)'},2).caption,/E, F, L에서 정보를 받/);
+  assert.match(v.dsm.frame({task:'B',reading:'열로 읽기 (보냄)'},2).caption,/C, F, G, J, K에 정보를 보/);
+  assert.match(v.dsm.frame({task:'B',reading:'행으로 읽기 (받음)'},2).caption,/표시가 없/);
+});
+test('사진과 시각화가 주제 안의 지정한 원본 쪽에 배치됨',async()=>{
+  const {buildSections}=await import('../lecture-wiki.js');
+  for(const id of Object.keys(data)){
+    for(const topic of buildSections(id,data,goals[id])){
+      for(const p of [topic.labPage,topic.photo?.page].filter(Number.isInteger)){
+        assert.ok(topic.start<=p && p<=topic.end);
+      }
+      if(topic.photo){
+        assert.ok(topic.photo.alt && topic.photo.caption && !topic.lab);
+        const photo=fs.readFileSync(path.join(root,id,topic.photo.file));
+        assert.equal(photo.readUInt16BE(0),0xffd8);
+      }
+    }
+  }
+});

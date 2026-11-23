@@ -125,7 +125,9 @@
         "related": [
           "ie02/value-chain",
           "ie07/order"
-        ]
+        ],
+        "lab": "supplyFlow",
+        "labPage": 25
       },
       {
         "slug": "prediction",
@@ -485,7 +487,9 @@
         "related": [
           "ie03/model",
           "ie03/furniture"
-        ]
+        ],
+        "lab": "airportQueue",
+        "labPage": 43
       },
       {
         "slug": "furniture",
@@ -522,7 +526,9 @@
         "related": [
           "ie03/inference",
           "ie03/furniture"
-        ]
+        ],
+        "lab": "confidence",
+        "labPage": 49
       },
       {
         "slug": "reflection",
@@ -609,7 +615,9 @@
         "related": [
           "ie04/discount",
           "ie02/decision-tree"
-        ]
+        ],
+        "lab": "projectNPV",
+        "labPage": 16
       },
       {
         "slug": "returns",
@@ -718,7 +726,15 @@
         "related": [
           "ie05/anthropometry",
           "ie05/moment"
-        ]
+        ],
+        "photo": {
+          "page": 16,
+          "file": "overhead-work.jpg",
+          "width": 342,
+          "height": 255,
+          "alt": "차체 옆에서 한 손을 어깨보다 높이 들어 작업하는 모습",
+          "caption": "손이 닿는 곳과 어깨의 높이를 비교해 보세요. 부품을 낮추면 팔을 들어 버티는 자세가 달라집니다."
+        }
       },
       {
         "slug": "moment",
@@ -957,7 +973,9 @@
         "related": [
           "ie07/cell",
           "ie06/schedule"
-        ]
+        ],
+        "lab": "dsm",
+        "labPage": 36
       },
       {
         "slug": "platform",
@@ -1109,7 +1127,15 @@
         "related": [
           "ie07/production-types",
           "ie07/cell"
-        ]
+        ],
+        "photo": {
+          "page": 29,
+          "file": "fms-floor.jpg",
+          "width": 320,
+          "height": 256,
+          "alt": "가공 설비 사이의 통로를 지나는 운반 차량",
+          "caption": "가공 설비 사이로 난 통로를 따라 운반차가 자재를 옮깁니다. 설비 배치에는 작업장과 작업장을 잇는 길도 포함됩니다."
+        }
       },
       {
         "slug": "fms-layout",
@@ -1118,7 +1144,9 @@
         "related": [
           "ie07/fms",
           "ie04/alternatives"
-        ]
+        ],
+        "lab": "transportRoutes",
+        "labPage": 35
       },
       {
         "slug": "line-balance",

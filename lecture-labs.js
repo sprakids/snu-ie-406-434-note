@@ -1,5 +1,6 @@
 // The drawings interpolate between model states. Controls stay mounted while the SVG changes.
 import {number,limit,lerp,ease,line,dot,rect,label,path,slider,field,state} from './lecture-drawing.js';
+import {processVisuals} from './lecture-process-visuals.js';
 import {wikiLabs} from './lecture-wiki-labs.js';
 
 const feedback = {
@@ -122,7 +123,7 @@ const commute={
     return state(d,[`수업 시작 시각을 기준으로 정합니다. 오늘의 출발은 ${time(departure)}입니다.`,`${mode}의 예상 소요시간은 ${minutes}분입니다. 출발 시각에 이 시간을 더해 보세요.`,`이동 중입니다. 목표 시각까지 남은 시간과 전체 소요시간을 비교하세요.`,`${time(arrival)} 도착, ${delta===0?'정각입니다':delta>0?delta+'분 늦습니다':-delta+'분 일찍 도착합니다'}. 슬라이드에서는 택시의 예상 비용 10,000원과 실제 비용 12,000원도 대조합니다.`][Math.floor(t)]);
   }
 };
-export const labs = {commute,feedback,decision,juice,discount,arm,diffusion,matrix,...wikiLabs};
+export const labs = {commute,feedback,decision,juice,discount,arm,diffusion,matrix,...wikiLabs,...processVisuals};
 export const labPages = {
   ie01:['feedback',10,[9,10,11]], ie02:['decision',17,[16,17]], ie03:['juice',13,[13,14,15,16,17,18,19,20,21,22,23]],
   ie04:['discount',13,[8,9,10,11,12,13,15]], ie05:['arm',20,[19,20,23]], ie06:['diffusion',14,[13,14]],ie07:['matrix',26,[24,25,26,27]]
@@ -130,7 +131,7 @@ export const labPages = {
 
 export function mountLab(host,key) {
   const lab=labs[key], values=Object.create(null), reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  host.innerHTML=`<div class="lab-heading"><h2>${lab.title}</h2><p>${lab.prompt}</p></div><div class="lab-layout"><div class="lab-drawing"><svg viewBox="0 0 520 236" role="img" aria-label="${lab.title}"></svg><p class="lab-caption"></p></div><div class="lab-controls"></div></div><div class="lab-transport"><button type="button" data-play>재생</button><button type="button" data-back>이전 단계</button><input type="range" min="0" max="${lab.steps}" value="0" step="1" aria-label="애니메이션 단계"><button type="button" data-next>다음 단계</button><output></output></div><details class="lab-source"><summary>실험 조건과 출처</summary><small>${lab.origin}</small></details>`;
+  host.innerHTML=`<div class="lab-heading"><h2>${lab.title}</h2><p>${lab.prompt}</p></div><div class="lab-layout${lab.controls.length?'':' playback-only'}"><div class="lab-drawing"><svg viewBox="0 0 520 236" role="img" aria-label="${lab.title}"></svg><p class="lab-caption"></p></div>${lab.controls.length?'<div class="lab-controls"></div>':''}</div><div class="lab-transport"><button type="button" data-play>재생</button><button type="button" data-back>이전 단계</button><input type="range" min="0" max="${lab.steps}" value="0" step="1" aria-label="애니메이션 단계"><button type="button" data-next>다음 단계</button><output></output></div><details class="lab-source"><summary>실험 조건과 출처</summary><small>${lab.origin}</small></details>`;
   const controls=host.querySelector('.lab-controls'), svg=host.querySelector('svg'), msg=host.querySelector('.lab-caption'), transport=host.querySelector('.lab-transport'),seek=transport.querySelector('input'), play=transport.querySelector('[data-play]'),back=transport.querySelector('[data-back]'),next=transport.querySelector('[data-next]'),counter=transport.querySelector('output');
   let position=0,frameId=0,playing=false;
   const draw=()=>{
