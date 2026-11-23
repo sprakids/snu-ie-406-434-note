@@ -1,0 +1,108 @@
+.lecture-page {
+  --paper:#fff; --panel:#f5f7fb; --ink:#1d2836; --muted:#506077; --accent:#19398a; --edge:#d2dbe6;
+  --wash:#e0e9fb; --plot:#31569a; --point:#b85018; --second:#357b65; --bad:#a33438;
+  background:var(--paper); color:var(--ink);
+}
+html[data-theme=dark] .lecture-page {
+  --paper:#202123; --panel:#2b2c2e; --ink:#f3efe5; --muted:#c1bbaf; --accent:#f2cd69; --edge:#56544e;
+  --wash:#464035; --plot:#e7c26b; --point:#ff976b; --second:#87d8bf; --bad:#ff9390;
+}
+.lecture-main {width:min(1160px,100%);box-sizing:border-box;margin:0 auto;padding:clamp(19px,4vw,54px) clamp(16px,4vw,44px) 32px}
+.lecture-main *, .lecture-main *::before, .lecture-main *::after {box-sizing:border-box}
+.lecture-main h1,.lecture-main h2,.lecture-main h3,.lecture-intro p,.lesson-heading p,.lab-heading p {margin:0}
+.lecture-main h1,.lecture-main h2,.lecture-main h3 {color:var(--ink);line-height:1.4;letter-spacing:-.035em;word-break:keep-all}
+.lecture-main h1 {font-size:clamp(1.7rem,4.2vw,2.65rem)}
+.lecture-main h2 {font-size:clamp(1.21rem,2.6vw,1.56rem)}
+.lecture-main h3 {font-size:1.07rem}
+.lecture-main a {color:var(--accent);text-underline-offset:.2em}
+.lecture-intro>p,.lab-heading>p,.course-card>p,.lecture-main small {color:var(--muted)}
+.lecture-intro>p {margin-top:.75rem;line-height:1.75}
+.lecture-main .lecture-kicker {color:var(--accent);font-size:.82rem;font-weight:700;margin:0 0 .42rem;letter-spacing:.025em}
+.course-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:30px 0}
+.course-card,.lesson-lab,.lesson-reflect,.book-note,.slide-preview,.formula-card {border:1px solid var(--edge);border-radius:22px;corner-shape:squircle;background:var(--paper)}
+.course-card {padding:clamp(18px,3vw,30px);display:flex;align-items:flex-start;flex-direction:column}
+.course-card h2 a {color:var(--ink);text-decoration:none}
+.course-card>p {line-height:1.7;margin:.65rem 0}
+.course-card .course-progress {font-size:.81rem;margin:auto 0 12px;padding-top:12px}
+.lecture-actions,.reader-bottom,.reader-nav,.lab-transport {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.lecture-main .lesson-button,.lab-transport button {border:1px solid var(--edge);border-radius:12px;corner-shape:squircle;padding:8px 12px;background:var(--panel);color:var(--accent);text-decoration:none;font:inherit;font-size:.87rem;font-weight:bold;line-height:1.55;cursor:pointer;min-height:40px}
+.lecture-main .lesson-button.strong,.lab-transport [data-play] {background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.lecture-main .lesson-button:hover,.lab-transport button:hover {border-color:var(--accent)}
+.lecture-main .lesson-button.off,.lab-transport button:disabled {opacity:.52;cursor:default}
+.lecture-main :is(button,a,input,select,textarea,summary):focus-visible {outline:3px solid var(--plot);outline-offset:3px}
+.part-link {font-size:.85rem;margin-top:12px}
+.reader-nav,.reader-bottom {justify-content:space-between}
+.reader-nav {border-bottom:1px solid var(--edge);padding-bottom:14px;margin-bottom:22px}
+.reader-nav a,.reader-nav label,.slide-preview figcaption,.book-note a {font-size:.88rem;font-weight:650}
+.reader-nav label {display:flex;gap:10px;align-items:center;max-width:100%;color:var(--muted)}
+.lecture-main select,.lecture-main textarea,.lab-controls input[type=number] {background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:10px;font:inherit;padding:7px 10px}
+.reader-nav select {max-width:min(60vw,380px)}
+.lesson-heading {margin-bottom:24px}
+.reader-columns {display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,38px);align-items:start;margin:25px 0}
+.lesson-copy,.course-card,.lab-drawing,.lab-controls {min-width:0}
+.lesson-copy p,.lesson-reflect p,.lesson-reflect label {line-height:1.85;overflow-wrap:anywhere}
+.lesson-copy>p {margin:.55rem 0 1.1rem}
+.book-note,.formula-card {background:var(--panel);padding:16px 19px;border-radius:15px}
+.book-note p,.formula-card p {margin:.55rem 0;font-size:.94rem}
+.lesson-model {margin-top:18px}
+.formula-card {margin-top:8px}
+.lecture-main .formula {font-family:ui-monospace,monospace;color:var(--accent);font-size:1.04rem;white-space:pre-line;line-height:1.7}
+.formula-check b {margin-right:4px}
+.slide-preview {margin:0;padding:7px;overflow:hidden;align-self:start}
+.slide-preview img {width:100%;height:auto;display:block;border-radius:14px;background:#fff}
+.slide-preview figcaption {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:9px;color:var(--muted)}
+.lesson-reflect,.lesson-lab {padding:clamp(16px,2.6vw,28px);background:var(--panel)}
+.lesson-reflect label,.lesson-reflect small,.lesson-lab small {display:block;margin:9px 0}
+.lesson-reflect textarea {width:100%;resize:vertical;min-height:80px}
+.lesson-reflect summary {cursor:pointer;font-weight:bold;color:var(--accent);padding:.6rem 0}
+.reader-bottom {margin:18px 0 32px}
+.lesson-lab {scroll-margin-top:12px}
+.lab-heading>p {line-height:1.75;margin-top:.4rem}
+.lab-layout {display:grid;grid-template-columns:minmax(0,2fr) minmax(175px,1fr);gap:clamp(14px,2vw,26px);align-items:center;margin:18px 0}
+.lab-drawing {border:1px solid var(--edge);background:var(--paper);border-radius:15px;overflow:hidden}
+.lab-drawing svg {display:block;width:100%;height:auto;max-height:300px}
+.lab-drawing text {font-family:inherit;fill:var(--ink);font-weight:600}
+.lab-drawing .axis,.lab-drawing .guide-a,.lab-drawing .guide-b {fill:none;stroke:var(--edge)}
+.lab-drawing .guide-a {stroke:var(--plot)} .lab-drawing .guide-b {stroke:var(--second)}
+.lab-drawing .region,.lab-drawing .soft {fill:var(--wash)}
+.lab-drawing .mark {fill:var(--point)} .lab-drawing .ink {fill:var(--plot)}
+.lab-drawing .warn {fill:var(--bad)} .lab-drawing .track {fill:var(--edge)} .lab-drawing .bars {fill:var(--second)}
+.lab-caption {padding:12px 16px;border-top:1px solid var(--edge);line-height:1.65;font-size:.92rem;margin:0;min-height:4.4em}
+.lab-controls {display:grid;gap:16px}
+.lab-control {display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;font-size:.9rem;font-weight:650}
+.lab-control span {color:var(--accent);white-space:nowrap}
+.lab-control input[type=number] {width:4.1em;text-align:center;padding:5px 2px;font-size:16px}
+.lab-controls output {color:var(--accent)}
+.lab-controls input[type=range],.lab-controls select {grid-column:1/-1;width:100%}
+.lecture-main input[type=range] {accent-color:var(--accent);min-height:32px;cursor:pointer}
+.lab-transport {padding-top:14px;border-top:1px solid var(--edge)}
+.lab-transport input {flex:1;min-width:60px;max-width:260px}
+.lab-transport output {font-variant-numeric:tabular-nums;font-size:.84rem;color:var(--muted)}
+.lesson-lab small {line-height:1.65;margin:12px 0 0}
+.lecture-main .policy-footer {margin-top:36px}
+@media(max-width:720px) {
+  .reader-columns,.course-grid,.lab-layout {grid-template-columns:1fr}
+  .lab-controls {grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
+  .lab-layout {gap:12px}
+  .lab-transport input {order:4;flex-basis:100%;max-width:none}
+  .reader-nav select {font-size:16px}
+  .lesson-reflect textarea {font-size:16px}
+}
+@media(max-width:420px) {
+  .lecture-main {padding-inline:12px}
+  .lesson-lab {padding-inline:12px}
+  .reader-nav {align-items:flex-start;flex-direction:column}
+  .reader-nav select {max-width:73vw}
+}
+
+.goal-overview,.goal-audit {border:1px solid var(--edge);border-radius:16px;background:var(--panel);padding:14px 19px;margin:12px 0 20px;line-height:1.75}
+.goal-overview summary,.goal-check summary {cursor:pointer;color:var(--accent);font-weight:700}
+.goal-overview ol,.goal-audit ul {padding-inline-start:1.35rem}
+.goal-overview ul {padding-inline-start:1.15rem}
+.goal-overview li,.goal-audit li {margin:.35rem 0}
+.goal-overview a,.goal-check a {font-weight:650}
+.current-goal {color:var(--muted);font-size:.89rem;margin:0 0 16px;line-height:1.6}
+.current-goal strong {color:var(--accent);margin-right:8px}
+.goal-check {border-top:1px solid var(--edge);padding:16px 0 6px}
+.goal-check p {margin:.5rem 0}
+.goal-audit {scroll-margin:14px}
