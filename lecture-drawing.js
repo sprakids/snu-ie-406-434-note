@@ -1,0 +1,12 @@
+export const number = (n, digits = 1) => Number(n.toFixed(digits)).toLocaleString('ko-KR');
+export const limit = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(x, hi));
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const ease = t => t * t * (3 - 2 * t);
+export const line = (x,y,X,Y,cl='axis',width=2) => `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" class="${cl}" stroke-width="${width}" stroke-linecap="round"/>`;
+export const dot = (x,y,r=6,cl='ink') => `<circle cx="${x}" cy="${y}" r="${r}" class="${cl}"/>`;
+export const rect = (x,y,w,h,cl='soft',rx=6) => `<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="${rx}" class="${cl}"/>`;
+export const label = (x,y,text,anchor='middle',size=15) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}">${text}</text>`;
+export const path = (d,cl='axis',width=2) => `<path d="${d}" class="${cl}" stroke-width="${width}" stroke-linejoin="round"/>`;
+export const slider = (id,name,min,max,value,unit,step=1) => ({id,name,min,max,value,unit,step});
+export const field = (id,name,options) => ({id,name,options});
+export const state = (drawing,caption) => ({drawing,caption});

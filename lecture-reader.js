@@ -1,74 +1,174 @@
-import {auditObjectives,renderObjectives,renderAudit} from './lecture-objectives.js';
-import {labs,labPages,mountLab} from './lecture-labs.js';
+import {auditObjectives} from './lecture-objectives.js';
+import {mountLab,labPages} from './lecture-labs.js';
+import {courses,buildSections,findSection,topicURL,pdfURL,bookURL,escapeHTML as e} from './lecture-wiki.js';
 
-const courses = {
-  ie01:['산업공학의 정의와 역사',28,'시스템의 경계와 되먹임에서 산업공학의 역할까지 살펴봅니다.'],
-  ie02:['전략기획',22,'기업을 둘러싼 환경을 읽고, 불확실한 결과를 가진 대안을 비교합니다.'],
-  ie03:['문제해결과정',50,'주스 생산, 쌀집 재고, 가구 판촉을 모형으로 옮겨 해를 검토합니다.'],
-  ie04:['경제성공학',32,'시점이 다른 돈을 비교하고 위험이 있는 투자 대안을 해석합니다.'],
-  ie05:['인간공학 및 작업관리',45,'몸의 치수와 힘, 기억과 행동을 제품과 일터의 설계에 연결합니다.'],
-  ie06:['제품설계 및 개발',49,'고객의 요구를 측정할 사양으로 바꾸고 제품과 팀의 연결을 읽습니다.'],
-  ie07:['생산시스템 설계',40,'주문, 공정 배치, 생산 셀을 따라 자재와 작업의 흐름을 읽습니다.']
+const root=document.querySelector('#lecture-content');
+const query=new URLSearchParams(location.search);
+const storageKey='snu-ie-lecture-study-v1';
+const dataPath='/assets/lectures/';
+async function read(name) {
+  const response=await fetch(dataPath+name+'.json');
+  if(!response.ok)throw Error('자료를 불러오지 못했습니다.');
+  return response.json();
+}
+function records() {
+  try {const value=JSON.parse(localStorage.getItem(storageKey));return value && typeof value==='object' && !Array.isArray(value)?value:{};}catch{return {};}
+}
+function save(id,mutate) {
+  try {const all=records(), current=all[id]||{};mutate(current);all[id]=current;localStorage.setItem(storageKey,JSON.stringify(all));return true;}catch{return false;}
+}
+function linksForTopics(id,section,all,items) {
+  const same=section.start<=9 && query.get('part')==='1';
+  return items.map(key=>{
+    const [other,slug]=key.split('/'),topic=all[other].topics.find(t=>t.slug===slug);
+    const inPart=same&&other===id&&all[id].topics.slice(0,3).some(t=>t.slug===slug);
+    return `<a href="${topicURL(other,slug,inPart)}">${e(topic.title)}</a>`;
+  }).join('');
+}
+const glossary={
+  "가능영역": "ie03/feasible",
+  "여유변수": "ie03/feasible",
+  "선형계획": "ie03/linear-model",
+  "동적계획": "ie03/inventory",
+  "민감도": "ie03/sensitivity",
+  "그림자가격": "ie03/sensitivity",
+  "되먹임": "ie01/feedback",
+  "피드백": "ie01/feedback",
+  "수리적 의사결정": "ie01/operations",
+  "작업측정": "ie05/standard-time",
+  "표준시간": "ie05/standard-time",
+  "시뮬레이션": "ie03/simulation",
+  "확률변수": "ie03/probability",
+  "표준오차": "ie03/inference",
+  "신뢰구간": "ie03/interval",
+  "의사결정나무": "ie02/decision-tree",
+  "게임이론": "ie02/game",
+  "SWOT": "ie02/swot",
+  "매몰비용": "ie04/opportunity",
+  "기회비용": "ie04/opportunity",
+  "복리": "ie04/interest",
+  "현재가치": "ie04/discount",
+  "순현가": "ie04/npv",
+  "내부수익률": "ie04/returns",
+  "의존관계": "ie06/architecture",
+  "DSM": "ie06/architecture",
+  "카노 모형": "ie06/needs",
+  "상호의존": "ie06/schedule",
+  "인간공학": "ie05/ergonomics",
+  "사용자 경험": "ie05/interface",
+  "모듈화": "ie06/platform",
+  "기능 분해": "ie06/function",
+  "공정별 배치": "ie07/layout",
+  "주문 분기점": "ie07/order",
+  "유연 생산시스템": "ie07/fms",
+  "라인 균형": "ie07/line-balance"
 };
-const key='snu-ie-lecture-study-v1';
-const root=document.querySelector('#lecture-content'), cache=new Map();
-const q=new URLSearchParams(location.search), requested=q.get('lecture');
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const url=(id,page=1,part=false)=>'/lectures.html?lecture='+id+'&page='+page+(part?'&part=1':'');
-const source=(id,n)=>'/assets/lectures/'+id+'/'+String(n).padStart(2,'0')+'.webp';
-const fetchJson=async(name)=>{
-  if(!cache.has(name))cache.set(name,fetch('/assets/lectures/'+name+'.json').then(r=>{if(!r.ok)throw Error('자료 요청 실패');return r.json()}).catch(e=>{cache.delete(name);throw e;}));
-  return cache.get(name);
-};
-function records(){
-  try{const data=JSON.parse(localStorage.getItem(key));return data&&typeof data==='object'&&!Array.isArray(data)?data:{};}catch{return {};}
-}
-let saved=true;
-function save(id,update){
-  try{const all=records(),current=all[id]||{};update(current);all[id]=current;localStorage.setItem(key,JSON.stringify(all));saved=true;}
-  catch{saved=false;}
-}
-function bookLink(n){
-  const chapter=n<=127?'1-4':n>=195&&n<=241?'7':n>=249&&n<=295?'8-9':n>=303&&n<=353?'10':'';
-  return chapter?'/textbook.html?chapter='+chapter+'&page='+n:'/assets/lectures/book/'+n+'.webp';
-}
-function catalog(){
-  const state=records();
-  const cards=Object.entries(courses).map(([id,[title,total,desc]])=>{
-    const [labId,page]=labPages[id], last=Math.min(total,Math.max(1,Number(state[id]?.last)||1)),done=Object.values(state[id]?.done||{}).filter(Boolean).length;
-    return `<article class="course-card"><p class="lecture-kicker">${id.toUpperCase()} / ${total}쪽</p><h2><a href="${url(id,last)}">${title}</a></h2><p>${desc}</p><p class="course-progress">${done} / ${total}쪽 학습 완료</p><div class="lecture-actions"><a class="lesson-button strong" href="${url(id,last)}">${last>1?last+'쪽 이어 읽기':'첫 슬라이드 읽기'}</a><a class="lesson-button" href="${url(id,page)}#experiment">${labs[labId].title} →</a></div>${id==='ie03'?`<a class="part-link" href="${url(id,1,true)}">Part1만 읽기 (1~9쪽)</a> <a class="part-link" href="${url(id,6,true)}#experiment">등교 시간 실험 →</a>`:''}</article>`;
-  });
-  root.innerHTML=`<header class="lecture-intro"><h1>수업 슬라이드 학습</h1><p>슬라이드를 차례로 읽거나, 실험에서 값을 바꾸며 그림이 움직이는 이유를 살펴보세요.</p></header><div class="course-grid">${cards.join('')}</div>`;
-}
-async function reader(id){
-  const [lessons,books,equations,objectiveSets]=await Promise.all([fetchJson(id+'/lessons'),fetchJson('textbook'),fetchJson('equations'),fetchJson('objectives')]);
-  const part=id==='ie03'&&q.get('part')==='1', count=part?9:lessons.length;
-  const page=Math.max(1,Math.min(count,Math.trunc(Number(q.get('page')))||1)), cur=lessons[page-1], [primaryLab,,labScope]=labPages[id];
-  const commute=id==='ie03' && page>=2 && page<=7, labId=commute?'commute':primaryLab, experiment=commute||labScope.includes(page);
-  const [course]=courses[id], state=records()[id]||{}, note=state.notes?.[page]||'', done=!!state.done?.[page];
-  save(id,r=>{r.last=page;});document.title=cur.title+' | '+course+' | 산업공학의 이해';
-  const outlineLessons=lessons.slice(0,count), audit=auditObjectives(objectiveSets[part?'ie03part1':id],outlineLessons);
-  const outlineProps={audit,page,count,lessons:outlineLessons,link:n=>url(id,n,part),escape:esc};
-  const ref=cur.book?books[cur.book]:null, img=source(id,page);
-  const activity=experiment?'<section class="lesson-lab" id="experiment" aria-label="슬라이드 실험"></section>':'';
-  const turn=(n,txt)=>n>=1&&n<=count?`<a class="lesson-button" href="${url(id,n,part)}">${txt}</a>`:`<span class="lesson-button off" aria-disabled="true">${txt}</span>`;
-  const models=(equations[id]?.[page]||[]).map(v=>`<div class="formula-card"><p class="formula">${esc(v.formula)}</p><p>${esc(v.symbols)}</p><p class="formula-check"><b>검산</b> ${esc(v.check)}</p></div>`).join('');
-  root.innerHTML=`<nav class="reader-nav" aria-label="강의 탐색"><a href="/lectures.html">← 강의 목록</a><label>슬라이드 <select id="jump">${lessons.slice(0,count).map((s,i)=>`<option value="${i+1}" ${i+1===page?'selected':''}>${i+1}. ${esc(s.title)}</option>`).join('')}</select></label></nav><header class="lesson-heading"><p class="lecture-kicker">${id.toUpperCase()} / ${course}${part?' / Part1':''}　 ${page} / ${count}쪽</p><h1>${esc(cur.title)}</h1></header>${renderObjectives(outlineProps)}${activity}<section class="reader-columns"><div class="lesson-copy"><h2>강의 해설</h2><p>${esc(cur.body)}</p>${ref?`<aside class="book-note"><h3>${esc(ref.title)}</h3><p>${esc(ref.body)}</p><a href="${bookLink(cur.book)}" target="_blank" rel="noopener">교재 ${cur.book}쪽 열기 ↗</a></aside>`:''}${models?`<section class="lesson-model"><h3>수식 읽기</h3>${models}</section>`:''}</div><figure class="slide-preview"><a href="${img}" target="_blank" rel="noopener" aria-label="슬라이드 원본 크게 열기"><img src="${img}" alt="${course} ${page}쪽, ${esc(cur.title)}"></a><figcaption>${id.toUpperCase()}${part?' Part1':''} 강의자료 ${page}쪽 <a href="${img}" target="_blank" rel="noopener">크게 보기 ↗</a></figcaption></figure></section><section class="lesson-reflect"><h2>${cur.question?'생각해 보기':'내 말로 정리하기'}</h2><label for="reflection">${esc(cur.question||'이 슬라이드에서 이해한 내용이나 아직 궁금한 점을 남겨 보세요.')}</label><textarea id="reflection" rows="3" placeholder="여기에 적어 보세요."></textarea><small id="save-message"></small>${cur.answer?`<details><summary>해설과 비교하기</summary><p>${esc(cur.answer)}</p></details>`:''}</section>${page===count?renderAudit(outlineProps):''}<div class="reader-bottom"><button class="lesson-button strong" aria-pressed="${done}" id="mark" type="button"></button><nav class="lecture-actions" aria-label="이전 다음 슬라이드">${turn(page-1,'← 이전 쪽')}${turn(page+1,'다음 쪽 →')}${page===count?'<a class="lesson-button" href="/lectures.html">강의 목록 →</a>':''}</nav></div>`;
-  document.querySelector('#jump').onchange=e=>location.assign(url(id,e.target.value,part));
-  const textarea=document.querySelector('#reflection'), saveMessage=document.querySelector('#save-message');
-  textarea.value=note;
-  const savedLabel=()=>saveMessage.textContent=saved?'이 기기의 브라우저에 저장됩니다.':'이 브라우저에서 기록을 저장할 수 없습니다.';
-  const saveNote=()=>{const value=textarea.value;save(id,r=>{r.notes||={};if(value)r.notes[page]=value;else delete r.notes[page];});savedLabel();};
-  textarea.addEventListener('input',saveNote);textarea.addEventListener('compositionend',saveNote);savedLabel();
-  const mark=document.querySelector('#mark');
-  function displayMark(){mark.textContent=mark.getAttribute('aria-pressed')==='true'?'✓ 학습 완료':'학습 완료 표시';}
-  mark.onclick=()=>{const v=mark.getAttribute('aria-pressed')!=='true';save(id,r=>{r.done||={};if(v)r.done[page]=true;else delete r.done[page];});if(saved)mark.setAttribute('aria-pressed',String(v));savedLabel();displayMark();};displayMark();
-  if(experiment){
-    const host=document.querySelector('#experiment'),dispose=mountLab(host,labId);
-    window.addEventListener('pagehide',e=>{if(!e.persisted)dispose();},{once:true});
+const terms=new RegExp(Object.keys(glossary).sort((a,b)=>b.length-a.length).join('|'),'g');
+function conceptLinks(text,id,cur,part,sections,linked) {
+  let out='',last=0;
+  for(const match of text.matchAll(terms)) {
+    const key=glossary[match[0]], [course,slug]=key.split('/');
+    if((course===id && slug===cur.slug)||linked.has(key))continue;
+    linked.add(key);
+    out+=e(text.slice(last,match.index))+'<a class="wiki-inline" href="'+topicURL(course,slug,part&&course===id&&sections.some(s=>s.slug===slug))+'">'+e(match[0])+'</a>';
+    last=match.index+match[0].length;
   }
-  if(['#experiment','#objectives','#coverage'].includes(location.hash))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  return out+e(text.slice(last));
 }
-try{if(Object.hasOwn(courses,requested))await reader(requested);else catalog();}
-catch(e){root.innerHTML='<h1>강의 자료를 열지 못했습니다</h1><p>연결 상태를 확인한 뒤 다시 열어 주세요.</p><button class="lesson-button" id="retry">다시 열기</button> <a href="/lectures.html">강의 목록</a>';document.querySelector('#retry').onclick=()=>location.reload();console.error(e);}
-finally{root.setAttribute('aria-busy','false');}
+
+
+function figureHTML(figure) {
+  if(!figure)return '';
+  const {title,rows,caption,kind}=figure;
+  const diagram=kind==='compare'
+    ?`<div class="wiki-table-wrap"><table><tbody>${rows.map(([heading,...cells])=>`<tr><th scope="row">${e(heading)}</th>${cells.map(c=>'<td>'+e(c)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`
+    :`<ol class="concept-flow">${rows.map(([name,desc])=>`<li><strong>${e(name)}</strong><span>${e(desc)}</span></li>`).join('')}</ol>`;
+  return `<figure class="concept-figure"><h3>${e(title)}</h3>${diagram}<figcaption>${e(caption)}</figcaption></figure>`;
+}
+function catalog(articles,objectives) {
+  const recordsByCourse=records(), entries=[];
+  const cards=Object.entries(courses).map(([id,name])=>{
+    const sections=buildSections(id,articles,objectives[id]);
+    const cur=findSection(sections,null,recordsByCourse[id]?.last||1);
+    sections.forEach(s=>entries.push({id,name,...s}));
+    return `<article class="course-card"><h2><a href="${topicURL(id,sections[0].slug)}">${e(name)}</a></h2><ul class="catalog-groups">${articles[id].groups.map((g,k)=>`<li><a href="${topicURL(id,sections.find(s=>s.group===k).slug)}">${e(g)}</a></li>`).join('')}</ul><div class="lecture-actions"><a class="lesson-button" href="${topicURL(id,cur.slug)}">${recordsByCourse[id]?.last?'이어 읽기':'수업 읽기'} →</a>${id==='ie03'?`<a class="lesson-button" href="${topicURL(id,sections[0].slug,true)}">Part1</a>`:''}<a class="source-link" href="${pdfURL(id,articles[id].pdf,1)}" target="_blank" rel="noopener">강의 PDF ↗</a></div></article>`;
+  });
+  root.innerHTML=`<header class="lecture-intro"><h1>산업공학 강의 위키</h1></header><form class="wiki-search" role="search"><label for="concept-query">개념 찾기</label><input type="search" id="concept-query" placeholder="예: 현재가치, 재고, SWOT" autocomplete="off"></form><div id="hits" aria-live="polite"></div><div class="course-grid">${cards.join('')}</div>`;
+  const search=document.querySelector('#concept-query'),hits=document.querySelector('#hits'),grid=document.querySelector('.course-grid');
+  const normalize=s=>s.normalize('NFKC').toLocaleLowerCase().replace(/\s/g,'');
+  function searchTopics(){
+    const key=normalize(search.value);grid.hidden=!!key;
+    if(!key){hits.replaceChildren();return;}
+    const matches=entries.filter(s=>normalize([s.title,s.name,s.topic,s.lead,s.term,s.slug].join(' ')).includes(key));
+    hits.innerHTML=matches.length?`<ul class="search-results">${matches.map(s=>`<li><a href="${topicURL(s.id,s.slug)}">${e(s.title)}</a><small>${e(s.name)}</small></li>`).join('')}</ul>`:'<p>일치하는 개념이 없습니다.</p>';
+  }
+  search.addEventListener('input',searchTopics);
+  search.form.onsubmit=event=>{event.preventDefault();hits.querySelector('a')?.focus();};
+}
+function assessment(goals,sections,route) {
+  return `<section class="goal-audit" id="coverage"><h2>수업 마무리 문제</h2>${goals.map((g,index)=>`<article class="goal-check"><h3>${index+1}. ${e(g.prompt)}</h3><details><summary>풀이 보기</summary><p>${e(g.answer)}</p><div class="wiki-links">${sections.filter(s=>s.group===index).map(s=>`<a href="${route(s)}">${e(s.title)}</a>`).join('')}</div></details></article>`).join('')}</section>`;
+}
+async function article(id,articles,objectives) {
+  const [lessons,book,equations]=await Promise.all([read(id+'/lessons'),read('textbook'),read('equations')]);
+  const part=id==='ie03' && query.get('part')==='1',goals=objectives[part?'ie03part1':id],data=articles[id];
+  const sections=buildSections(id,articles,goals,part), max=sections.at(-1).end;
+  const page=Math.max(1,Math.min(max,Math.trunc(Number(query.get('page')))||1));
+  const cur=findSection(sections,query.get('topic'),page), idx=sections.indexOf(cur),legacy=!query.has('topic')&&query.has('page');
+  const record=records()[id]||{}, resume=Number(record.last);
+  const activePage=legacy?page:resume>=cur.start&&resume<=cur.end?resume:cur.start;
+  save(id,r=>{r.last=activePage;});
+  const route=s=>topicURL(id,s.slug,part);
+  const pdf=n=>pdfURL(id,data.pdf,n,part);
+  const title=courses[id]+(part?' (Part1)':'');
+  document.title=cur.title+' | '+title+' | 산업공학 강의 위키';
+  const toBook=n=>`<a class="source-link" href="${bookURL(n)}" target="_blank" rel="noopener">교재 ${n}쪽 ↗</a>`;
+  const toPPT=n=>`<a class="source-link" href="${pdf(n)}" target="_blank" rel="noopener">PPT ${n}쪽 ↗</a>`;
+  const toc=goals.map((goal,i)=>`<li><b>${e(sections.find(s=>s.group===i).groupTitle)}</b><ul>${sections.filter(s=>s.group===i).map(s=>`<li><a href="${route(s)}"${s===cur?' aria-current="page"':''}>${e(s.title)}</a></li>`).join('')}</ul></li>`).join('');
+  const sourceNav='<a class="rail-source" href="'+pdf(cur.start)+'" target="_blank" rel="noopener">강의 PDF ↗</a>';
+  const goalsHtml=`<details class="wiki-goals" id="objectives"><summary>강의 학습 목표</summary><ol>${goals.map(g=>'<li>'+e(g.name)+'</li>').join('')}</ol></details>`;
+  const related=linksForTopics(id,cur,articles,cur.related);
+  let lab=cur.lab;
+  if(legacy&&location.hash==='#experiment'&&!lab){
+    if(id==='ie03'&&page>=2&&page<=7)lab='commute';
+    else if(labPages[id][2].includes(page))lab=labPages[id][0];
+  }
+  const ids=Array.from({length:cur.end-cur.start+1},(_,i)=>i+cur.start);
+  const seen=new Set(),sourceBooks=new Set(),questions=[];
+  const linked=new Set();
+  const annotate=text=>conceptLinks(text,id,cur,part,sections,linked);
+  const lead=annotate(cur.lead);
+  const paragraphs=ids.map(n=>{
+    const v=lessons[n-1];if(v.book)sourceBooks.add(v.book);if(v.question)questions.push(v);
+    const formulas=(equations[id]?.[n]||[]).filter(f=>{if(seen.has(f.formula))return false;seen.add(f.formula);return true;});
+    const fHtml=formulas.map(f=>`<div class="formula-card"><p class="formula">${e(f.formula)}</p><p>${e(f.symbols)}</p><p class="formula-check"><b>검산</b> ${e(f.check)}</p></div>`).join('');
+    return `<section class="wiki-pass" id="reading-${n}"><h3>${e(v.title)}</h3><p>${annotate(v.body)}</p>${fHtml}<p class="wiki-citations">${toPPT(n)}${v.book?toBook(v.book):''}<a class="page-image" href="${dataPath+id+'/'+String(n).padStart(2,'0')}.webp" target="_blank" rel="noopener" aria-label="PPT ${n}쪽 이미지 열기">한 쪽 이미지 ↗</a></p></section>`;
+  }).join('');
+  const extendedBook=[...sourceBooks].map(n=>`<details><summary>${e(book[n].title)}</summary><p>${e(book[n].body)} ${toBook(n)}</p></details>`).join('');
+  const parentLink=(s,label)=>s?`<a class="lesson-button" href="${route(s)}">${label} ${e(s.title)}</a>`:'';
+  const generalAudit=auditObjectives(goals,lessons.slice(0,max));
+  if(!generalAudit.ok)throw Error('강의 목차와 본문 범위가 맞지 않습니다.');
+  const firstTarget=ids[0],last=cur===sections.at(-1);
+  root.innerHTML=`<nav class="wiki-breadcrumb" aria-label="현재 위치"><a href="/lectures.html">강의 위키</a><span aria-hidden="true">/</span><a href="${route(sections[0])}">${e(title)}</a></nav><div class="wiki-layout"><aside class="wiki-rail"><details id="wiki-toc"><summary>강의 목차</summary><nav aria-label="강의 목차"><ol>${toc}</ol><a href="${route(sections.at(-1))}#coverage">마무리 문제</a>${sourceNav}</nav></details></aside><article class="wiki-article"><header class="wiki-heading"><h1>${e(cur.title)}</h1><p class="wiki-lead">${lead}</p></header>${cur===sections[0]||location.hash==='#objectives'?goalsHtml:''}${figureHTML(cur.figure)}${lab?'<section class="lesson-lab" id="experiment" aria-label="개념 실험"></section>':''}${paragraphs}${extendedBook?`<section class="wiki-book"><h2>교재로 더 읽기</h2>${extendedBook}</section>`:''}${questions.map(v=>`<details class="wiki-exercise"><summary>${e(v.question)}</summary><p>${e(v.answer)}</p></details>`).join('')}<section class="wiki-related"><h2>관련 개념</h2><div class="wiki-links">${related}</div></section>${last?assessment(goals,sections,route):''}<details class="wiki-notes" id="notes"><summary>내 메모</summary><label for="note-page">메모할 내용</label> <select id="note-page">${ids.map(n=>`<option value="${n}"${n===activePage?' selected':''}>${e(lessons[n-1].title)}</option>`).join('')}</select><textarea id="reflection" rows="3" aria-label="내 메모"></textarea><small id="save-message" role="status"></small></details><div class="wiki-end"><button class="lesson-button strong" id="mark" type="button" aria-pressed="false"></button><nav class="lecture-actions" aria-label="이전 다음 개념">${parentLink(sections[idx-1],'←')}${parentLink(sections[idx+1],'다음 →')}${last?'<a href="/lectures.html">강의 목록</a>':''}</nav></div></article></div>`;
+  const tocElement=document.getElementById('wiki-toc'),desktop=matchMedia('(min-width: 865px)');
+  tocElement.open=desktop.matches;desktop.addEventListener('change',()=>{tocElement.open=desktop.matches;});
+  const notePage=document.querySelector('#note-page'),area=document.querySelector('#reflection'),msg=document.querySelector('#save-message'),mark=document.querySelector('#mark');
+  function loadNote(){area.value=records()[id]?.notes?.[notePage.value]||'';}
+  function saveNote(){const value=area.value,n=notePage.value;const ok=save(id,r=>{r.notes||={};if(value)r.notes[n]=value;else delete r.notes[n];});msg.textContent=ok?'저장됨':'이 브라우저에서 메모를 저장할 수 없습니다.';}
+  loadNote();notePage.onchange=()=>{loadNote();msg.textContent='';};area.addEventListener('input',saveNote);area.addEventListener('compositionend',saveNote);
+  if(record.notes?.[activePage] && legacy)document.querySelector('#notes').open=true;
+  function updateMark(){const done=records()[id]?.done||{},all=ids.every(n=>done[n]);mark.setAttribute('aria-pressed',String(all));mark.textContent=all?'✓ 읽음':'읽음 표시';}
+  mark.onclick=()=>{const v=mark.getAttribute('aria-pressed')!=='true';const ok=save(id,r=>{r.done||={};for(const n of ids){if(v)r.done[n]=true;else delete r.done[n];}});if(ok)updateMark();else mark.textContent='진도를 저장할 수 없습니다.';};updateMark();
+  if(lab)mountLab(document.querySelector('#experiment'),lab);
+  let target=null;
+  if(['#coverage','#objectives','#experiment','#notes'].includes(location.hash))target=document.getElementById(location.hash.slice(1));
+  else if(legacy&&page!==firstTarget)target=document.querySelector('#reading-'+page);
+  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+try {
+  const [articles,goals]=await Promise.all([read('articles'),read('objectives')]);
+  const id=query.get('lecture');
+  if(Object.hasOwn(courses,id))await article(id,articles,goals);else catalog(articles,goals);
+}catch(error){
+  root.innerHTML='<h1>수업 자료를 열지 못했습니다</h1><button id="retry" class="lesson-button">다시 열기</button> <a href="/lectures.html">강의 목록</a>';
+  document.querySelector('#retry').onclick=()=>location.reload();console.error(error);
+}finally{root.setAttribute('aria-busy','false');}
