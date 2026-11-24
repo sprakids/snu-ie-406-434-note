@@ -144,7 +144,13 @@ async function article(id,articles,objectives) {
     const picture=photo ? `<figure class="lecture-photo"><img src="${dataPath+id+'/'+e(photo.file)}" alt="${e(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"><figcaption>${e(photo.caption)}</figcaption></figure>` : '';
     const formulas=(equations[id]?.[n]||[]).filter(f=>{if(seen.has(f.formula))return false;seen.add(f.formula);return true;});
     const fHtml=formulas.map(f=>`<div class="formula-card"><p class="formula">${e(f.formula)}</p><p>${e(f.symbols)}</p><p class="formula-check"><b>검산</b> ${e(f.check)}</p></div>`).join('');
-    return `<section class="wiki-pass" id="reading-${n}"><h3>${e(v.title)}</h3><p>${annotate(v.body)}</p>${picture}${cur.labPage===n?activity:''}${fHtml}<p class="wiki-citations">${toPPT(n)}${v.book?toBook(v.book):''}<a class="page-image" href="${dataPath+id+'/'+String(n).padStart(2,'0')}.webp" target="_blank" rel="noopener" aria-label="PPT ${n}쪽 이미지 열기">한 쪽 이미지 ↗</a></p></section>`;
+    const opening=annotate(v.body);
+    const elements=(v.elements||[]).map(([term,explanation])=>
+      `<dt>${e(term)}</dt><dd>${annotate(explanation)}</dd>`
+    ).join('');
+    const practice=v.practice ? `<div class="wiki-practice"><h4>적용 문제</h4><p>${e(v.practice.prompt)}</p>
+      <details><summary>풀이 보기</summary><ol>${v.practice.steps.map(step=>`<li>${e(step)}</li>`).join('')}</ol></details></div>` : '';
+    return `<section class="wiki-pass" id="reading-${n}"><h3>${e(v.title)}</h3><p>${opening}</p>${picture}${cur.labPage===n?activity:''}${elements?'<dl class="wiki-elements">'+elements+'</dl>':''}${fHtml}${practice}<p class="wiki-citations">${toPPT(n)}${v.book?toBook(v.book):''}<a class="page-image" href="${dataPath+id+'/'+String(n).padStart(2,'0')}.webp" target="_blank" rel="noopener" aria-label="PPT ${n}쪽 이미지 열기">한 쪽 이미지 ↗</a></p></section>`;
   }).join('');
   const extendedBook=[...sourceBooks].map(n=>`<details><summary>${e(book[n].title)}</summary><p>${e(book[n].body)} ${toBook(n)}</p></details>`).join('');
   const parentLink=(s,label)=>s?`<a class="lesson-button" href="${route(s)}">${label} ${e(s.title)}</a>`:'';

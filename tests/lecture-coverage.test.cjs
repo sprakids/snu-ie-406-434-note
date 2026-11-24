@@ -21,7 +21,14 @@ for (const [file,count] of Object.entries(targets)) {
       assert.ok(prompt.trim() && answer.trim());
       for(const {start,end,anchor,term} of items){
         assert.ok(lessons[anchor-1].title.includes(term)||lessons[anchor-1].body.includes(term));
+        const topicPractices=lessons.slice(start-1,end).flatMap(page=>page.practice?[page.practice]:[]);
+        assert.ok(topicPractices.length>0,file+' '+start+'~'+end+'쪽 적용 문제');
+        for(const {prompt,steps} of topicPractices){
+          assert.ok(prompt.trim() && steps.length>=2 && steps.every(step=>step.trim()));
+        }
         for(let p=start;p<=end;p++){
+          const {elements}=lessons[p-1];
+          assert.ok(elements.length>0 && elements.every(([term,explanation])=>term.trim() && explanation.trim()),file+' '+p+'쪽 세부 해설');
           const img=fs.readFileSync(path.join(base,id,String(p).padStart(2,'0')+'.webp'));
           assert.equal(img.toString('ascii',8,12),'WEBP');
           const book=lessons[p-1].book;

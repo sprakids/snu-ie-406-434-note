@@ -146,6 +146,15 @@ html[data-theme=dark] .lecture-page {
 .wiki-pass>p:not(.wiki-citations){margin:9px 0;word-break:keep-all;overflow-wrap:anywhere}
 .wiki-citations,.wiki-links{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
 .wiki-pass .wiki-citations{margin:4px 0;font-size:.8rem}
+.wiki-elements{margin:1rem 0;overflow-wrap:anywhere}
+.wiki-elements dt{margin:.9rem 0 .18rem;font-weight:700;color:var(--accent)}
+.wiki-elements dd{margin:0;line-height:1.85}
+.wiki-practice{margin:1.15rem 0;padding:.95rem 1.1rem;border:1px solid var(--edge);border-radius:14px;background:var(--panel);overflow-wrap:anywhere}
+.wiki-practice h4{margin:0;color:var(--accent);font-size:.88rem}
+.wiki-practice p{margin:.3rem 0}
+.wiki-practice summary{cursor:pointer;padding:.3rem 0;color:var(--accent);font-weight:650}
+.wiki-practice ol{margin:.4rem 0;padding-inline-start:1.6rem}
+.wiki-practice li+li{margin-top:.4rem}
 .wiki-citations .page-image{color:var(--muted)}
 .wiki-inline{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:.2em}
 .wiki-goals,.wiki-notes,.wiki-book,.wiki-exercise,.wiki-related{margin:22px 0}
