@@ -8,8 +8,9 @@
   <link rel="stylesheet" href="/quiz.css?v=retry-20261023">
   <script defer src="/quiz-core.js?v=retry-20261023"></script>
   <script defer src="/study-retry.js?v=retry-20261023"></script>
+  <script defer src="/lecture-figures.js"></script>
   <script defer src="/quiz.js?v=chapters-56"></script>
-<link rel="stylesheet" href="/site-info.css"><script defer src="/site-info.js"></script><link rel="stylesheet" href="/campus.css"><link rel="stylesheet" href="/campus-effects.css"><script defer src="/campus-effects.js"></script><script defer src="/campus-navigation.js"></script><link rel="stylesheet" href="/campus-theme.css"><script defer src="/campus-curves.js"></script></head>
+<link rel="stylesheet" href="/site-info.css"><script defer src="/site-info.js"></script><link rel="stylesheet" href="/campus.css"><link rel="stylesheet" href="/campus-effects.css"><script defer src="/campus-effects.js"></script><script defer src="/campus-navigation.js"></script><link rel="stylesheet" href="/campus-theme.css"><script defer src="/campus-curves.js"></script><link rel="stylesheet" href="/lecture-assessment.css"></head>
 <body class="campus-quiz">
   <header class="site-header">
     <a class="site-name campus-logo-link" href="/" aria-label="메인 화면으로 이동"><span class="campus-logo-art"><img class="campus-brand-logo" src="/assets/snu-ie-logo.jpg" width="210" height="70" alt="서울대학교 산업공학과"><img class="campus-brand-logo campus-logo-dark" src="/assets/snu-ie-logo-dark.png" width="210" height="70" alt="" aria-hidden="true"></span><span class="campus-brand-caption">개인 학습 노트</span></a>
@@ -42,6 +43,7 @@
       <div class="topic-row"><p class="topic" id="question-topic"></p><div class="source-links" id="source-links" aria-label="문제의 교재 출처"></div></div>
       <p class="prompt">다음 설명은 옳을까요?</p>
       <h2 id="question-statement" tabindex="-1"></h2>
+      <figure id="lecture-figure" class="lecture-figure" hidden></figure>
       <div class="choices" role="group" aria-label="OX 답 선택"><button id="choose-o" type="button" data-choice="true"><strong>O</strong><span>맞아요</span></button><button id="choose-x" type="button" data-choice="false"><strong>X</strong><span>아니에요</span></button></div>
       <section id="feedback" class="feedback" aria-live="polite" hidden><h3 id="feedback-title"></h3><p class="feedback-label">교재에 따른 해설</p><p id="explanation"></p><div class="keywords" id="keywords" aria-label="관련 키워드"></div><p class="application-note" id="application-note" hidden>이 문항의 수치는 교재 공식을 적용하기 위해 새로 만든 연습 조건입니다.</p></section>
       <div class="question-nav"><button id="previous" type="button" disabled>← 이전 문제</button><form id="jump-form"><label for="position">문제 번호</label><input id="position" type="number" min="1" value="1" inputmode="numeric" required><button type="submit">이동</button></form><button id="next" type="button" disabled>다음 문제 →</button></div>

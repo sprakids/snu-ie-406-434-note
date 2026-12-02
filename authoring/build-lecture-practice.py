@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+from lecture_banks import build as build_banks, phrasing
 import re
 
 HERE = Path(__file__).resolve().parent
@@ -15,6 +16,12 @@ SOURCE = json.loads((HERE / 'lecture-cloze-source.json').read_text(encoding='utf
 FILES = ['IE01-Definition', 'IE02-Strategy', 'IE03-Problem-Solving', 'IE04-Economy',
          'IE05-Human_Factors', 'IE06-Product-Develop', 'IE07-Production-System', 'IE08-OM']
 REVIEW = dict(line.split(' ', 1) for line in (HERE / 'lecture-review.txt').read_text(encoding='utf-8').splitlines())
+BASIC = {}
+for source in sorted((HERE / 'practice').glob('basic-sentences*.txt')):
+    for line in source.read_text(encoding='utf8').splitlines():
+        row_id, sentence = line.split('|',1)
+        assert row_id not in BASIC
+        BASIC[row_id] = sentence
 EXTRA = defaultdict(list)
 for line in (HERE / 'lecture-extra-claims.txt').read_text(encoding='utf-8').splitlines():
     section, *claim = line.split('|')
@@ -28,7 +35,7 @@ for line in (HERE / 'lecture-worked-examples.txt').read_text(encoding='utf-8').s
 
 
 def as_statement(line, group, proposed):
-    # A quoted term stays independent of the surrounding Korean particle.
+    # The paired definition format is only used for simple term/definition rows.
     before, after = line[:group.start()], plain(line[group.end():])
     if not before.strip() and after.strip().startswith('→') and after.count('→') == 1:
         description = after.strip()[1:].strip()
@@ -36,7 +43,7 @@ def as_statement(line, group, proposed):
     if not after.strip() and before.strip().endswith('→') and before.count('→') == 1:
         description = before.strip()[:-1].strip()
         return f'“{description}”에 해당하는 항목은 ‘{proposed}’이다.'
-    return plain(before)+'〔'+proposed+'〕'+after
+    raise ValueError('Missing full-sentence basic question: ' + line)
 
 
 def encode(obj):
@@ -123,8 +130,9 @@ def note(key, course, sections):
 def content(course):
     key = 'ie%02d'%course['id']
     doc = FILES[course['id']-1]+'.pdf'
-    sections, questions, multi = [], [], []
+    sections, questions = [], []
     keywords = set()
+    terms_by_section = {}
     for sec in course['sections']:
         sid, title = sec['id'],sec['title']
         cells = REVIEW[sid].split('|')
@@ -144,6 +152,8 @@ def content(course):
             groups = list(MARK.finditer(line))
             terms = [m[1].split('|')[0] for m in groups]
             keywords.update(terms)
+            for slot, term in enumerate(terms):
+                terms_by_section.setdefault(term, []).append((sid, row['page'], plain(line), row['id'], slot))
             while context and context[-1][0]>=row['depth']:
                 context.pop()
             parents = [label for _,label in context]
@@ -159,6 +169,8 @@ def content(course):
                 prefix = (label+' / ') if parents and label not in clue else ''
                 if len(prefix)>53: prefix=title+' / '
                 def pairing(term):
+                    if row['id'] in BASIC:
+                        return phrasing(BASIC[row['id']], int(term != correct))
                     return prefix + as_statement(line, groups[0], term)
                 candidates.append((row['id'],row['page'],parents,terms,pairing(correct),pairing(wrong),true))
             else:
@@ -171,39 +183,29 @@ def content(course):
         assert len(candidates)>=5,sid
         section_page = str(min(slides))+'–'+str(max(slides))
         sections.append(dict(id=sid,title=title,page=section_page,subtitle=doc,children=tree(sec['rows'])))
-        group = []
         rng = random.Random('lecture-'+sid)
         flags = [i%2==0 for i in range(len(candidates))]
         rng.shuffle(flags)
         for (item,page,path,terms,yes,no,reason),answer in zip(candidates,flags):
             statement = yes if answer else no
             ident = key+'-'+item+'-'+hashlib.sha256(statement.encode()).hexdigest()[:8]
+            assert '〔' not in statement, item
             q = dict(id=ident,chapter=key,sectionId=sid,sectionTitle=title,path=path,
                      topic=title,
                      page=page,sourceText=reason,statement=statement,answer=answer,
                      explanation=reason,keywords=terms,itemId=item,sourceRow=0,
                      itemOrder=len(questions),order=len(questions),kind='concept')
-            group.append(q); questions.append(q)
-        # Keep adjacent topics together. End with a complete card, with overlap only
-        # when needed. Every claim appears at least once; every card mixes both verdicts.
-        for start in range(0,len(group),5):
-            selected=group[min(start,len(group)-5):min(start,len(group)-5)+5].copy()
-            if len({q['answer'] for q in selected})==1:
-                # Append a second contrasting card so the original fifth claim still has coverage.
-                other=next(q for q in group if q['answer']!=selected[0]['answer'])
-                add_cards=[selected[:4]+[other],selected[1:]+[other]]
-            else:
-                add_cards=[selected]
-            for choices in add_cards:
-                primary=choices[0]
-                multi.append(dict(id='multi-'+key+'-'+sid+'-'+str(len(multi)+1),
-                    sectionId=sid,itemId=primary['itemId'],target=title,primary=primary['id'],
-                    kind='concept',choices=[q['id'] for q in choices]))
-    meta=dict(version=1,chapter=key,title=course['title'],source=doc,itemCount=len(questions),keywordCount=len(keywords))
-    write(f'quiz-data-{key}.json', encode(dict(**meta,sections=[{k:s[k] for k in ('id','title','page')} for s in sections],questionCount=len(questions),questions=questions))+'\n')
-    write(f'multi-data-{key}.json', encode(dict(**meta,questionCount=len(multi),questions=multi))+'\n')
+            questions.append(q)
+    metadata = dict(version=1,chapter=key,title=course['title'],source=doc,keywordCount=len(keywords),
+                    sections=[{k:s[k] for k in ('id','title','page')} for s in sections])
+    advanced, cases = build_banks(course, sections, terms_by_section)
+    for prefix, deck in [('quiz', questions), ('advanced', advanced), ('multi', cases)]:
+        bank = dict(metadata, questionCount=len(deck), itemCount=len(deck), questions=deck)
+        if prefix == 'multi':
+            bank.update(format='case-v1', version=2)
+        write(f'{prefix}-data-{key}.json', encode(bank)+'\n')
     note(key,course,sections)
-    return len(questions),len(multi)
+    return len(questions),len(advanced),len(cases)
 
 
 def hub(stats):
@@ -246,7 +248,7 @@ def hub(stats):
         '주문 대응 방식, 설비 배치, 유연 생산시스템과 조립라인을 복습합니다.',
         '병목과 대기행렬, 수요예측, 재고관리와 수익경영을 복습합니다.',
     ]
-    for course, (ox, multi), description in zip(SOURCE, stats, descriptions):
+    for course, (ox, advanced, multi), description in zip(SOURCE, stats, descriptions):
         key = 'ie%02d' % course['id']
         title = course['title']
         count = sum(len(MARK.findall(row['text'])) for section in course['sections'] for row in section['rows'])
@@ -267,12 +269,16 @@ def hub(stats):
         card.find('p[@class="chapter-description"]').text = description
         card.find('p[@class="chapter-meta"]').text = f'{len(course["sections"])}개 단원 / 빈칸 {count}개'
         actions = card.find('div[@class="card-actions"]')
-        links = [(f'#{key}', '키워드 학습 →'), (f'/quiz.html?chapter={key}', f'OX 퀴즈 · {ox}문항'),
+        links = [(f'#{key}', '키워드 학습 →'), (f'/quiz.html?chapter={key}', f'기본 OX · {ox}문항'),
                  (f'/multi.html?chapter={key}', f'다지선다 · {multi}문항'), (f'/textbook.html?lecture={key}&page=1','수업자료 열기 ↗')]
         for a, (url, name) in zip(actions, links):
             a.set('href',url)
             a.set('aria-label', key.upper()+' '+name.rstrip(' ↗→'))
             a.text = name
+        advanced_link = ET.Element('a', actions[1].attrib.copy())
+        advanced_link.attrib.update(href=f'/quiz.html?chapter={key}&mode=advanced', **{'aria-label':key.upper()+' 심화 OX'})
+        advanced_link.text = f'심화 OX · {advanced}문항'
+        actions.insert(2, advanced_link)
         if key == 'ie03':
             part = ET.SubElement(actions, 'a', actions[-1].attrib.copy())
             part.attrib.update(href='/textbook.html?lecture=ie03-part1&page=1', **{'aria-label':'IE03 Part 1 수업자료 열기'})
@@ -287,7 +293,7 @@ def hub(stats):
     replace_span('<button type="button" id="tab-1-4"', '</div>', '\n'.join(tabs)+'\n      ')
     replace_span('<noscript>', '</noscript>', '<noscript>'+' / '.join(direct))
     replace_span('<section class="shortcuts" style="margin-top:24px"', '<section class="shortcuts" aria-label="학습 단축키">',
-                 '<div class="chapters">\n'+'\n'.join(cards)+'\n</div>\n        ')
+                 '<div class="shortcuts"><a class="book-link" href="/lecture-exam.html">전 범위 실전 모의고사 →</a> <span>IE01~IE08 / OX 30문항</span></div><div class="chapters">\n'+'\n'.join(cards)+'\n</div>\n        ')
     replace_span('<section id="panel-1-4"', '</main>', '\n'.join(panels)+'\n  ')
     write('lecture-practice.html',html)
 
@@ -295,5 +301,5 @@ def hub(stats):
 if __name__=='__main__':
     totals=[content(course) for course in SOURCE]
     hub(totals)
-    print('OX / multi per course:',totals)
+    print('Basic OX / advanced OX / case questions per course:',totals)
 

@@ -18,10 +18,13 @@
     ['snu-ie-ox-chapter-1-4-v1', '1~4장 OX'], ['snu-ie-ox-chapter-5-v1', '5장 OX'], ['snu-ie-ox-chapter-6-v1', '6장 OX'], ['snu-ie-ox-chapter-7-v1', '7장 OX'], ['snu-ie-ox-chapter-8-9-v1', '8~9장 OX'], ['snu-ie-ox-chapter-10-v1', '10장 OX'],
     ['snu-ie-multi-chapter-1-4-v1', '1~4장 다지선다'], ['snu-ie-multi-chapter-5-v1', '5장 다지선다'], ['snu-ie-multi-chapter-6-v1', '6장 다지선다'], ['snu-ie-multi-chapter-7-v1', '7장 다지선다'], ['snu-ie-multi-chapter-8-9-v1', '8~9장 다지선다'], ['snu-ie-multi-chapter-10-v1', '10장 다지선다'],
     ...Array.from({length: 8}, (_, i) => 'ie' + String(i + 1).padStart(2, '0')).flatMap(id => [
+      ['snu-ie-advanced-' + id + '-v1', id.toUpperCase() + ' 심화 OX'],
+      ['snu-ie-multi-chapter-' + id + '-v2', id.toUpperCase() + ' 사례 다지선다'],
       [id + '-lecture-cloze-v1', id.toUpperCase() + ' 수업자료 빈칸'],
       ['snu-ie-ox-chapter-' + id + '-v1', id.toUpperCase() + ' 수업자료 OX'],
       ['snu-ie-multi-chapter-' + id + '-v1', id.toUpperCase() + ' 수업자료 다지선다'],
     ]),
+    ['snu-ie-lecture-exam-v1', '전 범위 실전 모의고사'],
     ['snu-ie-lecture-study-v1', '강의 위키'],
     ...[5, 6].flatMap(ch => [
       ['ie' + ch + '-cloze-v2', ch + '장 빈칸 (이전 5단계 기록)'],

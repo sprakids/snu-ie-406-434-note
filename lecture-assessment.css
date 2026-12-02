@@ -1,0 +1,13 @@
+.lecture-figure {margin:1rem 0;padding:1rem;border:1px solid currentColor;border-radius:16px;overflow-x:auto}
+.lecture-figure figcaption {font-weight:650;margin:0 0 .75rem}
+.lecture-figure svg {display:block;width:min(100%,460px);height:auto;margin:auto;color:inherit}
+.lecture-figure svg text {fill:currentColor;font-size:12px}
+.lecture-figure table {border-collapse:collapse;width:max-content;max-width:100%;margin:.5rem auto}
+.lecture-figure th,.lecture-figure td {border:1px solid currentColor;padding:.25rem .65rem;text-align:center}
+.exam-controls,.exam-nav,.exam-actions {display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0;align-items:center}
+.exam-controls button[aria-pressed=true],.exam-nav button[aria-current=true] {outline:2px solid currentColor;outline-offset:1px;font-weight:750}
+.exam-nav {gap:.35rem}.exam-nav button {min-width:2.4rem;position:relative}.exam-nav .filled::after {content:"";position:absolute;width:.45rem;height:.2rem;border-radius:.2rem;bottom:.18rem;left:calc(50% - .225rem);background:currentColor}
+.exam-review details {padding:.8rem 0;border-bottom:1px solid currentColor}
+.exam-review summary {cursor:pointer;font-weight:650}.exam-review p {line-height:1.7}
+.exam-review mark {background:#ffe09a;color:#271900;border-radius:.25em;padding:0 .1em}
+#exam-question {line-height:1.65}.exam-mode-nav {margin:1rem 0}.exam-mode-nav a {margin-right:.4rem}

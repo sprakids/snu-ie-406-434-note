@@ -22,6 +22,7 @@
     tabs.replaceChildren(...courses.map(doc => {
       const a = document.createElement('a');
       a.id = 'chapter-' + doc.id; a.href = location.pathname + '?chapter=' + doc.id;
+      if (location.pathname === '/quiz.html' && new URLSearchParams(location.search).get('mode') === 'advanced') a.href += '&mode=advanced';
       a.textContent = label(doc); a.title = label(doc); a.setAttribute('aria-label', label(doc));
       return a;
     }));
@@ -37,7 +38,7 @@
     const detail = document.querySelector('#feedback #answer-diff + p');
     if (detail) detail.textContent = '각 선지 아래에서 판정과 해당 강의 슬라이드를 확인하세요.';
     const prompt = document.querySelector('.prompt');
-    if (prompt) prompt.textContent = '이 단원에 관한 설명 중 옳은 것을 모두 고르세요.';
+    if (prompt) prompt.textContent = location.pathname === '/multi.html' ? '다음 사례에 관한 설명 중 옳은 것을 모두 고르세요.' : '다음 설명은 옳을까요?';
     document.querySelector('footer > p:nth-of-type(3)').textContent = '문항의 슬라이드 번호를 누르면 해당 수업자료가 열립니다.';
   }
   window.IELectures = {courses, documents, get, label, note, source, setupQuiz};

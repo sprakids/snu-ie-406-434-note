@@ -8,7 +8,7 @@
   const chapterLabel = lecture ? IELectures.label(lecture) : ({ '1-4': '1~4장 통합', '8-9': '8~9장 통합' })[chapter] || chapter + '장';
   const sourceUrl = page => lecture ? IELectures.source(chapter, page) : '/textbook.html?chapter=' + chapter + '&page=' + page;
   const sourceLabel = page => lecture ? chapter.toUpperCase() + ' 슬라이드 ' + page : '교재 ' + page + '쪽';
-  const storageKey = 'snu-ie-multi-chapter-' + chapter + ([5, 6].includes(chapter) ? '-v2' : '-v1');
+  const storageKey = 'snu-ie-multi-chapter-' + chapter + (lecture || [5, 6].includes(chapter) ? '-v2' : '-v1');
   const input = $('answer-input');
   let bank, state, byId, renderedId = null, composing = false, lastComposition = 0, enterTicket = null, transition = 0;
   let pendingChoices = null, choiceTimer = null;
@@ -42,12 +42,13 @@
     await settle();
     if (ticket === transition) action();
   }
-  function sourceLinks(page, target) {
+  function sourceLinks(page, target, sourceChapter = chapter) {
     target.replaceChildren(...[...new Set(page.match(/\d+/g) || [])].map(number => {
       const a = document.createElement('a');
-      a.href = sourceUrl(number);
-      a.target = '_blank'; a.rel = 'noopener'; a.textContent = sourceLabel(number) + ' ↗';
-      a.setAttribute('aria-label', sourceLabel(number) + ' 열기 (새 탭)');
+      a.href = lecture ? IELectures.source(sourceChapter, number) : sourceUrl(number);
+      const linkLabel = lecture ? sourceChapter.toUpperCase() + " 슬라이드 " + number : sourceLabel(number);
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = linkLabel + ' ↗';
+      a.setAttribute('aria-label', linkLabel + ' 열기 (새 탭)');
       return a;
     }));
   }
@@ -132,6 +133,8 @@
     $('question-path').textContent = [q.sectionTitle, ...q.path].join(' › ');
     $('question-topic').textContent = q.kind === 'keyword' ? '중심 키워드' : '중심 개념';
     $('question-statement').textContent = q.target;
+    window.renderLectureFigure($('lecture-figure'), q.figure);
+    if (q.kind === 'case') { $('question-kind').textContent='사례 적용'; $('question-topic').textContent=q.topic; }
     $('question-card').dataset.questionId = q.id;
     sourceLinks(q.page, $('source-links'));
     $('book-link').href = sourceUrl(q.page.match(/\d+/)[0]);
@@ -142,7 +145,7 @@
       text.className = 'statement-text'; text.textContent = choice.statement;
       checkbox.type = 'checkbox'; checkbox.className = 'choice-checkbox'; checkbox.dataset.choice = String(i + 1); checkbox.disabled = done;
       checkbox.addEventListener('change', () => choose(checkbox));
-      top.append(label, text, checkbox); links.className = 'source-links'; sourceLinks(choice.page, links); li.append(top, links);
+      top.append(label, text, checkbox); links.className = 'source-links'; sourceLinks(choice.page, links, choice.chapter); li.append(top, links);
       li.addEventListener('click', event => {
         if (done || event.target.closest('a,input,label,.statement-detail')) return;
         checkbox.click();
@@ -249,7 +252,7 @@
   });
   (async () => {
     try {
-      const responses = await Promise.all([fetch('/multi-data-' + chapter + '.json'), fetch('/quiz-data-' + chapter + '.json')]);
+      const responses = await Promise.all([fetch('/multi-data-' + chapter + '.json'), ...(lecture ? [] : [fetch('/quiz-data-' + chapter + '.json')])]);
       if (responses.some(r => !r.ok)) throw Error('Question source HTTP error');
       const [data, ox] = await Promise.all(responses.map(r => r.json()));
       if (data.chapter !== chapter) throw Error('Wrong chapter');

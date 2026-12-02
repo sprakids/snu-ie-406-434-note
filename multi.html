@@ -4,8 +4,9 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19398a">
   <title>다지선다 · 산업공학의 이해</title>
   <link rel="stylesheet" href="/quiz.css?v=retry-20261023"><link rel="stylesheet" href="/multi.css"><link rel="stylesheet" href="/site-info.css">
-  <script defer src="/multi-core.js?v=retry-20261023"></script><script defer src="/study-retry.js?v=retry-20261023"></script><script defer src="/multi.js?v=chapters-56"></script><script defer src="/site-info.js"></script>
-<link rel="stylesheet" href="/campus.css"><link rel="stylesheet" href="/campus-effects.css"><script defer src="/campus-effects.js"></script><script defer src="/campus-navigation.js"></script><link rel="stylesheet" href="/campus-theme.css"><script defer src="/campus-curves.js"></script></head>
+  <script defer src="/multi-core.js?v=retry-20261023"></script><script defer src="/study-retry.js?v=retry-20261023"></script><script defer src="/lecture-figures.js"></script>
+  <script defer src="/multi.js?v=chapters-56"></script><script defer src="/site-info.js"></script>
+<link rel="stylesheet" href="/campus.css"><link rel="stylesheet" href="/campus-effects.css"><script defer src="/campus-effects.js"></script><script defer src="/campus-navigation.js"></script><link rel="stylesheet" href="/campus-theme.css"><script defer src="/campus-curves.js"></script><link rel="stylesheet" href="/lecture-assessment.css"></head>
 <body class="campus-quiz campus-multi">
   <header class="site-header"><a class="site-name campus-logo-link" href="/" aria-label="메인 화면으로 이동"><span class="campus-logo-art"><img class="campus-brand-logo" src="/assets/snu-ie-logo.jpg" width="210" height="70" alt="서울대학교 산업공학과"><img class="campus-brand-logo campus-logo-dark" src="/assets/snu-ie-logo-dark.png" width="210" height="70" alt="" aria-hidden="true"></span><span class="campus-brand-caption">개인 학습 노트</span></a><nav aria-label="학습 페이지"><a href="/">메인</a><a href="/lecture-practice.html">수업자료 학습</a><a id="notes-link" href="/#1-4">키워드 학습</a><a id="ox-link" href="/quiz.html?chapter=1-4">OX 퀴즈</a><a id="book-link" href="/textbook.html?chapter=1-4&amp;page=23" target="_blank" rel="noopener">교재 열기 ↗</a></nav><button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="다크 모드" data-theme-toggle title="다크 모드로 전환"><span class="theme-label" aria-hidden="true">다크 모드</span><span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span></button></header>
   <main>
@@ -24,7 +25,8 @@
     <article id="question-card" class="question-card" hidden>
       <div class="question-top"><span id="position-text"></span><div class="question-tools"><span class="kind" id="question-kind"></span><button id="retry-question" type="button" title="이 문제의 답안과 초안을 지우고 다시 풀기">이 문제 다시 풀기</button></div></div>
       <p class="breadcrumb" id="question-path"></p><div class="topic-row"><p class="topic" id="question-topic"></p><div class="source-links" id="source-links" aria-label="중심 개념의 교재 출처"></div></div>
-      <h2 id="question-statement" tabindex="-1"></h2><p class="prompt">중심 키워드와 같은 단원의 비교 개념을 다룹니다. 옳은 설명을 모두 고르세요.</p>
+      <h2 id="question-statement" tabindex="-1"></h2>
+      <figure id="lecture-figure" class="lecture-figure" hidden></figure><p class="prompt">중심 키워드와 같은 단원의 비교 개념을 다룹니다. 옳은 설명을 모두 고르세요.</p>
       <ol id="statements" class="statements" aria-label="다섯 개의 선지"></ol>
       <form id="answer-form" class="answer-form" novalidate><label for="answer-input">맞는 선지 조합</label><p id="answer-help">선지를 누르면 선택한 조합이 표시됩니다. ㄱㄴㄷ 또는 123처럼 직접 입력할 수도 있습니다. 순서·띄어쓰기는 채점에 영향을 주지 않습니다.</p><div class="answer-row"><input id="answer-input" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="80" aria-describedby="answer-help answer-error" placeholder="예: ㄱㄷㅁ 또는 135"><button type="submit" id="submit-answer">채점하기</button></div><p id="answer-error" role="alert" hidden></p></form>
       <section id="feedback" class="feedback" aria-live="polite" hidden><p id="feedback-topic" class="feedback-label"></p><h3 id="feedback-title"></h3><p id="answer-diff"></p><p>각 선지 아래에서 참·거짓, 선택 여부와 교재 근거를 확인할 수 있습니다.</p></section>

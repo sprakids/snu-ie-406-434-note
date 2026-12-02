@@ -12,7 +12,7 @@
   }
   function eligible(bank, state) {
     return bank.questions.filter(q => (state.section === 'all' || q.sectionId === state.section) &&
-      (state.scope === 'all' || (state.scope === 'unanswered' ? !answered(state.answers, q.id) :
+      (state.scope === 'all' || (state.scope === 'figures' ? !!q.figure : state.scope === 'unanswered' ? !answered(state.answers, q.id) :
         answered(state.answers, q.id) && state.answers[q.id] !== q.answer))).map(q => q.id);
   }
   function restore(bank, saved) {
@@ -22,7 +22,7 @@
       if (saved.answers && typeof saved.answers[q.id] === 'boolean') state.answers[q.id] = saved.answers[q.id];
     }
     if (bank.sections.some(s => s.id === saved.section)) state.section = saved.section;
-    if (['all', 'unanswered', 'wrong'].includes(saved.scope)) state.scope = saved.scope;
+    if (['all', 'unanswered', 'wrong'].includes(saved.scope) || (saved.scope === 'figures' && bank.questions.some(q => q.figure))) state.scope = saved.scope;
     if (['textbook', 'random'].includes(saved.order)) state.order = saved.order;
     const candidates = new Set(eligible(bank, state));
     if (saved.bankVersion === bank.version && Array.isArray(saved.deck)) {

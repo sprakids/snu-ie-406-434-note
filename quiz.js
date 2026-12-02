@@ -8,10 +8,22 @@
   const chapterLabel = lecture ? IELectures.label(lecture) : ({'1-4':'1~4장 통합','8-9':'8~9장 통합'})[chapter] || chapter + '장';
   const sourceUrl = page => lecture ? IELectures.source(chapter, page) : '/textbook.html?chapter=' + chapter + '&page=' + page;
   const sourceLabel = page => lecture ? chapter.toUpperCase() + ' 슬라이드 ' + page : '교재 ' + page + '쪽';
-  const storageKey = 'snu-ie-ox-chapter-' + chapter + ([5, 6].includes(chapter) ? '-v2' : '-v1');
+  const advanced = !!lecture && new URLSearchParams(location.search).get('mode') === 'advanced';
+  const modeName = advanced ? '심화 OX' : lecture ? '기본 OX' : 'OX 퀴즈';
+  if (lecture) {
+    const nav = document.createElement('nav');
+    nav.className = 'chapter-tabs exam-mode-nav'; nav.setAttribute('aria-label', '학습 방식');
+    for (const [text, url] of [['기본 OX','/quiz.html?chapter='+chapter],['심화 OX','/quiz.html?chapter='+chapter+'&mode=advanced'],['실전 모의고사','/lecture-exam.html']]) {
+      const a = document.createElement('a'); a.href=url; a.textContent=text;
+      if (text === modeName) a.setAttribute('aria-current','page');
+      nav.append(a);
+    }
+    document.querySelector('.intro').after(nav);
+  }
+  const storageKey = advanced ? 'snu-ie-advanced-'+chapter+'-v1' : 'snu-ie-ox-chapter-' + chapter + ([5, 6].includes(chapter) ? '-v2' : '-v1');
   let bank, state, byId;
-  document.title = chapterLabel + ' OX 퀴즈 · 산업공학의 이해';
-  $('quiz-heading').textContent = chapterLabel + ' OX 퀴즈';
+  document.title = chapterLabel + ' ' + modeName + ' · 산업공학의 이해';
+  $('quiz-heading').textContent = chapterLabel + ' ' + modeName;
   $('chapter-' + chapter).setAttribute('aria-current', 'page');
   $('notes-link').href = lecture ? IELectures.note(chapter) : '/#' + chapter;
   $('multi-link').href = '/multi.html?chapter=' + chapter;
@@ -64,6 +76,8 @@
     $('question-path').textContent = [q.sectionTitle, ...q.path].join(' › ');
     $('question-topic').textContent = q.topic;
     $('question-statement').textContent = q.statement;
+    window.renderLectureFigure($('lecture-figure'), q.figure);
+    if (q.figure) $('question-kind').textContent = '자료 해석';
     $('question-card').dataset.questionId = q.id;
     $('question-card').dataset.chapter = chapter;
     $('keywords').replaceChildren(...q.keywords.map(keyword => { const span = document.createElement('span'); span.textContent = keyword; return span; }));
@@ -77,7 +91,7 @@
     $('feedback').hidden = !done;
     $('feedback').classList.toggle('wrong', done && choice !== q.answer);
     $('feedback-title').textContent = done ? (choice === q.answer ? '정답입니다.' : '다시 확인해 보세요.') + ' 정답 ' + (q.answer ? 'O' : 'X') : '';
-    $('explanation').textContent = done ? q.explanation : '';
+    $('explanation').textContent = done ? (q.fault ? '틀린 부분 ‘' + q.fault + '’. ' : '') + q.explanation : '';
     $('application-note').hidden = q.kind !== 'application';
     $('position').value = index + 1; $('position').max = state.deck.length;
     $('previous').disabled = index <= 0; $('next').disabled = index >= state.deck.length - 1;
@@ -132,7 +146,7 @@
   });
   (async () => {
     try {
-      const response = await fetch('/quiz-data-' + chapter + '.json');
+      const response = await fetch((advanced ? '/advanced-data-' : '/quiz-data-') + chapter + '.json');
       if (!response.ok) throw Error('Quiz bank HTTP ' + response.status);
       bank = await response.json();
       if (bank.chapter !== chapter || !Array.isArray(bank.questions) || !bank.questions.length) throw Error('Invalid quiz bank');
@@ -140,6 +154,10 @@
       let saved;
       try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { storageWarning(); }
       state = core.rebuild(bank, core.restore(bank, saved));
+      if (advanced && bank.questions.some(q => q.figure)) {
+        const count = bank.questions.filter(q => q.figure).length;
+        $('scope').add(new Option('계산과 자료 해석 (' + count + '문항)', 'figures'));
+      }
       for (const section of bank.sections) {
         const option = document.createElement('option'); option.value = section.id;
         option.textContent = section.title + ' (' + bank.questions.filter(q => q.sectionId === section.id).length + '문항)';

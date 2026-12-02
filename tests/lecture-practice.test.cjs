@@ -32,8 +32,27 @@ for (const [i,course] of courses.entries()) {
     assert.equal(ox.questions.length,ox.questionCount);
     assert.equal(bank.questions.length,bank.questionCount);
     assert.equal(ox.sections.length,data.length);
-    const covered=new Set(bank.questions.flatMap(q=>q.choices.map(c=>c.id)));
-    assert.equal(covered.size,ox.questions.length);
+    const advanced=load('advanced-data-'+key+'.json');
+    const allTerms=new Set(sourceRows.flatMap(row=>Array.from(row.text.matchAll(/\[\[([^\]]+)\]\]/g),m=>m[1].split('|')[0])));
+    const concepts=advanced.questions.filter(q=>!q.figure);
+    const slots=sourceRows.flatMap(row=>Array.from(row.text.matchAll(/\[\[([^\]]+)\]\]/g),(_,i)=>row.id+':'+i));
+    assert.equal(concepts.length,slots.length);
+    assert.deepEqual(new Set(concepts.map(q=>q.sourceSlot)),new Set(slots));
+    assert.deepEqual(new Set(concepts.map(q=>q.topic)),allTerms);
+    assert.equal(new Set(advanced.questions.map(q=>q.statement)).size,advanced.questions.length);
+    for (const q of advanced.questions) {
+      assert.ok(q.explanation && !/[〔〕{}]/.test(q.statement));
+      assert.ok(q.answer ? !q.fault : q.fault && q.statement.includes(q.fault));
+      assert.ok(q.page.match(/\d+/g).every(p=>+p>=1 && +p<=course.count));
+    }
+    assert.equal(bank.format,'case-v1');
+    for (const s of bank.sections) assert.equal(bank.questions.filter(q=>q.sectionId===s.id).length,2);
+    for (const c of bank.questions.flatMap(q=>q.choices)) {
+      assert.ok(c.explanation && c.statement);
+      const doc=courses.find(course=>course.id===c.chapter);
+      assert.ok(doc && c.page.match(/\d+/g).every(p=>+p>=1 && +p<=doc.count));
+    }
+    assert.ok(ox.questions.every(q=>!/[〔〕]/.test(q.statement)));
     assert.equal(new Set(ox.questions.map(q=>q.id)).size,ox.questions.length);
     for(const q of ox.questions) {
       assert.ok(q.statement && q.explanation && q.sourceText);

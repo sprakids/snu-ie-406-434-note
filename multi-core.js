@@ -21,6 +21,17 @@
     return [...value].map(n => mode === 'numbers' ? n : letters[Number(n) - 1]).join('·');
   }
   function hydrate(data, ox) {
+    if (data.format === 'case-v1') {
+      if (!Array.isArray(data.questions) || !data.questions.length || !Array.isArray(data.sections)) throw Error('Invalid case bank');
+      const sections = new Set(data.sections.map(s => s.id));
+      for (const q of data.questions) {
+        if (!sections.has(q.sectionId) || !q.target || !Array.isArray(q.choices) || q.choices.length !== 5 ||
+          new Set(q.choices.map(c => c.statement)).size !== 5 || q.choices.some(c => !c.statement || !c.explanation ||
+            typeof c.answer !== 'boolean' || !/^ie0[1-8]$/.test(c.chapter) || !/^\d+(?:[–-]\d+)?$/.test(c.page)) ||
+          !q.choices.some(c => c.answer) || q.choices.every(c => c.answer)) throw Error('Invalid case choices');
+      }
+      return data;
+    }
     if (data.chapter !== ox.chapter || !Array.isArray(data.questions) || !data.questions.length) throw Error('Invalid multi bank');
     const claims = new Map(ox.questions.filter(q => q.kind === 'concept').map(q => [q.id, { ...q, ...(data.overrides?.[q.id] || {}) }]));
     const questions = data.questions.map(q => {
