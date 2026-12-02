@@ -57,9 +57,10 @@ def reviewed_questions(key, titles, terms):
              for term, locations in terms.items() for sid, slide, _, row_id, slot in locations}
     slides = json.loads((DATA.parents[1] / 'assets' / 'lectures' / key / 'lessons.json').read_text(encoding='utf8'))
     revisions = json.loads((DATA / 'exam-v1-revisions.json').read_text(encoding='utf8'))
+    edition_two = json.loads((DATA / 'exam-v2-revisions.json').read_text(encoding='utf8'))
     charts = {}
     for (sid, slide, kind, caption, columns, cells), (stem,) in groups('charts.txt'):
-        if sid in titles:
+        if sid.split('/')[0] in titles:
             figure = dict(type=kind, caption=caption, columns=columns.split(','),
                           rows=[row.split(',') for row in cells.split(';')])
             assert all(len(row) == len(figure['columns']) for row in figure['rows'])
@@ -68,7 +69,8 @@ def reviewed_questions(key, titles, terms):
     result = []
     for (concept, definition), lines in groups('concepts-' + key[2:] + '.txt'):
         for line in lines:
-            qid, slot, topic, verdict, skill, statement, fault, correction, reason = line.split('|')
+            qid, slot, topic, verdict, skill, statement, fault, correction, reason, difficulty, context, refs, chart, display_topic = line.split('|')
+            assert difficulty in ('basic', 'standard', 'advanced', 'challenge'), qid
             answer = verdict == 'O'
             assert verdict in ('O', 'X') and qid.startswith(key + '-adv-')
             assert definition and reason and statement and (not fault and not correction if answer else
@@ -81,14 +83,21 @@ def reviewed_questions(key, titles, terms):
                 term, sid, slide = slots.pop(slot)
                 assert topic == term, qid
                 extra = dict(kind='concept', sourceSlot=slot)
-            physical = page(key, slide)
-            printed = {n:slides[int(n)-1].get('printed') for n in physical.split('–')} if key == 'ie08' else {}
+            if chart:
+                _, chart_stem, figure = charts[chart]
+                extra.update(figure=figure, stem=chart_stem, stimulusId=key+'-chart-'+chart)
+            if context:
+                extra['stem'] = ' '.join(filter(None, [extra.get('stem'), context]))
+            physical = ', '.join(page(key, ref) for ref in (refs or slide).split(','))
+            printed = {n:slides[int(n)-1].get('printed') for n in re.findall(r'\d+', physical)} if key == 'ie08' else {}
             index = len(result)
             q = dict(id=qid, itemId=qid, chapter=key, sectionId=sid, sectionTitle=titles[sid], path=[],
-                     topic=topic, keywords=[topic], page=physical, printedPages=printed,
+                     topic=display_topic or topic, keywords=[display_topic or topic], page=physical, printedPages=printed,
                      statement=statement, answer=answer, fault=fault, correctedStatement=correction or statement,
-                     conceptId=concept, conceptExplanation=definition, explanation=reason, skill=skill,
+                     conceptId=concept, conceptExplanation=definition, explanation=reason, skill=skill, difficulty=difficulty,
                      order=index, itemOrder=index, sourceRow=0, **extra)
+            if display_topic and not slot.startswith('figure:'):
+                q['sourceTerm'] = topic
             if slot == 'figure:8-5':
                 previous = Decimal(0)
                 probabilities = []
@@ -100,6 +109,8 @@ def reviewed_questions(key, titles, terms):
                     columns=['수요(부)', '누적확률', '해당 수요의 확률'], rows=probabilities)
             if qid in revisions:
                 q['previous'] = revisions[qid]
+            if qid in edition_two:
+                q['previousV2'] = edition_two[qid]
             result.append(q)
     assert not slots and len({q['id'] for q in result}) == len(result)
     return result

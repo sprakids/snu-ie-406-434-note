@@ -6,7 +6,8 @@
   let state, showAll = false;
   const shuffle = array => IEQuiz.shuffle(array);
   function newExam() {
-    return { ids: IELectureExam.selectPaper(banks, shuffle), edition: 2, index: 0, answers: {}, submitted: false };
+    const history = state ? [...(state.history || []), state.ids].slice(-4) : [];
+    return { history, ids: IELectureExam.selectPaper(banks, shuffle, Math.random, history), edition: 3, index: 0, answers: {}, submitted: false };
   }
   const question = id => IELectureExam.questionForEdition(questions.get(id), state.edition);
   const complete = id => typeof state.answers[id] === 'boolean';
@@ -19,7 +20,8 @@
     for (const id of saved.ids) {
       if(typeof saved.answers?.[id]==='boolean') answers[id]=saved.answers[id];
     }
-    return {ids:saved.ids, edition:saved.edition === 2 ? 2 : 1, index:Number.isInteger(saved.index) && saved.index>=0 && saved.index<30 ? saved.index : 0,
+    return {ids:saved.ids, history: Array.isArray(saved.history) ? saved.history.slice(-4).filter(Array.isArray).map(paper => paper.filter(id => questions.has(id)).slice(0,30)) : [],
+      edition:[2,3].includes(saved.edition) ? saved.edition : 1, index:Number.isInteger(saved.index) && saved.index>=0 && saved.index<30 ? saved.index : 0,
       answers, submitted:saved.submitted === true && saved.ids.every(id=>id in answers)};
   }
   function save() {
@@ -84,7 +86,7 @@
     }
     const verdict = element('h3','내 답 '+(state.answers[id]?'O':'X')+' / 정답 '+(q.answer?'O':'X'));
     feedback.prepend(verdict);
-    for (const [heading, text] of [['핵심 개념', q.conceptExplanation], ['판정 근거', q.explanation],
+    for (const [heading, text] of [['관련 개념', state.edition === 3 && q.topic], ['핵심 개념', q.conceptExplanation], ['판정 근거', q.explanation],
       ['올바른 진술', !q.answer && q.correctedStatement]]) {
       if (!text) continue;
       const label = element('p', heading);

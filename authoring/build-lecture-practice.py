@@ -206,7 +206,7 @@ def content(course, advanced_only=False):
             continue
         bank = dict(metadata, questionCount=len(deck), itemCount=len(deck), questions=deck)
         if prefix == 'advanced':
-            bank['version'] = 2
+            bank['version'] = 3
         if prefix == 'multi':
             bank.update(format='case-v1', version=2)
         write(f'{prefix}-data-{key}.json', encode(bank)+'\n')

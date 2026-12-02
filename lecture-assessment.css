@@ -48,3 +48,5 @@ html[data-theme=dark] .campus-quiz #exam-submit {color:var(--campus-menu)}
   .exam-nav {grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
   .exam-review summary {gap:6px}
 }
+
+.topic-row[hidden], #keywords[hidden], #book-link[hidden], #question-path[hidden] { display: none; }

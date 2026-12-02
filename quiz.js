@@ -22,7 +22,7 @@
   }
   const storageKey = advanced ? 'snu-ie-advanced-'+chapter+'-v1' : 'snu-ie-ox-chapter-' + chapter + ([5, 6].includes(chapter) ? '-v2' : '-v1');
   let bank, state, byId;
-  const historicalQuestions = new Map();
+  const historicalQuestions = new Map(), answerEditions = {};
   document.title = chapterLabel + ' ' + modeName + ' | 산업공학의 이해 학습';
   $('quiz-heading').textContent = chapterLabel + ' ' + modeName;
   $('chapter-' + chapter).setAttribute('aria-current', 'page');
@@ -37,11 +37,14 @@
     if (advanced) {
       for (const [id, currentEdition] of historicalQuestions) {
         if (!core.answered(state.answers, id)) {
-          Object.assign(byId.get(id), currentEdition);
+          const question = byId.get(id);
+          for (const key of Object.keys(question)) if (!(key in currentEdition)) delete question[key];
+          Object.assign(question, currentEdition);
+          delete answerEditions[id];
           historicalQuestions.delete(id);
         }
       }
-      state.previousEditionIds = [...historicalQuestions.keys()];
+      state.answerEditions = answerEditions;
     }
     try { localStorage.setItem(storageKey, JSON.stringify(state)); }
     catch { storageWarning(); }
@@ -78,14 +81,18 @@
     $('order-note').textContent = state.order === 'random' ? (['1-4','8-9'].includes(chapter) ? chapterLabel + ' 중 선택한 범위 전체를 장·단원 경계 없이 섞습니다.' : '선택한 범위 안에서 단원 경계 없이 섞습니다.') + '  “다시 섞기”는 풀이 기록을 유지합니다.' : (lecture ? '강의자료의' : '교재의') + ' 단원·학습 항목 순서를 따라 학습합니다. 같은 항목의 관련 문항은 함께 배치됩니다.';
     $('reshuffle').disabled = state.order !== 'random' || state.deck.length < 2;
     if (!q) {
+      if (advanced) { $('book-link').hidden = true; $('book-link').removeAttribute('href'); }
       $('empty-title').textContent = state.scope === 'wrong' ? '현재 범위에 남은 오답이 없습니다.' : state.scope === 'unanswered' ? '현재 범위의 문제를 모두 풀었습니다.' : '현재 범위에 문제가 없습니다.';
       $('empty-text').textContent = '학습 단원이나 범위를 바꾸어 계속 공부할 수 있습니다.';
       return;
     }
+    const done = core.answered(state.answers, q.id), choice = state.answers[q.id];
+    const showHints = !advanced || done;
+    for (const node of [$('question-path'), $('question-topic').parentElement, $('keywords'), $('book-link')]) node.hidden = !showHints;
     $('position-text').textContent = '문제 ' + (index + 1) + ' / ' + state.deck.length;
     $('question-kind').textContent = q.kind === 'application' ? '공식 적용 연습' : '개념 확인';
-    $('question-path').textContent = [q.sectionTitle, ...q.path].join(' › ');
-    $('question-topic').textContent = q.topic;
+    $('question-path').textContent = showHints ? [q.sectionTitle, ...q.path].join(' › ') : '';
+    $('question-topic').textContent = showHints ? q.topic : '';
     $('question-stem').hidden = !q.stem;
     $('question-stem').textContent = q.stem || '';
     $('question-statement').textContent = q.statement;
@@ -93,9 +100,10 @@
     if (q.figure) $('question-kind').textContent = '자료 해석';
     $('question-card').dataset.questionId = q.id;
     $('question-card').dataset.chapter = chapter;
-    $('keywords').replaceChildren(...q.keywords.map(keyword => { const span = document.createElement('span'); span.textContent = keyword; return span; }));
-    sources(q);
-    const done = core.answered(state.answers, q.id), choice = state.answers[q.id];
+    $('keywords').replaceChildren(...(showHints ? q.keywords : []).map(keyword => { const span = document.createElement('span'); span.textContent = keyword; return span; }));
+    if (showHints) sources(q);
+    else { $('source-links').replaceChildren(); $('book-link').removeAttribute('href'); }
+
     for (const [id, value] of [['choose-o', true], ['choose-x', false]]) {
       $(id).disabled = done;
       $(id).classList.toggle('selected', done && choice === value);
@@ -182,13 +190,19 @@
       let saved;
       try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { storageWarning(); }
       if (advanced && saved) {
-        const legacyIds = new Set(saved.bankVersion === 1 ? Object.keys(saved.answers || {}) : saved.previousEditionIds || []);
+        const firstEdition = new Set(saved.previousEditionIds || []);
         for (const q of bank.questions) {
-          if (!q.previous || !legacyIds.has(q.id) || !core.answered(saved.answers || {}, q.id)) continue;
+          if (!core.answered(saved.answers || {}, q.id)) continue;
+          const edition = saved.bankVersion === 1 || (saved.bankVersion === 2 && firstEdition.has(q.id)) ? 1 :
+            saved.bankVersion === 2 ? 2 : saved.answerEditions?.[q.id];
+          if (edition !== 1 && edition !== 2) continue;
+          const original = IELectureExam.questionForEdition(q, edition);
           historicalQuestions.set(q.id, { ...q });
-          Object.assign(q, q.previous, { conceptExplanation: '', correctedStatement: '' });
+          for (const key of Object.keys(q)) if (!(key in original)) delete q[key];
+          Object.assign(q, original);
+          answerEditions[q.id] = edition;
         }
-        if (saved.bankVersion === 1) saved.bankVersion = bank.version;
+        if ([1, 2].includes(saved.bankVersion)) saved.bankVersion = bank.version;
       }
       state = core.rebuild(bank, core.restore(bank, saved));
       if (advanced && bank.questions.some(q => q.figure)) {

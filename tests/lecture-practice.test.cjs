@@ -34,11 +34,11 @@ for (const [i,course] of courses.entries()) {
     assert.equal(ox.sections.length,data.length);
     const advanced=load('advanced-data-'+key+'.json');
     const allTerms=new Set(sourceRows.flatMap(row=>Array.from(row.text.matchAll(/\[\[([^\]]+)\]\]/g),m=>m[1].split('|')[0])));
-    const concepts=advanced.questions.filter(q=>!q.figure);
+    const concepts=advanced.questions.filter(q=>q.sourceSlot);
     const slots=sourceRows.flatMap(row=>Array.from(row.text.matchAll(/\[\[([^\]]+)\]\]/g),(_,i)=>row.id+':'+i));
     assert.equal(concepts.length,slots.length);
     assert.deepEqual(new Set(concepts.map(q=>q.sourceSlot)),new Set(slots));
-    assert.deepEqual(new Set(concepts.map(q=>q.topic)),allTerms);
+    assert.deepEqual(new Set(concepts.map(q=>q.sourceTerm || q.topic)),allTerms);
     assert.equal(new Set(advanced.questions.map(q=>q.statement)).size,advanced.questions.length);
     for (const q of advanced.questions) {
       assert.ok(q.explanation && !/[〔〕{}]/.test(q.statement));
