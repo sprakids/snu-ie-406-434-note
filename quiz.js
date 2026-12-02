@@ -2,16 +2,20 @@
   'use strict';
   const $ = id => document.getElementById(id), core = window.IEQuiz;
   const requested = new URLSearchParams(location.search).get('chapter');
-  const chapter = ['1-4','8-9'].includes(requested) ? requested : requested === '10' ? 10 : 7;
-  const chapterLabel = ({'1-4':'1~4장 통합','8-9':'8~9장 통합'})[chapter] || chapter + '장';
-  const storageKey = 'snu-ie-ox-chapter-' + chapter + '-v1';
+  const lecture = IELectures.courses.find(course => course.id === requested);
+  if (lecture) IELectures.setupQuiz(lecture);
+  const chapter = lecture?.id || IEChapters.bankId(requested, 7);
+  const chapterLabel = lecture ? IELectures.label(lecture) : ({'1-4':'1~4장 통합','8-9':'8~9장 통합'})[chapter] || chapter + '장';
+  const sourceUrl = page => lecture ? IELectures.source(chapter, page) : '/textbook.html?chapter=' + chapter + '&page=' + page;
+  const sourceLabel = page => lecture ? chapter.toUpperCase() + ' 슬라이드 ' + page : '교재 ' + page + '쪽';
+  const storageKey = 'snu-ie-ox-chapter-' + chapter + ([5, 6].includes(chapter) ? '-v2' : '-v1');
   let bank, state, byId;
   document.title = chapterLabel + ' OX 퀴즈 · 산업공학의 이해';
   $('quiz-heading').textContent = chapterLabel + ' OX 퀴즈';
   $('chapter-' + chapter).setAttribute('aria-current', 'page');
-  $('notes-link').href = '/#' + chapter;
+  $('notes-link').href = lecture ? IELectures.note(chapter) : '/#' + chapter;
   $('multi-link').href = '/multi.html?chapter=' + chapter;
-  $('book-link').href = '/textbook.html?chapter=' + chapter + '&page=' + (chapter === '1-4' ? 23 : chapter === '8-9' ? 249 : chapter === 10 ? 303 : 195);
+  $('book-link').href = sourceUrl(lecture ? 1 : IEChapters.first(chapter));
   function storageWarning() {
     $('save-status').textContent = '이 브라우저에서 기록을 저장하지 못했습니다. 퀴즈는 계속 풀 수 있지만 새로고침하면 이번 기록이 사라질 수 있습니다.';
     $('save-status').classList.add('storage-warning');
@@ -36,19 +40,19 @@
     const pages = [...new Set(q.page.match(/\d+/g) || [])];
     $('source-links').replaceChildren(...pages.map(page => {
       const a = document.createElement('a');
-      a.href = '/textbook.html?chapter=' + chapter + '&page=' + page;
-      a.target = '_blank'; a.rel = 'noopener'; a.textContent = '교재 ' + page + '쪽 ↗';
-      a.setAttribute('aria-label', '교재 ' + page + '쪽 열기 (새 탭)');
+      a.href = sourceUrl(page);
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = sourceLabel(page) + ' ↗';
+      a.setAttribute('aria-label', sourceLabel(page) + ' 열기 (새 탭)');
       return a;
     }));
-    $('book-link').href = '/textbook.html?chapter=' + chapter + '&page=' + pages[0];
+    $('book-link').href = sourceUrl(pages[0]);
   }
   function render() {
     const q = current(), index = state.deck.indexOf(state.current);
     rangeRetry.refresh();
     stats();
     $('question-card').hidden = !q; $('empty').hidden = !!q;
-    $('order-note').textContent = state.order === 'random' ? (['1-4','8-9'].includes(chapter) ? chapterLabel + ' 중 선택한 범위 전체를 장·단원 경계 없이 섞습니다.' : '선택한 범위 안에서 단원 경계 없이 섞습니다.') + '  “다시 섞기”는 풀이 기록을 유지합니다.' : '교재의 단원·학습 항목 순서를 따라 학습합니다. 같은 항목의 관련 문항은 함께 배치됩니다.';
+    $('order-note').textContent = state.order === 'random' ? (['1-4','8-9'].includes(chapter) ? chapterLabel + ' 중 선택한 범위 전체를 장·단원 경계 없이 섞습니다.' : '선택한 범위 안에서 단원 경계 없이 섞습니다.') + '  “다시 섞기”는 풀이 기록을 유지합니다.' : (lecture ? '강의자료의' : '교재의') + ' 단원·학습 항목 순서를 따라 학습합니다. 같은 항목의 관련 문항은 함께 배치됩니다.';
     $('reshuffle').disabled = state.order !== 'random' || state.deck.length < 2;
     if (!q) {
       $('empty-title').textContent = state.scope === 'wrong' ? '현재 범위에 남은 오답이 없습니다.' : state.scope === 'unanswered' ? '현재 범위의 문제를 모두 풀었습니다.' : '현재 범위에 문제가 없습니다.';

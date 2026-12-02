@@ -67,7 +67,7 @@ def build(chapter):
                  'c4-designvars': '조직 설계의 변수', 'c8-coefficients': '목적함수 계수의 변화',
                  'payback-limitations': '회수기간법의 한계',
                  'design-display-control-environment': '표시장치·조작장치·환경요소'}.get(item['id'], source.topic(item))
-        targets = [(title, own[0][0], 'concept')]
+        targets = [(item.get('topic', title), own[0][0], 'concept')]
         for k in keywords:
             primary = next(key for key, p in own if k in p[True]['keywords'])
             targets.append((k, primary, 'keyword'))

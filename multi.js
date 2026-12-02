@@ -2,18 +2,22 @@
   'use strict';
   const $ = id => document.getElementById(id), core = window.IEMulti;
   const requested = new URLSearchParams(location.search).get('chapter');
-  const chapter = ['1-4', '8-9'].includes(requested) ? requested : requested === '10' ? 10 : requested === '7' ? 7 : '1-4';
-  const chapterLabel = ({ '1-4': '1~4장 통합', '8-9': '8~9장 통합' })[chapter] || chapter + '장';
-  const storageKey = 'snu-ie-multi-chapter-' + chapter + '-v1';
+  const lecture = IELectures.courses.find(course => course.id === requested);
+  if (lecture) IELectures.setupQuiz(lecture);
+  const chapter = lecture?.id || IEChapters.bankId(requested, '1-4');
+  const chapterLabel = lecture ? IELectures.label(lecture) : ({ '1-4': '1~4장 통합', '8-9': '8~9장 통합' })[chapter] || chapter + '장';
+  const sourceUrl = page => lecture ? IELectures.source(chapter, page) : '/textbook.html?chapter=' + chapter + '&page=' + page;
+  const sourceLabel = page => lecture ? chapter.toUpperCase() + ' 슬라이드 ' + page : '교재 ' + page + '쪽';
+  const storageKey = 'snu-ie-multi-chapter-' + chapter + ([5, 6].includes(chapter) ? '-v2' : '-v1');
   const input = $('answer-input');
   let bank, state, byId, renderedId = null, composing = false, lastComposition = 0, enterTicket = null, transition = 0;
   let pendingChoices = null, choiceTimer = null;
   document.title = chapterLabel + ' 다지선다 · 산업공학의 이해';
   $('quiz-heading').textContent = chapterLabel + ' 다지선다';
   $('chapter-' + chapter).setAttribute('aria-current', 'page');
-  $('notes-link').href = '/#' + chapter;
+  $('notes-link').href = lecture ? IELectures.note(chapter) : '/#' + chapter;
   $('ox-link').href = '/quiz.html?chapter=' + chapter;
-  $('book-link').href = '/textbook.html?chapter=' + chapter + '&page=' + ({ '1-4': 23, 7: 195, '8-9': 249, 10: 303 })[chapter];
+  $('book-link').href = sourceUrl(lecture ? 1 : IEChapters.first(chapter));
   function storageWarning() {
     $('save-status').textContent = '이 브라우저에서 기록을 저장하지 못했습니다. 학습은 계속할 수 있지만 새로고침하면 이번 기록이 사라질 수 있습니다.';
     $('save-status').classList.add('storage-warning');
@@ -41,9 +45,9 @@
   function sourceLinks(page, target) {
     target.replaceChildren(...[...new Set(page.match(/\d+/g) || [])].map(number => {
       const a = document.createElement('a');
-      a.href = '/textbook.html?chapter=' + chapter + '&page=' + number;
-      a.target = '_blank'; a.rel = 'noopener'; a.textContent = '교재 ' + number + '쪽 ↗';
-      a.setAttribute('aria-label', '교재 ' + number + '쪽 열기 (새 탭)');
+      a.href = sourceUrl(number);
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = sourceLabel(number) + ' ↗';
+      a.setAttribute('aria-label', sourceLabel(number) + ' 열기 (새 탭)');
       return a;
     }));
   }
@@ -115,7 +119,7 @@
     const q = current(), index = state.deck.indexOf(state.current);
     rangeRetry.refresh();
     stats(); $('question-card').hidden = !q; $('empty').hidden = !!q;
-    $('order-note').textContent = (state.order === 'random' ? '선택한 범위 전체를 단원 경계 없이 섞습니다.' : '교재의 단원·학습 항목 순서대로 개념과 각 키워드를 확인합니다.') + ' 선지는 문제가 다시 나올 때마다 섞이며, 이전 선택은 바뀐 위치에 맞춰 표시됩니다.';
+    $('order-note').textContent = (state.order === 'random' ? '선택한 범위 전체를 단원 경계 없이 섞습니다.' : (lecture ? '강의자료의' : '교재의') + ' 단원·학습 항목 순서대로 개념과 각 키워드를 확인합니다.') + ' 선지는 문제가 다시 나올 때마다 섞이며, 이전 선택은 바뀐 위치에 맞춰 표시됩니다.';
     $('reshuffle').disabled = state.order !== 'random' || state.deck.length < 2;
     if (!q) {
       $('empty-title').textContent = state.scope === 'wrong' ? '현재 범위에 남은 오답이 없습니다.' : state.scope === 'unanswered' ? '현재 범위의 문제를 모두 풀었습니다.' : '현재 범위에 문제가 없습니다.';
@@ -130,7 +134,7 @@
     $('question-statement').textContent = q.target;
     $('question-card').dataset.questionId = q.id;
     sourceLinks(q.page, $('source-links'));
-    $('book-link').href = '/textbook.html?chapter=' + chapter + '&page=' + q.page.match(/\d+/)[0];
+    $('book-link').href = sourceUrl(q.page.match(/\d+/)[0]);
     $('statements').replaceChildren(...view.choices.map((choice, i) => {
       const li = document.createElement('li'), top = document.createElement('label'), label = document.createElement('span'), text = document.createElement('span'), checkbox = document.createElement('input'), links = document.createElement('div');
       li.className = 'statement'; li.classList.toggle('selection-locked', done); top.className = 'statement-top statement-choice'; label.className = 'choice-label';

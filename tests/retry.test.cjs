@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ox = require('../quiz-core.js'), multi = require('../multi-core.js');
 const read = name => JSON.parse(fs.readFileSync(path.join(__dirname, '..', name), 'utf8'));
-for (const chapter of ['1-4', 7, '8-9', 10]) {
+for (const chapter of ['1-4', 5, 6, 7, '8-9', 10]) {
   const quizBank = read(`quiz-data-${chapter}.json`);
   for (const [kind, core, bank] of [['OX', ox, quizBank], ['다지선다', multi, multi.hydrate(read(`multi-data-${chapter}.json`), quizBank)]]) {
     function seeded() {

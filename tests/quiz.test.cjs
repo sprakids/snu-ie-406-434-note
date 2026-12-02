@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const core = require('../quiz-core.js');
 const root = path.resolve(__dirname, '..');
-const banks = ['1-4', 7, '8-9', 10].map(chapter => JSON.parse(fs.readFileSync(path.join(root, `quiz-data-${chapter}.json`), 'utf8')));
+const banks = ['1-4', 5, 6, 7, '8-9', 10].map(chapter => JSON.parse(fs.readFileSync(path.join(root, `quiz-data-${chapter}.json`), 'utf8')));
 const sourceItems = chapter => {
   const html = fs.readFileSync(path.join(root, `chapter-${chapter}.html`), 'utf8');
   const sections = JSON.parse(html.match(/<script id="content-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);

@@ -1,0 +1,3628 @@
+[
+  {
+    "id": 1,
+    "title": "산업공학의 정의 및 역사",
+    "sections": [
+      {
+        "id": "1-1",
+        "title": "산업과 공학의 정의",
+        "pages": "2~6",
+        "rows": [
+          {
+            "id": "1-1-1",
+            "depth": 0,
+            "text": "산업: 노동, 자본, 원료 등을 투입하여 [[재화]]와 [[서비스]]를 생산하고 제공하는 활동",
+            "unordered": false
+          },
+          {
+            "id": "1-1-2",
+            "depth": 1,
+            "text": "경제학적 분류 → [[수요자|소비자]] 관점 / 공학적 분류 → [[생산자]] 관점",
+            "unordered": false
+          },
+          {
+            "id": "1-1-3",
+            "depth": 1,
+            "text": "콜린 클라크의 분류",
+            "unordered": false
+          },
+          {
+            "id": "1-1-4",
+            "depth": 2,
+            "text": "[[1차 산업|1차]] → 자연환경에서 직접 생산, 농업·어업",
+            "unordered": false
+          },
+          {
+            "id": "1-1-5",
+            "depth": 2,
+            "text": "[[2차 산업|2차]] → 자원 가공 및 생산, 제조업·건설업 (PPT에서는 광업·방송업도 포함)",
+            "unordered": false
+          },
+          {
+            "id": "1-1-6",
+            "depth": 2,
+            "text": "[[3차 산업|3차]] → 유통, 금융, 보험 등",
+            "unordered": false
+          },
+          {
+            "id": "1-1-7",
+            "depth": 1,
+            "text": "국제표준산업분류 → [[ISIC|International Standard Industrial Classification]] / Division → Group → Class",
+            "unordered": false
+          },
+          {
+            "id": "1-1-8",
+            "depth": 0,
+            "text": "공학: 과학법칙을 [[창조적으로 적용|창조적 적용]]하여 실용적인 문제를 해결",
+            "unordered": false
+          },
+          {
+            "id": "1-1-9",
+            "depth": 1,
+            "text": "업무 → 설계·개발 / 제작·운영 / 작동 예측",
+            "unordered": false
+          },
+          {
+            "id": "1-1-10",
+            "depth": 1,
+            "text": "고려사항 → [[기능적 요구사항|기능]] / [[경제성|운영의 경제성]] / [[안전|안전성]]",
+            "unordered": false
+          },
+          {
+            "id": "1-1-11",
+            "depth": 1,
+            "text": "인문학 → [[정성적 설명|정성적]]과 직관 / 과학 → [[정량적 설명|정량적]]과 자연법칙 / 공학 → 활용과 실용적 처방",
+            "unordered": false
+          },
+          {
+            "id": "1-1-12",
+            "depth": 1,
+            "text": "공학의 대상 → [[인위적인 자연|인위적 자연]]",
+            "unordered": false
+          },
+          {
+            "id": "1-1-13",
+            "depth": 1,
+            "text": "물리적 환경에 대한 [[훈련된 설계|Disciplined Design]] → 경제적 환경에서 [[효용]] 창출",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "1-2",
+        "title": "산업공학의 정의와 핵심어",
+        "pages": "7~9",
+        "rows": [
+          {
+            "id": "1-2-1",
+            "depth": 0,
+            "text": "산업공학: 통합 시스템의 설계, 개선, 구현을 효율적·효과적으로 수행",
+            "unordered": false
+          },
+          {
+            "id": "1-2-2",
+            "depth": 1,
+            "text": "통합 시스템의 5요소 → [[사람|인간]] / [[재료]] / [[정보]] / [[설비]] / [[에너지]]",
+            "unordered": true
+          },
+          {
+            "id": "1-2-3",
+            "depth": 1,
+            "text": "수행 업무 3가지 → [[설계]] / [[개선]] / [[구현]]",
+            "unordered": true
+          },
+          {
+            "id": "1-2-4",
+            "depth": 1,
+            "text": "추구 가치 → [[효율성]] / [[효과성]]",
+            "unordered": true
+          },
+          {
+            "id": "1-2-5",
+            "depth": 0,
+            "text": "관련 학문과의 관계",
+            "unordered": false
+          },
+          {
+            "id": "1-2-6",
+            "depth": 1,
+            "text": "경영학 → [[문제영역|문제 영역]] / 수학 → [[방법론]] / 전산학 → [[활용도구|활용 도구]]",
+            "unordered": false
+          },
+          {
+            "id": "1-2-7",
+            "depth": 0,
+            "text": "산업공학의 핵심 정의: [[데이터|Data]]를 기반으로 [[시스템|System]]의 [[최적화|Optimization]]를 추구하는 학문",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "1-3",
+        "title": "시스템과 시스템적 사고",
+        "pages": "10~14",
+        "rows": [
+          {
+            "id": "1-3-1",
+            "depth": 0,
+            "text": "시스템: 공통의 목표를 위해 상호작용 또는 상호의존하는 부분들의 전체",
+            "unordered": false
+          },
+          {
+            "id": "1-3-2",
+            "depth": 1,
+            "text": "기본 구조 → [[입력|Input]] → [[처리|Processor|프로세서]] → [[출력|Output]]",
+            "unordered": false
+          },
+          {
+            "id": "1-3-3",
+            "depth": 1,
+            "text": "[[통제|Control|제어]] → 작동 조절 / [[피드백|Feedback]] → 출력 정보를 다시 전달",
+            "unordered": false
+          },
+          {
+            "id": "1-3-4",
+            "depth": 1,
+            "text": "[[경계|Boundary]] → 시스템 안팎 구분 / [[환경|Environment]] → 외부 영향 요인",
+            "unordered": false
+          },
+          {
+            "id": "1-3-5",
+            "depth": 1,
+            "text": "분석 관점 → [[구조|Structure]] / [[행태|Behavior]] / [[기능|Functioning]]",
+            "unordered": true
+          },
+          {
+            "id": "1-3-6",
+            "depth": 1,
+            "text": "내부를 단순화하여 입출력 관계를 분석 → [[블랙박스 접근법|블랙박스|Black Box]]",
+            "unordered": false
+          },
+          {
+            "id": "1-3-7",
+            "depth": 0,
+            "text": "시스템적 시각: 개체보다 [[관계]], 부분보다 [[전체]], 목표보다 [[목적]]",
+            "unordered": false
+          },
+          {
+            "id": "1-3-8",
+            "depth": 1,
+            "text": "제품·생산·판매·정보 시스템 → [[기업 시스템]] → [[산업 시스템]] → [[사회 시스템]]",
+            "unordered": false
+          },
+          {
+            "id": "1-3-9",
+            "depth": 0,
+            "text": "시스템적 사고의 세 가지 능력",
+            "unordered": false
+          },
+          {
+            "id": "1-3-10",
+            "depth": 1,
+            "text": "[[문제를 만드는 능력|문제 정의|문제 발견]] → 문제 = 기회 (ZARA 사례)",
+            "unordered": false
+          },
+          {
+            "id": "1-3-11",
+            "depth": 1,
+            "text": "[[정보를 조직하는 능력|정보 조직화]] → 목적에 맞는 큰 그림과 개요 작성",
+            "unordered": false
+          },
+          {
+            "id": "1-3-12",
+            "depth": 1,
+            "text": "[[인과관계를 파악하는 능력|인과관계 파악]] → 의사결정의 파급효과 종합 판단",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "1-4",
+        "title": "최적화와 산업공학의 영역",
+        "pages": "15~16",
+        "rows": [
+          {
+            "id": "1-4-1",
+            "depth": 0,
+            "text": "최적화: 주어진 제약 아래 목적을 최대화하거나 최소화하는 의사결정",
+            "unordered": false
+          },
+          {
+            "id": "1-4-2",
+            "depth": 1,
+            "text": "세 요소 → [[목적|목표]] / [[의사결정|결정변수]] / [[제약조건|제약]]",
+            "unordered": true
+          },
+          {
+            "id": "1-4-3",
+            "depth": 1,
+            "text": "공장 생산능력 최대화의 제약 → 부지, 인력, 설비",
+            "unordered": false
+          },
+          {
+            "id": "1-4-4",
+            "depth": 0,
+            "text": "산업 활동의 흐름",
+            "unordered": false
+          },
+          {
+            "id": "1-4-5",
+            "depth": 1,
+            "text": "[[제품 및 서비스 설계와 개발|제품 서비스 설계 및 개발|제품개발]] → [[생산 및 서비스 시스템 설계|생산시스템 설계]] → [[운영관리 및 SCM|운영관리|공급망 관리]]",
+            "unordered": false
+          },
+          {
+            "id": "1-4-6",
+            "depth": 0,
+            "text": "지원 학문 → 기술경영·경제성공학·품질경영 / 정보시스템·데이터과학 / 인간공학 / OR",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "1-5",
+        "title": "산업공학의 역사",
+        "pages": "17~23",
+        "rows": [
+          {
+            "id": "1-5-1",
+            "depth": 0,
+            "text": "[[테일러|Frederick W. Taylor|Taylor]] → 과학적 관리 및 산업공학의 아버지",
+            "unordered": false
+          },
+          {
+            "id": "1-5-2",
+            "depth": 1,
+            "text": "과학적 관리의 원칙 → 작업의 [[표준화]] / 성과 시스템 / 계획·감독과 [[실행]]의 분리",
+            "unordered": false
+          },
+          {
+            "id": "1-5-3",
+            "depth": 1,
+            "text": "삽질 사례 → [[시간 및 동작 연구|Time and Motion Study|시간동작연구]] / [[차등성과급제|Differential Piece Rate|차등 임금제|차등성과급]]",
+            "unordered": false
+          },
+          {
+            "id": "1-5-4",
+            "depth": 0,
+            "text": "[[길브레스 부부|Gilbreth|길브레스]] → 촬영을 통한 동작 분석, 불필요한 동작 제거",
+            "unordered": false
+          },
+          {
+            "id": "1-5-5",
+            "depth": 1,
+            "text": "동작 분석 단위 → [[Therblig|서블릭|서블리그]]",
+            "unordered": false
+          },
+          {
+            "id": "1-5-6",
+            "depth": 1,
+            "text": "벽돌쌓기 개선 → [[인간공학|Ergonomics]]의 시초",
+            "unordered": false
+          },
+          {
+            "id": "1-5-7",
+            "depth": 0,
+            "text": "[[호손 실험|Hawthorne Experiment]] → 조도와 작업자의 생산성(1924~1932)",
+            "unordered": false
+          },
+          {
+            "id": "1-5-8",
+            "depth": 1,
+            "text": "PPT의 실험 결과 → 조도를 높여도 낮춰도 [[생산성]] 증가",
+            "unordered": false
+          },
+          {
+            "id": "1-5-9",
+            "depth": 1,
+            "text": "[[엘턴 메이요|메이요|Mayo|Elton Mayo]]의 설명 → 실험 참여 자부심, 감독자와의 유대 → [[인적 요인|심리적 요인]]의 중요성",
+            "unordered": false
+          },
+          {
+            "id": "1-5-10",
+            "depth": 1,
+            "text": "관찰받는다는 인식이 행동에 영향을 주는 현상 → [[호손 효과|Hawthorne Effect]]",
+            "unordered": false
+          },
+          {
+            "id": "1-5-11",
+            "depth": 0,
+            "text": "제2차 세계대전 중 발전한 수리적 의사결정 분야 → [[OR|Operations Research|경영과학|운영연구]]",
+            "unordered": false
+          },
+          {
+            "id": "1-5-12",
+            "depth": 1,
+            "text": "[[단치히|단치그|Dantzig]] → 선형계획법의 [[심플렉스|Simplex|심플렉스 알고리즘]] 개발",
+            "unordered": false
+          },
+          {
+            "id": "1-5-13",
+            "depth": 0,
+            "text": "품질경영: 1930년대 미국 → 1950년대 일본( [[데밍|Deming]] ) → 미국으로 역전파",
+            "unordered": false
+          },
+          {
+            "id": "1-5-14",
+            "depth": 1,
+            "text": "[[TPS|Toyota Production System|토요타 생산시스템]] → 토요타 생산시스템",
+            "unordered": false
+          },
+          {
+            "id": "1-5-15",
+            "depth": 1,
+            "text": "[[TQC|Total Quality Control|전사적 품질관리]] / [[TQM|Total Quality Management|전사적 품질경영]]",
+            "unordered": false
+          },
+          {
+            "id": "1-5-16",
+            "depth": 1,
+            "text": "공정 변동과 결함 감소 → [[Six Sigma|6시그마|식스시그마]] / 국제표준 ISO 9000, 14000",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "1-6",
+        "title": "현대 산업공학",
+        "pages": "24~27",
+        "rows": [
+          {
+            "id": "1-6-1",
+            "depth": 0,
+            "text": "기업 경영지원 정보시스템",
+            "unordered": false
+          },
+          {
+            "id": "1-6-2",
+            "depth": 1,
+            "text": "[[ERP|Enterprise Resource Planning]] → 전사적 자원관리",
+            "unordered": false
+          },
+          {
+            "id": "1-6-3",
+            "depth": 1,
+            "text": "[[SCM|Supply Chain Management]] → 공급망 관리",
+            "unordered": false
+          },
+          {
+            "id": "1-6-4",
+            "depth": 1,
+            "text": "[[PLM|Product Lifecycle Management]] → 제품수명주기 관리",
+            "unordered": false
+          },
+          {
+            "id": "1-6-5",
+            "depth": 1,
+            "text": "[[CRM|Customer Relationship Management]] → 고객관계 관리",
+            "unordered": false
+          },
+          {
+            "id": "1-6-6",
+            "depth": 0,
+            "text": "불확실성 시대: 지진·코로나19·금융위기 → [[수요]]와 [[공급]] 양쪽의 불확실성 → 시스템적 위험관리",
+            "unordered": false
+          },
+          {
+            "id": "1-6-7",
+            "depth": 0,
+            "text": "데이터 관계 분석",
+            "unordered": false
+          },
+          {
+            "id": "1-6-8",
+            "depth": 1,
+            "text": "[[회귀분석|Regression Analysis]] → 데이터 간 관계를 나타내는 모델식 도출",
+            "unordered": false
+          },
+          {
+            "id": "1-6-9",
+            "depth": 1,
+            "text": "[[인공신경망|ANN|Artificial Neural Network]] → 복잡한 관계를 학습하는 모델",
+            "unordered": false
+          },
+          {
+            "id": "1-6-10",
+            "depth": 1,
+            "text": "[[머신러닝|Machine Learning|ML]] → 훈련 데이터로 분류 및 예측",
+            "unordered": false
+          },
+          {
+            "id": "1-6-11",
+            "depth": 1,
+            "text": "[[딥러닝|Deep Learning|DL]] → 여러 층의 인공신경망을 활용 / 관련 연구: 최적화, 커널 함수",
+            "unordered": false
+          },
+          {
+            "id": "1-6-12",
+            "depth": 1,
+            "text": "포함 관계 → 인공지능 ⊃ [[머신러닝|ML]] ⊃ [[딥러닝|DL]]",
+            "unordered": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "기업업무의 이해 및 전략기획",
+    "sections": [
+      {
+        "id": "2-1",
+        "title": "기업 시스템과 가치사슬",
+        "pages": "2~4",
+        "rows": [
+          {
+            "id": "2-1-1",
+            "depth": 0,
+            "text": "기업 시스템 → 투입(인력·자본·기술·원자재) → 변환(생산·재무·마케팅·R&D·인사) → 산출(제품·서비스) / 통제·피드백",
+            "unordered": false
+          },
+          {
+            "id": "2-1-2",
+            "depth": 0,
+            "text": "기업 업무 구분",
+            "unordered": false
+          },
+          {
+            "id": "2-1-3",
+            "depth": 1,
+            "text": "[[기획]] → 경영기획, 신사업기획, 상품기획, 제품계획",
+            "unordered": false
+          },
+          {
+            "id": "2-1-4",
+            "depth": 1,
+            "text": "[[인사|HR|Human Resources]] → 인력수급, 조직, 교육, 평가, 보상",
+            "unordered": false
+          },
+          {
+            "id": "2-1-5",
+            "depth": 1,
+            "text": "[[재무]] → 투자, 자금조달 및 운용, 배당 → 기업가치 극대화",
+            "unordered": false
+          },
+          {
+            "id": "2-1-6",
+            "depth": 1,
+            "text": "홍보(PR) 및 마케팅의 4P",
+            "unordered": false
+          },
+          {
+            "id": "2-1-7",
+            "depth": 2,
+            "text": "[[제품|Product]] / [[가격|Price]] / [[유통|Place]] / [[촉진|Promotion]]",
+            "unordered": true
+          },
+          {
+            "id": "2-1-8",
+            "depth": 1,
+            "text": "법무 → 인수합병, 특허 소송, 투자계약, 준법감시",
+            "unordered": false
+          },
+          {
+            "id": "2-1-9",
+            "depth": 1,
+            "text": "연구개발 → 선행연구, 기술개발, 디자인, 설계, 시작품, 시험",
+            "unordered": false
+          },
+          {
+            "id": "2-1-10",
+            "depth": 1,
+            "text": "구매 → 외주·협력업체·공급관리 / 생산 → 생산계획·자재소요·재고관리",
+            "unordered": false
+          },
+          {
+            "id": "2-1-11",
+            "depth": 1,
+            "text": "유통 및 물류 → 재고·운송·물류센터 / 영업 → B2B·B2C·해외·기술영업 / 애프터서비스",
+            "unordered": false
+          },
+          {
+            "id": "2-1-12",
+            "depth": 0,
+            "text": "기업 내부의 [[가치사슬|Value Chain]] → 가치 창출",
+            "unordered": false
+          },
+          {
+            "id": "2-1-13",
+            "depth": 1,
+            "text": "주요활동 5가지 → [[유입물류|Inbound Logistics]] → [[운영|Operations]] → [[유출물류|Outbound Logistics]] → [[판매 및 마케팅|마케팅 및 판매|Marketing and Sales]] → [[고객 및 딜러 지원|고객 지원|서비스|Service]]",
+            "unordered": false
+          },
+          {
+            "id": "2-1-14",
+            "depth": 1,
+            "text": "지원활동 4가지 → [[기반 활동|기반활동|기업 인프라]] / [[인사|인적자원관리]] / [[기술개발]] / [[구매|조달]]",
+            "unordered": true
+          }
+        ]
+      },
+      {
+        "id": "2-2",
+        "title": "전략의 개념과 수립 체계",
+        "pages": "5~8",
+        "rows": [
+          {
+            "id": "2-2-1",
+            "depth": 0,
+            "text": "[[전략|Strategy]] → 비전, 방향성, 목표 달성을 위한 실행계획",
+            "unordered": false
+          },
+          {
+            "id": "2-2-2",
+            "depth": 1,
+            "text": "전략 → 자신, 경쟁자, 조력자, 환경 고려 / [[전술|Tactics]] → 주어진 상황의 최선의 운용기술",
+            "unordered": false
+          },
+          {
+            "id": "2-2-3",
+            "depth": 1,
+            "text": "[[임기응변]] → 무계획적 대처",
+            "unordered": false
+          },
+          {
+            "id": "2-2-4",
+            "depth": 0,
+            "text": "경영전략 수립 절차",
+            "unordered": false
+          },
+          {
+            "id": "2-2-5",
+            "depth": 1,
+            "text": "전략수립 체계 → 전사전략 / [[SBU|Strategic Business Unit|전략적 사업단위]] 전략 / 사업전략 / 기능전략",
+            "unordered": false
+          },
+          {
+            "id": "2-2-6",
+            "depth": 1,
+            "text": "[[외부환경 분석]] → 거시환경, 산업구조, 경쟁환경, 산업진화",
+            "unordered": false
+          },
+          {
+            "id": "2-2-7",
+            "depth": 1,
+            "text": "[[내부환경 분석]] → 사업·재무성과, 제품·고객, 내부역량",
+            "unordered": false
+          },
+          {
+            "id": "2-2-8",
+            "depth": 1,
+            "text": "전략방향 도출 → 핵심 이슈, 대안 도출·평가, 비전 설정",
+            "unordered": false
+          },
+          {
+            "id": "2-2-9",
+            "depth": 1,
+            "text": "전략 수립 → 목표, 전사·SBU·기능전략 / 실행계획 → 실행과제, 우선순위, 이행계획",
+            "unordered": false
+          },
+          {
+            "id": "2-2-10",
+            "depth": 0,
+            "text": "전략적 사고 → 상황 분석 → 자신의 강점과 상대의 약점 파악 → 전략적 우위 확보",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "2-3",
+        "title": "전략 분석 도구",
+        "pages": "9~12",
+        "rows": [
+          {
+            "id": "2-3-1",
+            "depth": 0,
+            "text": "Michael Porter의 [[Five-Force Model|5 Forces|5요인 모형|5요인 모델|파이브포스]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-2",
+            "depth": 1,
+            "text": "산업 내부 경쟁 강도 → [[기존 경쟁자|내부 경쟁자|내부경쟁자]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-3",
+            "depth": 1,
+            "text": "신규 기업의 진입 위협 → [[잠재적 경쟁자|잠재경쟁자|신규 진입자]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-4",
+            "depth": 1,
+            "text": "기존 상품을 대체하는 위협 → [[대체품|대체재]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-5",
+            "depth": 1,
+            "text": "판매하는 측의 협상력 → [[공급자]] / 구매하는 측의 협상력 → [[수요자|구매자]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-6",
+            "depth": 0,
+            "text": "[[SWOT]] 분석",
+            "unordered": false
+          },
+          {
+            "id": "2-3-7",
+            "depth": 1,
+            "text": "내부 강점 → [[Strength|S]] / 내부 약점 → [[Weakness|W]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-8",
+            "depth": 1,
+            "text": "외부 기회 → [[Opportunity|O]] / 외부 위협 → [[Threat|T]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-9",
+            "depth": 0,
+            "text": "제품-시장 성장 매트릭스",
+            "unordered": false
+          },
+          {
+            "id": "2-3-10",
+            "depth": 1,
+            "text": "기존 제품 + 기존 시장 → [[시장 침투]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-11",
+            "depth": 1,
+            "text": "신제품 + 기존 시장 → [[제품 개발]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-12",
+            "depth": 1,
+            "text": "기존 제품 + 신규 시장 → [[시장 개척|시장 개발]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-13",
+            "depth": 1,
+            "text": "신제품 + 신규 시장 → [[다각화]] (수직적/수평적)",
+            "unordered": false
+          },
+          {
+            "id": "2-3-14",
+            "depth": 0,
+            "text": "BCG Matrix: 기준 → [[시장성장률|시장 성장률]] / [[상대적 시장점유율|시장점유율]]",
+            "unordered": false
+          },
+          {
+            "id": "2-3-15",
+            "depth": 1,
+            "text": "고성장·고점유율 → [[Star|별]] / 성장 촉진, 투자",
+            "unordered": false
+          },
+          {
+            "id": "2-3-16",
+            "depth": 1,
+            "text": "고성장·저점유율 → [[Question|Question Mark|물음표]] / 선택적 접근",
+            "unordered": false
+          },
+          {
+            "id": "2-3-17",
+            "depth": 1,
+            "text": "저성장·고점유율 → [[Cash Cow|현금젖소|캐시카우]] / 현상유지, 보수",
+            "unordered": false
+          },
+          {
+            "id": "2-3-18",
+            "depth": 1,
+            "text": "저성장·저점유율 → [[Dog|개]] / 철수, 해체",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "2-4",
+        "title": "효율성과 효과성",
+        "pages": "13",
+        "rows": [
+          {
+            "id": "2-4-1",
+            "depth": 0,
+            "text": "Doing things right / Know-how → [[효율성|Efficiency]]",
+            "unordered": false
+          },
+          {
+            "id": "2-4-2",
+            "depth": 0,
+            "text": "Doing the right things / Know-what 또는 Know-why → [[효과성|Effectiveness]]",
+            "unordered": false
+          },
+          {
+            "id": "2-4-3",
+            "depth": 1,
+            "text": "효과성 높음·효율성 높음 → [[Star]] / 효과성 높음·효율성 낮음 → [[Question|Question Mark]]",
+            "unordered": false
+          },
+          {
+            "id": "2-4-4",
+            "depth": 1,
+            "text": "효과성 낮음·효율성 높음 → [[Cash Cow]] / 효과성 낮음·효율성 낮음 → [[Dog]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "2-5",
+        "title": "전략기획을 위한 산업공학적 도구",
+        "pages": "14~19",
+        "rows": [
+          {
+            "id": "2-5-1",
+            "depth": 0,
+            "text": "데이터 분석 → 데이터베이스, 통계분석, 데이터마이닝 / 의사결정론 → 수리계획법, 확률이론, 게임이론 / 경제성분석 → 경제성공학, 금융공학",
+            "unordered": false
+          },
+          {
+            "id": "2-5-2",
+            "depth": 0,
+            "text": "[[의사결정나무|Decision Tree|의사결정트리]] → 결정 및 사건의 발생을 순차적 모형으로 표현",
+            "unordered": false
+          },
+          {
+            "id": "2-5-3",
+            "depth": 1,
+            "text": "의사결정자가 선택하는 분기 → [[결정 분기|Decision Node|결정노드]]",
+            "unordered": false
+          },
+          {
+            "id": "2-5-4",
+            "depth": 1,
+            "text": "확률적으로 발생하는 사건의 분기 → [[사건 분기|Chance Node|사건노드]]",
+            "unordered": false
+          },
+          {
+            "id": "2-5-5",
+            "depth": 1,
+            "text": "최종 성과의 분기 → [[종료 분기|Terminal Node|종료노드]]",
+            "unordered": false
+          },
+          {
+            "id": "2-5-6",
+            "depth": 1,
+            "text": "확률 × 결과의 합 → [[기대값|기댓값|Expected Value|EV]]",
+            "unordered": false
+          },
+          {
+            "id": "2-5-7",
+            "depth": 0,
+            "text": "[[게임이론|Game Theory]] → 상대방의 선택에 따라 자신의 성과가 달라지는 상황",
+            "unordered": false
+          },
+          {
+            "id": "2-5-8",
+            "depth": 1,
+            "text": "대표 모형 → [[죄수의 딜레마|Prisoner's Dilemma|죄수 딜레마]]",
+            "unordered": false
+          },
+          {
+            "id": "2-5-9",
+            "depth": 1,
+            "text": "활용 → 경매·입찰 / 공급망 계약 / 합리적 정책 수립",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "2-6",
+        "title": "전략 실행과 변화관리",
+        "pages": "20~21",
+        "rows": [
+          {
+            "id": "2-6-1",
+            "depth": 0,
+            "text": "Juran의 구분",
+            "unordered": false
+          },
+          {
+            "id": "2-6-2",
+            "depth": 1,
+            "text": "좋지 못한 변화 방지 → [[관리]] / 좋은 변화 창조 → [[혁신]]",
+            "unordered": false
+          },
+          {
+            "id": "2-6-3",
+            "depth": 1,
+            "text": "사고(전략)의 혁신 → 시스템(프로세스) 혁신",
+            "unordered": false
+          },
+          {
+            "id": "2-6-4",
+            "depth": 0,
+            "text": "[[변화관리|Change Management]] → 변화 대상, 목표 상태, 변화 방법을 결정",
+            "unordered": false
+          },
+          {
+            "id": "2-6-5",
+            "depth": 1,
+            "text": "장애요인 → [[변화에 대한 저항|Resistance to Change|변화 저항]]",
+            "unordered": false
+          },
+          {
+            "id": "2-6-6",
+            "depth": 0,
+            "text": "리더십의 두 요소",
+            "unordered": false
+          },
+          {
+            "id": "2-6-7",
+            "depth": 1,
+            "text": "통솔력 및 혁신환경 조성 능력 → [[적응성|Adaptability]]",
+            "unordered": false
+          },
+          {
+            "id": "2-6-8",
+            "depth": 1,
+            "text": "조직의 방향설정 능력 → [[정렬성|Alignment]]",
+            "unordered": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "문제해결과정 및 수리적 모델",
+    "sections": [
+      {
+        "id": "3-1",
+        "title": "문제해결 과정과 모델링",
+        "pages": "2~9",
+        "rows": [
+          {
+            "id": "3-1-1",
+            "depth": 0,
+            "text": "문제해결 5단계 → [[문제 정의]] → [[사실 수집|데이터 수집|정보 수집]] → [[대안 탐색]] → [[대안 선택 및 실행|대안 선택 실행|대안 선택]] → [[결과 분석]]",
+            "unordered": false
+          },
+          {
+            "id": "3-1-2",
+            "depth": 1,
+            "text": "문제 → 조직이나 시스템이 처한 바람직하지 못한 상태",
+            "unordered": false
+          },
+          {
+            "id": "3-1-3",
+            "depth": 1,
+            "text": "대안 탐색 방법",
+            "unordered": false
+          },
+          {
+            "id": "3-1-4",
+            "depth": 2,
+            "text": "현실을 단순화한 모델 분석 → [[추상화]]",
+            "unordered": false
+          },
+          {
+            "id": "3-1-5",
+            "depth": 2,
+            "text": "유사 상황의 해결방안 차용 → [[유추]]",
+            "unordered": false
+          },
+          {
+            "id": "3-1-6",
+            "depth": 2,
+            "text": "여러 사람의 아이디어를 조합·발전 → [[브레인스토밍|Brainstorming]]",
+            "unordered": false
+          },
+          {
+            "id": "3-1-7",
+            "depth": 1,
+            "text": "대안 평가 → 평가기준, 정량·정성 평가, 가중치 / Pugh Matrix, Weighted Sum, AHP",
+            "unordered": false
+          },
+          {
+            "id": "3-1-8",
+            "depth": 0,
+            "text": "PrOACT: [[Problem]] → [[Objectives|Objective]] → [[Alternatives|Alternative]] → [[Consequences|Consequence]] → [[Trade-offs|Tradeoffs|Tradeoff]]",
+            "unordered": false
+          },
+          {
+            "id": "3-1-9",
+            "depth": 0,
+            "text": "DMAIC: [[Define]] → [[Measure]] → [[Analyze|Analysis]] → [[Improve|Improvement]] → [[Control]]",
+            "unordered": false
+          },
+          {
+            "id": "3-1-10",
+            "depth": 0,
+            "text": "[[모델|Model]] → 시스템을 추상화하고 단순화한 표현",
+            "unordered": false
+          },
+          {
+            "id": "3-1-11",
+            "depth": 1,
+            "text": "실제 시스템 → 모델: [[추상화|Abstraction]]",
+            "unordered": false
+          },
+          {
+            "id": "3-1-12",
+            "depth": 1,
+            "text": "모델 → 모델에 대한 결론: [[분석|Analysis]]",
+            "unordered": false
+          },
+          {
+            "id": "3-1-13",
+            "depth": 1,
+            "text": "모델의 결론 → 실제 세계의 결론: [[해석|Interpretation]]",
+            "unordered": false
+          },
+          {
+            "id": "3-1-14",
+            "depth": 1,
+            "text": "실제 세계의 결론 → 실제 시스템: [[검증|Validation]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "3-2",
+        "title": "수리적 의사결정 모델",
+        "pages": "10~11",
+        "rows": [
+          {
+            "id": "3-2-1",
+            "depth": 0,
+            "text": "분류 기준 → 모델 내부의 [[임의성|Randomness|확률성]] 포함 여부",
+            "unordered": false
+          },
+          {
+            "id": "3-2-2",
+            "depth": 1,
+            "text": "[[확정적 모델|Deterministic Model|결정론적 모델]] → 수리계획법, 네트워크, 스케줄링, 동적계획법",
+            "unordered": false
+          },
+          {
+            "id": "3-2-3",
+            "depth": 1,
+            "text": "[[확률적 모델|Stochastic Model]] → 확률 모델, 통계 모델, 시뮬레이션",
+            "unordered": false
+          },
+          {
+            "id": "3-2-4",
+            "depth": 0,
+            "text": "최적화 문제 → 목표, 결정변수, 제약조건을 설정",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "3-3",
+        "title": "수리계획법",
+        "pages": "12~29",
+        "rows": [
+          {
+            "id": "3-3-1",
+            "depth": 0,
+            "text": "[[수리계획법|Mathematical Programming]] → 한정된 자원 하에서 목적을 최적화",
+            "unordered": false
+          },
+          {
+            "id": "3-3-2",
+            "depth": 1,
+            "text": "조정 가능한 대상 → [[결정변수|Decision Variable]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-3",
+            "depth": 1,
+            "text": "최대화·최소화할 함수 → [[목적함수|Objective Function]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-4",
+            "depth": 1,
+            "text": "만족해야 하는 조건 → [[제약조건|Constraints|제약식]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-5",
+            "depth": 0,
+            "text": "대표 유형",
+            "unordered": false
+          },
+          {
+            "id": "3-3-6",
+            "depth": 1,
+            "text": "[[선형계획법|LP|Linear Programming]] → 목적함수와 제약식이 선형",
+            "unordered": false
+          },
+          {
+            "id": "3-3-7",
+            "depth": 2,
+            "text": "대표 해법 → [[심플렉스|Simplex|심플렉스 알고리즘]] / 개발자 Dantzig",
+            "unordered": false
+          },
+          {
+            "id": "3-3-8",
+            "depth": 2,
+            "text": "모든 제약을 충족하는 영역 → [[가능해 영역|Feasible Region|실행가능영역]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-9",
+            "depth": 2,
+            "text": "목적함수의 최선값을 갖는 해 → [[최적해|Optimal Solution]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-10",
+            "depth": 2,
+            "text": "부등식을 등식으로 바꾸며 남은 자원을 표현하는 변수 → [[여유변수|Slack Variable]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-11",
+            "depth": 2,
+            "text": "기본변수의 집합 → [[기저|Basis]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-12",
+            "depth": 2,
+            "text": "주스 사례: max z=500x+400y, 4x+2y≤30, 2x+6y≤40, x,y≥0 → x=[[5]], y=[[5]], 최대이윤 [[4500|4500원|4,500원]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-13",
+            "depth": 2,
+            "text": "엑셀 Solver 보고서: [[Answer Report|해답 보고서|해답보고서]] → 최적해와 여유량",
+            "unordered": false
+          },
+          {
+            "id": "3-3-14",
+            "depth": 2,
+            "text": "[[Sensitivity Report|민감도 보고서|민감도보고서]] → Reduced Cost, Shadow Price, 허용 변화범위",
+            "unordered": false
+          },
+          {
+            "id": "3-3-15",
+            "depth": 2,
+            "text": "자원 한 단위 증가에 따른 최적 목적함숫값 변화 → [[Shadow Price|잠재가격|그림자가격]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-16",
+            "depth": 2,
+            "text": "[[Limits Report|한계 보고서|한계보고서]] → 변수의 범위 및 목적함숫값",
+            "unordered": false
+          },
+          {
+            "id": "3-3-17",
+            "depth": 2,
+            "text": "식단 문제 / 수송 문제",
+            "unordered": false
+          },
+          {
+            "id": "3-3-18",
+            "depth": 1,
+            "text": "[[비선형계획법|NLP|Nonlinear Programming]] → 목적함수 또는 제약식이 비선형",
+            "unordered": false
+          },
+          {
+            "id": "3-3-19",
+            "depth": 2,
+            "text": "주변에서 최적인 해 → [[지역 최적해|Local Optimum|국소 최적해|지역해]] / 전체에서 최적인 해 → [[전역 최적해|Global Optimum|전역해]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-20",
+            "depth": 1,
+            "text": "[[정수계획법|IP|Integer Programming]] → 결정변수에 정수 제약",
+            "unordered": false
+          },
+          {
+            "id": "3-3-21",
+            "depth": 2,
+            "text": "대표 해법 → Branch & Bound / Cutting Plane",
+            "unordered": false
+          },
+          {
+            "id": "3-3-22",
+            "depth": 2,
+            "text": "이진 의사결정 → 선택 시 [[1]], 비선택 시 [[0]]",
+            "unordered": false
+          },
+          {
+            "id": "3-3-23",
+            "depth": 2,
+            "text": "결혼 문제 → 배정 문제, 행복도 합 최대화, 1인당 한 사람과만 짝을 이룸",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "3-4",
+        "title": "네트워크·스케줄링·동적계획법",
+        "pages": "30~33",
+        "rows": [
+          {
+            "id": "3-4-1",
+            "depth": 0,
+            "text": "네트워크 모델 → [[노드|Node]]와 [[아크|Arc|간선]]로 구성",
+            "unordered": false
+          },
+          {
+            "id": "3-4-2",
+            "depth": 1,
+            "text": "출발점과 도착점 사이 최단거리 → [[최단경로문제|최단경로]]",
+            "unordered": false
+          },
+          {
+            "id": "3-4-3",
+            "depth": 1,
+            "text": "모든 노드를 순회하는 최단경로 → [[외판원문제|TSP|Traveling Salesman Problem]]",
+            "unordered": false
+          },
+          {
+            "id": "3-4-4",
+            "depth": 1,
+            "text": "최대 물량을 최소 비용으로 유통 → [[최소비용-최대유통 문제|최소비용최대유통|최소비용 최대유량]]",
+            "unordered": false
+          },
+          {
+            "id": "3-4-5",
+            "depth": 0,
+            "text": "[[스케줄링|Scheduling|일정계획]] → 작업 시작시간·순서 결정",
+            "unordered": false
+          },
+          {
+            "id": "3-4-6",
+            "depth": 1,
+            "text": "작업의 우선순위 결정 → [[배정규칙|Dispatching Rule]]",
+            "unordered": false
+          },
+          {
+            "id": "3-4-7",
+            "depth": 1,
+            "text": "목적 → 전체 작업완료시간 최소화 / 납기지연 최소화",
+            "unordered": false
+          },
+          {
+            "id": "3-4-8",
+            "depth": 0,
+            "text": "[[동적계획법|Dynamic Programming|DP]] → 여러 시점의 반복적 의사결정 최적화",
+            "unordered": false
+          },
+          {
+            "id": "3-4-9",
+            "depth": 1,
+            "text": "현재 상태 x(t) → [[상태변수]] / 현재 결정 u(t) → [[결정변수]]",
+            "unordered": false
+          },
+          {
+            "id": "3-4-10",
+            "depth": 1,
+            "text": "쌀집 재고: 다음 재고 = 현재 재고 + 구매량 - [[판매량|수요량]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "3-5",
+        "title": "확률변수와 확률분포",
+        "pages": "34~37",
+        "rows": [
+          {
+            "id": "3-5-1",
+            "depth": 0,
+            "text": "[[확률변수|Random Variable]] → 사건 결과를 수치에 대응시키는 함수",
+            "unordered": false
+          },
+          {
+            "id": "3-5-2",
+            "depth": 1,
+            "text": "발생 가능한 모든 결과의 집합 → [[표본공간|Sample Space]]",
+            "unordered": false
+          },
+          {
+            "id": "3-5-3",
+            "depth": 0,
+            "text": "확률변수 분류",
+            "unordered": false
+          },
+          {
+            "id": "3-5-4",
+            "depth": 1,
+            "text": "[[이산확률변수|이산 확률변수|Discrete Random Variable]] → 확률질량함수(PMF)",
+            "unordered": false
+          },
+          {
+            "id": "3-5-5",
+            "depth": 2,
+            "text": "독립적으로 반복하는 성공/실패 시행 → [[이항분포|Binomial Distribution]]",
+            "unordered": false
+          },
+          {
+            "id": "3-5-6",
+            "depth": 2,
+            "text": "이항분포의 평균(시행 n회, 성공확률 p) → [[np|n*p]]",
+            "unordered": false
+          },
+          {
+            "id": "3-5-7",
+            "depth": 2,
+            "text": "일정 구간의 발생 횟수 → [[포아송분포|Poisson Distribution]]",
+            "unordered": false
+          },
+          {
+            "id": "3-5-8",
+            "depth": 1,
+            "text": "[[연속확률변수|연속 확률변수|Continuous Random Variable]] → 확률밀도함수(PDF)",
+            "unordered": false
+          },
+          {
+            "id": "3-5-9",
+            "depth": 2,
+            "text": "대표 분포 → [[균등분포|Uniform Distribution]] / [[지수분포|Exponential Distribution]] / [[정규분포|Normal Distribution]]",
+            "unordered": true
+          },
+          {
+            "id": "3-5-10",
+            "depth": 2,
+            "text": "정규분포 중심 → [[평균|mu|μ]] / 퍼짐 정도 → [[표준편차|sigma|σ]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "3-6",
+        "title": "확률분포와 통계학",
+        "pages": "38~40",
+        "rows": [
+          {
+            "id": "3-6-1",
+            "depth": 0,
+            "text": "연구 대상 전체 → [[모집단|Population]] / 추출한 일부 → [[표본|Sample]]",
+            "unordered": false
+          },
+          {
+            "id": "3-6-2",
+            "depth": 1,
+            "text": "모집단 특성을 나타내는 수치 → [[모수|Parameter]] / 표본으로 계산한 수치 → [[통계량|Statistic]]",
+            "unordered": false
+          },
+          {
+            "id": "3-6-3",
+            "depth": 1,
+            "text": "데이터 요약 → 기술통계 / 모집단에 대해 추론 → 추론통계",
+            "unordered": false
+          },
+          {
+            "id": "3-6-4",
+            "depth": 0,
+            "text": "[[중심극한정리|Central Limit Theorem|CLT]] → 독립·동일분포 표본의 크기가 충분히 크면 표본평균은 정규분포에 근사",
+            "unordered": false
+          },
+          {
+            "id": "3-6-5",
+            "depth": 1,
+            "text": "표본평균의 분포: 평균 μ, 분산 [[σ²/n|sigma^2/n|σ^2/n|분산/n]]",
+            "unordered": false
+          },
+          {
+            "id": "3-6-6",
+            "depth": 0,
+            "text": "표본을 이용해 모집단 모수를 파악 → [[추정|Estimation]]",
+            "unordered": false
+          },
+          {
+            "id": "3-6-7",
+            "depth": 0,
+            "text": "데이터로 가설의 타당성을 검토 → [[가설검정|Hypothesis Testing|검정]]",
+            "unordered": false
+          },
+          {
+            "id": "3-6-8",
+            "depth": 1,
+            "text": "귀무가설 하에서 관측값 이상으로 극단적인 결과의 확률 → [[유의확률|p-value|p값|p-value]]",
+            "unordered": false
+          },
+          {
+            "id": "3-6-9",
+            "depth": 1,
+            "text": "유의확률이 낮으면 귀무가설을 [[기각]]할 근거가 강해짐",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "3-7",
+        "title": "확률모델과 시뮬레이션",
+        "pages": "41~49",
+        "rows": [
+          {
+            "id": "3-7-1",
+            "depth": 0,
+            "text": "확률모델의 두 가지 해법",
+            "unordered": false
+          },
+          {
+            "id": "3-7-2",
+            "depth": 1,
+            "text": "[[분석적 방법|Analytic Approach|분석적 해법]] → 수식에서 닫힌 형태의 해, 대기행렬 이론",
+            "unordered": false
+          },
+          {
+            "id": "3-7-3",
+            "depth": 1,
+            "text": "[[시뮬레이션|Simulation]] → 난수·표본 생성, 반복 시행 및 통계 분석",
+            "unordered": false
+          },
+          {
+            "id": "3-7-4",
+            "depth": 2,
+            "text": "대표 유형 → Monte Carlo / Discrete-Event Simulation",
+            "unordered": false
+          },
+          {
+            "id": "3-7-5",
+            "depth": 1,
+            "text": "공정한 주사위의 이론적 기댓값 → [[3.5]]",
+            "unordered": false
+          },
+          {
+            "id": "3-7-6",
+            "depth": 0,
+            "text": "엑셀 실습 → RAND() / 균등분포 / 삼각분포 / Data Table로 반복",
+            "unordered": false
+          },
+          {
+            "id": "3-7-7",
+            "depth": 1,
+            "text": "모집단 평균을 구간으로 추정 → [[신뢰구간|Confidence Interval]]",
+            "unordered": false
+          },
+          {
+            "id": "3-7-8",
+            "depth": 1,
+            "text": "모표준편차 미지, 정규 모집단의 평균에 대한 소표본 신뢰구간에 사용 → [[t분포|t-distribution|스튜던트 t분포]]",
+            "unordered": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "경제성공학 및 금융공학",
+    "sections": [
+      {
+        "id": "4-1",
+        "title": "경제성공학과 기회비용",
+        "pages": "3~7",
+        "rows": [
+          {
+            "id": "4-1-1",
+            "depth": 0,
+            "text": "[[경제성공학|Engineering Economy]] → 공학적 투자 대안의 경제적 가치 분석",
+            "unordered": false
+          },
+          {
+            "id": "4-1-2",
+            "depth": 1,
+            "text": "투자 → 미래의 더 큰 이득을 위해 현재 소비를 제한",
+            "unordered": false
+          },
+          {
+            "id": "4-1-3",
+            "depth": 1,
+            "text": "절차 → 문제 파악 → 대안 탐색 → 자료 확보 → 경제성 분석 → 선정·실행 → 사후검증",
+            "unordered": false
+          },
+          {
+            "id": "4-1-4",
+            "depth": 0,
+            "text": "[[기회비용|Opportunity Cost]] → 선택으로 포기한 최선의 대안 가치",
+            "unordered": false
+          },
+          {
+            "id": "4-1-5",
+            "depth": 1,
+            "text": "자본의 기회비용 → 다른 대안(Do Nothing 포함)으로 얻을 수 있었던 수익",
+            "unordered": false
+          },
+          {
+            "id": "4-1-6",
+            "depth": 0,
+            "text": "[[매몰비용|Sunk Cost]] → 이미 발생하여 회수하거나 변경할 수 없는 비용, 현재의 의사결정에서 제외",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "4-2",
+        "title": "화폐의 시간적 가치",
+        "pages": "8~10",
+        "rows": [
+          {
+            "id": "4-2-1",
+            "depth": 0,
+            "text": "[[화폐의 시간적 가치|Time Value of Money|TVM]] → 동일한 액수도 시점에 따라 가치가 달라짐",
+            "unordered": false
+          },
+          {
+            "id": "4-2-2",
+            "depth": 1,
+            "text": "결정요소 → [[이자율]] / [[인플레이션|물가상승]] / [[화폐의 수익력|수익력]]",
+            "unordered": true
+          },
+          {
+            "id": "4-2-3",
+            "depth": 0,
+            "text": "이자율 → 자본 사용의 대가",
+            "unordered": false
+          },
+          {
+            "id": "4-2-4",
+            "depth": 1,
+            "text": "원금에만 이자 발생 → [[단리|Simple Interest]] / F=P(1+in)",
+            "unordered": false
+          },
+          {
+            "id": "4-2-5",
+            "depth": 1,
+            "text": "원금과 누적 이자에 이자 발생 → [[복리|Compound Interest]] / F=P(1+i)^n",
+            "unordered": false
+          },
+          {
+            "id": "4-2-6",
+            "depth": 0,
+            "text": "[[경제적 등가|Equivalence]] → 서로 다른 시점의 현금흐름을 동일한 경제적 가치로 환산",
+            "unordered": false
+          },
+          {
+            "id": "4-2-7",
+            "depth": 1,
+            "text": "100만원, 연 10% 복리, 2년 후 → [[121만원|121|1210000]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "4-3",
+        "title": "현금흐름과 가치 환산",
+        "pages": "11~15",
+        "rows": [
+          {
+            "id": "4-3-1",
+            "depth": 0,
+            "text": "Cash Flow → 현금유입(+) 및 현금유출(-)",
+            "unordered": false
+          },
+          {
+            "id": "4-3-2",
+            "depth": 1,
+            "text": "현금흐름도 → 금액, 시점, 이자율을 시간축에 표시",
+            "unordered": false
+          },
+          {
+            "id": "4-3-3",
+            "depth": 0,
+            "text": "현금흐름 표현",
+            "unordered": false
+          },
+          {
+            "id": "4-3-4",
+            "depth": 1,
+            "text": "현재 시점의 금액 P → [[현재가치|PV|Present Value|현가]]",
+            "unordered": false
+          },
+          {
+            "id": "4-3-5",
+            "depth": 1,
+            "text": "매년 같은 금액 A → [[연간등가|AE|Annual Equivalent|연가]]",
+            "unordered": false
+          },
+          {
+            "id": "4-3-6",
+            "depth": 1,
+            "text": "미래 시점의 금액 F → [[미래가치|FV|Future Value|종가]]",
+            "unordered": false
+          },
+          {
+            "id": "4-3-7",
+            "depth": 0,
+            "text": "복리 환산계수: 표기는 결과/입력 순서 (i=기간당 이자율, n=기간 수)",
+            "unordered": false
+          },
+          {
+            "id": "4-3-8",
+            "depth": 1,
+            "text": "현재가 → 미래가: [[F/P]] / F=P(1+i)^n",
+            "unordered": false
+          },
+          {
+            "id": "4-3-9",
+            "depth": 1,
+            "text": "미래가 → 현재가: [[P/F]] / P=F/(1+i)^n",
+            "unordered": false
+          },
+          {
+            "id": "4-3-10",
+            "depth": 1,
+            "text": "미래가 → 연간등가: [[A/F]] / A=Fi/((1+i)^n−1)",
+            "unordered": false
+          },
+          {
+            "id": "4-3-11",
+            "depth": 1,
+            "text": "현재가 → 연간등가: [[A/P]] / A=Pi(1+i)^n/((1+i)^n−1)",
+            "unordered": false
+          },
+          {
+            "id": "4-3-12",
+            "depth": 1,
+            "text": "연간등가 → 미래가: [[F/A]] / F=A((1+i)^n−1)/i",
+            "unordered": false
+          },
+          {
+            "id": "4-3-13",
+            "depth": 1,
+            "text": "연간등가 → 현재가: [[P/A]] / P=A((1+i)^n−1)/(i(1+i)^n)",
+            "unordered": false
+          },
+          {
+            "id": "4-3-14",
+            "depth": 0,
+            "text": "엑셀 함수 → PV / FV / PMT",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "4-4",
+        "title": "투자 의사결정",
+        "pages": "16~23",
+        "rows": [
+          {
+            "id": "4-4-1",
+            "depth": 0,
+            "text": "[[순현가|NPV|Net Present Value]] → 현금유입의 현재가치 합 − 현금유출의 현재가치 합",
+            "unordered": false
+          },
+          {
+            "id": "4-4-2",
+            "depth": 1,
+            "text": "NPV = Σ (Rₖ−Cₖ)/(1+i)^k, k=0부터 n까지",
+            "unordered": false
+          },
+          {
+            "id": "4-4-3",
+            "depth": 1,
+            "text": "PPT의 대안 선택 기준 → 가장 큰 양의 NPV / 모두 음수면 [[Do Nothing|투자하지 않음|사업포기]]",
+            "unordered": false
+          },
+          {
+            "id": "4-4-4",
+            "depth": 0,
+            "text": "[[최소요구수익률|MARR|Minimum Attractive Rate of Return]] → 투자에서 요구하는 수익률 하한, 할인율 결정 기준",
+            "unordered": false
+          },
+          {
+            "id": "4-4-5",
+            "depth": 1,
+            "text": "결정 요인 → 자본비용, 인플레이션, 손실위험, 경쟁, 재정상태, 전략",
+            "unordered": false
+          },
+          {
+            "id": "4-4-6",
+            "depth": 0,
+            "text": "[[내부수익률|IRR|Internal Rate of Return]] → NPV를 [[0|영|제로]]으로 만드는 할인율",
+            "unordered": false
+          },
+          {
+            "id": "4-4-7",
+            "depth": 1,
+            "text": "일반적인 투자에서 IRR > [[MARR|최소요구수익률]] → 투자 가치 있음",
+            "unordered": false
+          },
+          {
+            "id": "4-4-8",
+            "depth": 0,
+            "text": "[[투자수익률|ROI|Return on Investment]] → 순수익/투자비용",
+            "unordered": false
+          },
+          {
+            "id": "4-4-9",
+            "depth": 1,
+            "text": "ROI의 특징 → 일반적으로 [[화폐의 시간적 가치|시간가치|화폐의 시간가치]]를 고려하지 않음",
+            "unordered": false
+          },
+          {
+            "id": "4-4-10",
+            "depth": 1,
+            "text": "PPT 21쪽 계산: (3,800×20−31,600)/31,600×100% = 약 [[140.5%|140.5|140.506%]] (원본 40.5%는 산술오류)",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "4-5",
+        "title": "위험관리",
+        "pages": "24~25",
+        "rows": [
+          {
+            "id": "4-5-1",
+            "depth": 0,
+            "text": "위험의 원천 → 주가·수요·가격의 [[변동성|Variability]]",
+            "unordered": false
+          },
+          {
+            "id": "4-5-2",
+            "depth": 1,
+            "text": "위험회피 전략 → [[Pooling|풀링]](집합으로 통합) / [[Diversification|분산|분산투자]](여러 대상에 나눔)",
+            "unordered": false
+          },
+          {
+            "id": "4-5-3",
+            "depth": 1,
+            "text": "독립적인 주사위 2개의 평균이 1일 확률 → [[1/36]] (한 개는 1/6)",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "4-6",
+        "title": "금융공학과 파생상품",
+        "pages": "26~28",
+        "rows": [
+          {
+            "id": "4-6-1",
+            "depth": 0,
+            "text": "금융공학 → 불확실성 하에서 투자평가 및 최적 포트폴리오 선택",
+            "unordered": false
+          },
+          {
+            "id": "4-6-2",
+            "depth": 1,
+            "text": "가격결정 → [[Pricing]] / 위험회피 → [[Risk Hedging|Hedging|헤징]]",
+            "unordered": false
+          },
+          {
+            "id": "4-6-3",
+            "depth": 0,
+            "text": "금융파생상품(Derivatives)",
+            "unordered": false
+          },
+          {
+            "id": "4-6-4",
+            "depth": 1,
+            "text": "미래 거래의 약정 → [[선물|Futures]]",
+            "unordered": false
+          },
+          {
+            "id": "4-6-5",
+            "depth": 1,
+            "text": "정해진 가격으로 거래할 수 있는 권리, 포기 가능 → [[옵션|Options|Option]]",
+            "unordered": false
+          },
+          {
+            "id": "4-6-6",
+            "depth": 2,
+            "text": "구매할 권리 → [[콜옵션|Call Option|Call]] / 판매할 권리 → [[풋옵션|Put Option|Put]]",
+            "unordered": false
+          },
+          {
+            "id": "4-6-7",
+            "depth": 2,
+            "text": "권리행사 가격 → [[행사가|Strike Price|행사가격]]",
+            "unordered": false
+          },
+          {
+            "id": "4-6-8",
+            "depth": 2,
+            "text": "행사가 75, 만기 현물가 100/50이면 콜옵션 만기 가치 → [[25]] / [[0]]",
+            "unordered": false
+          },
+          {
+            "id": "4-6-9",
+            "depth": 1,
+            "text": "대표적 옵션 가격 모형 → [[블랙-숄즈-머튼|Black-Scholes-Merton|블랙숄즈|블랙숄즈머튼]]",
+            "unordered": false
+          },
+          {
+            "id": "4-6-10",
+            "depth": 1,
+            "text": "위험조정 할인율 = 기본 할인율 + [[위험 프리미엄|Risk Premium]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "4-7",
+        "title": "포트폴리오와 금융위기",
+        "pages": "29~31",
+        "rows": [
+          {
+            "id": "4-7-1",
+            "depth": 0,
+            "text": "포트폴리오 최적화의 기준 → 기대수익률과 위험",
+            "unordered": false
+          },
+          {
+            "id": "4-7-2",
+            "depth": 1,
+            "text": "같은 위험에서 최대 수익, 같은 수익에서 최소 위험 → [[효율적 투자선|Efficient Frontier|효율적 프런티어]]",
+            "unordered": false
+          },
+          {
+            "id": "4-7-3",
+            "depth": 1,
+            "text": "고려할 요소 → 자산 간 [[상관관계|종속성]]",
+            "unordered": false
+          },
+          {
+            "id": "4-7-4",
+            "depth": 0,
+            "text": "[[서브프라임 모기지|Subprime Mortgage|서브프라임]] → 낮은 신용도의 대출자에게 제공하는 주택담보대출",
+            "unordered": false
+          },
+          {
+            "id": "4-7-5",
+            "depth": 1,
+            "text": "위기 전개 → 금리 인하, 주택가격 상승, 대출 증권화 → 금리 상승과 주택가격 하락 → 채무불이행, 금융기관 손실",
+            "unordered": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "인간공학 및 작업관리",
+    "sections": [
+      {
+        "id": "5-1",
+        "title": "인간공학의 정의와 연구영역",
+        "pages": "3~7",
+        "rows": [
+          {
+            "id": "5-1-1",
+            "depth": 0,
+            "text": "[[인간공학|Human Factors|Ergonomics]] → 인간의 행동·능력·한계·특성을 시스템과 환경 설계에 반영",
+            "unordered": false
+          },
+          {
+            "id": "5-1-2",
+            "depth": 1,
+            "text": "Human Factors → [[인지적 측면|인지적|인지]] 중심, 심리학·인지과학",
+            "unordered": false
+          },
+          {
+            "id": "5-1-3",
+            "depth": 1,
+            "text": "Ergonomics → [[육체적 측면|신체적 측면|육체적|신체적]] 중심, 인체역학",
+            "unordered": false
+          },
+          {
+            "id": "5-1-4",
+            "depth": 1,
+            "text": "목적 → 작업 효율 향상 / 인간 가치 향상",
+            "unordered": false
+          },
+          {
+            "id": "5-1-5",
+            "depth": 1,
+            "text": "제품 관련 → [[사용자]] 중심 / 작업장 관련 → [[생산자|작업자]] 중심",
+            "unordered": false
+          },
+          {
+            "id": "5-1-6",
+            "depth": 0,
+            "text": "역사: 길브레스 부부 → 동작연구 / 호손 실험 → 심리요인 / 2차대전 → 장비를 인간에 맞춤 / MMI → HCI",
+            "unordered": false
+          },
+          {
+            "id": "5-1-7",
+            "depth": 0,
+            "text": "9가지 분야 → 작업생리학, 인체측정학, 생체역학, 정보처리, 인간오류, 인간-기계 시스템, UI, UCD, 감성공학",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "5-2",
+        "title": "작업생리학",
+        "pages": "8~10",
+        "rows": [
+          {
+            "id": "5-2-1",
+            "depth": 0,
+            "text": "[[작업생리학|Work Physiology]] → 작업부하에 따른 인체의 생리학적 변화 연구",
+            "unordered": false
+          },
+          {
+            "id": "5-2-2",
+            "depth": 1,
+            "text": "관련 기관계 → [[근육계]] / [[심혈관계|순환계]] / [[호흡계]] / [[신경계]]",
+            "unordered": true
+          },
+          {
+            "id": "5-2-3",
+            "depth": 1,
+            "text": "[[산소 소비량]] → 작업자의 에너지 소비량 척도, 산소 1L당 약 5kcal",
+            "unordered": false
+          },
+          {
+            "id": "5-2-4",
+            "depth": 1,
+            "text": "[[근전도|EMG|Electromyography]] → 근육의 전기적 활성 측정",
+            "unordered": false
+          },
+          {
+            "id": "5-2-5",
+            "depth": 1,
+            "text": "목적 → 효율성 및 안전성 향상",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "5-3",
+        "title": "인체측정학",
+        "pages": "11~18",
+        "rows": [
+          {
+            "id": "5-3-1",
+            "depth": 0,
+            "text": "[[인체측정학|Anthropometry]] → 신체 치수와 특성으로 제품·작업환경 설계",
+            "unordered": false
+          },
+          {
+            "id": "5-3-2",
+            "depth": 1,
+            "text": "표준자세에서 움직이지 않고 측정 → [[정적 측정]]",
+            "unordered": false
+          },
+          {
+            "id": "5-3-3",
+            "depth": 1,
+            "text": "움직이는 자세에서 기능적 치수 측정 → [[동적 측정]]",
+            "unordered": false
+          },
+          {
+            "id": "5-3-4",
+            "depth": 0,
+            "text": "인체측정 자료의 응용원칙",
+            "unordered": false
+          },
+          {
+            "id": "5-3-5",
+            "depth": 1,
+            "text": "극단적 조건까지 고려(문높이) → [[최대 포용 설계|최대포용설계]]",
+            "unordered": false
+          },
+          {
+            "id": "5-3-6",
+            "depth": 1,
+            "text": "개인별 조정(높이조절 의자) → [[가변 설계]]",
+            "unordered": false
+          },
+          {
+            "id": "5-3-7",
+            "depth": 1,
+            "text": "평균적인 신체치수 기준(우산 길이) → [[평균 설계]]",
+            "unordered": false
+          },
+          {
+            "id": "5-3-8",
+            "depth": 1,
+            "text": "표시기·조작기 영역 → Display/Control Area / 도달범위 → [[Reach Area|도달 영역|작업 영역]]",
+            "unordered": false
+          },
+          {
+            "id": "5-3-9",
+            "depth": 0,
+            "text": "앉은 자세 설계 원칙",
+            "unordered": false
+          },
+          {
+            "id": "5-3-10",
+            "depth": 1,
+            "text": "허리의 자연스러운 곡선 유지 → [[요부전만|요부 전만]] 촉진",
+            "unordered": false
+          },
+          {
+            "id": "5-3-11",
+            "depth": 1,
+            "text": "등받이 90도 이상 → 디스크 압력 감소 / 약 110도 → 등근육 정적 부하 감소",
+            "unordered": false
+          },
+          {
+            "id": "5-3-12",
+            "depth": 1,
+            "text": "자세 고정 감소, 쉬운 조정",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "5-4",
+        "title": "생체역학",
+        "pages": "19~23",
+        "rows": [
+          {
+            "id": "5-4-1",
+            "depth": 0,
+            "text": "[[생체역학|Biomechanics]] → 신체의 운동 및 작용하는 힘 분석",
+            "unordered": false
+          },
+          {
+            "id": "5-4-2",
+            "depth": 1,
+            "text": "[[운동역학|Kinesiology]] → 근골격계와 근육 작용을 중심으로 신체 운동 설명",
+            "unordered": false
+          },
+          {
+            "id": "5-4-3",
+            "depth": 1,
+            "text": "3분절 팔 모형 → 상완·전완·손",
+            "unordered": false
+          },
+          {
+            "id": "5-4-4",
+            "depth": 0,
+            "text": "신체 동작 유형",
+            "unordered": false
+          },
+          {
+            "id": "5-4-5",
+            "depth": 1,
+            "text": "관절 각도 감소 → [[Flexion|굴곡]] / 각도 증가 → [[Extension|신전]]",
+            "unordered": false
+          },
+          {
+            "id": "5-4-6",
+            "depth": 1,
+            "text": "몸 중심선으로 향함 → [[Adduction|내전]] / 멀어짐 → [[Abduction|외전]]",
+            "unordered": false
+          },
+          {
+            "id": "5-4-7",
+            "depth": 1,
+            "text": "종축 회전 → [[Rotation|회전]] / 안쪽 Medial / 바깥쪽 Lateral",
+            "unordered": false
+          },
+          {
+            "id": "5-4-8",
+            "depth": 1,
+            "text": "손바닥 아래로 회전 → [[Pronation|회내]] / 위로 회전 → [[Supination|회외]]",
+            "unordered": false
+          },
+          {
+            "id": "5-4-9",
+            "depth": 1,
+            "text": "원형 또는 원추형 동작 → [[Circumduction|회선]]",
+            "unordered": false
+          },
+          {
+            "id": "5-4-10",
+            "depth": 0,
+            "text": "부적절·과도한 신체 사용 → 미세손상 → [[근골격계 질환|MSDs|Musculoskeletal Disorders]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "5-5",
+        "title": "인간 정보처리와 정보코드",
+        "pages": "24~27",
+        "rows": [
+          {
+            "id": "5-5-1",
+            "depth": 0,
+            "text": "정보처리: 입력 → 감지 → 정보처리 → 행동 → 출력 / 기억정보 활용",
+            "unordered": false
+          },
+          {
+            "id": "5-5-2",
+            "depth": 1,
+            "text": "Miller의 Magic Number → [[7±2|7+/-2|7 +- 2|7 ± 2]]",
+            "unordered": false
+          },
+          {
+            "id": "5-5-3",
+            "depth": 0,
+            "text": "[[양립성|Compatibility]] → 실제 정보 의미와 인간의 예상·해석이 일치하는 정도",
+            "unordered": false
+          },
+          {
+            "id": "5-5-4",
+            "depth": 0,
+            "text": "좋은 정보코드의 5가지 조건",
+            "unordered": false
+          },
+          {
+            "id": "5-5-5",
+            "depth": 1,
+            "text": "환경에서 감각기관으로 감지 가능 → [[검출성|감지능력|감지성]]",
+            "unordered": false
+          },
+          {
+            "id": "5-5-6",
+            "depth": 1,
+            "text": "서로 다른 코드 구분 가능 → [[식별성|식별능력]]",
+            "unordered": false
+          },
+          {
+            "id": "5-5-7",
+            "depth": 1,
+            "text": "코드와 실제 의미 양립 → [[의미성]]",
+            "unordered": false
+          },
+          {
+            "id": "5-5-8",
+            "depth": 1,
+            "text": "같은 의미에 같은 코드 적용 → [[표준화]]",
+            "unordered": false
+          },
+          {
+            "id": "5-5-9",
+            "depth": 1,
+            "text": "색상·모양 등 여러 차원으로 식별 → [[복합차원의 코드|복합차원|복합 코드]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "5-6",
+        "title": "인간오류",
+        "pages": "28~31",
+        "rows": [
+          {
+            "id": "5-6-1",
+            "depth": 0,
+            "text": "인간오류 → 인간이 환경·기계·시스템과의 인터페이스에 부적절하게 반응하여 목표에서 벗어나는 행동",
+            "unordered": false
+          },
+          {
+            "id": "5-6-2",
+            "depth": 1,
+            "text": "인지 및 판단 과정 오류 → [[착오|Mistake]]",
+            "unordered": false
+          },
+          {
+            "id": "5-6-3",
+            "depth": 1,
+            "text": "조작 과정 오류 → [[실수|Slip]]",
+            "unordered": false
+          },
+          {
+            "id": "5-6-4",
+            "depth": 1,
+            "text": "기억 과정 오류 → [[건망증|Lapse]]",
+            "unordered": false
+          },
+          {
+            "id": "5-6-5",
+            "depth": 0,
+            "text": "원인",
+            "unordered": false
+          },
+          {
+            "id": "5-6-6",
+            "depth": 1,
+            "text": "[[인간적 요인]] → 개인특성, 교육·훈련, 직장 성격, 피로",
+            "unordered": false
+          },
+          {
+            "id": "5-6-7",
+            "depth": 1,
+            "text": "[[환경적 요인]] → 과도한 주의 요구, 좁은 배치, 부자연스러운 자세, 위험한 운반",
+            "unordered": false
+          },
+          {
+            "id": "5-6-8",
+            "depth": 0,
+            "text": "사전 예방 → 잠재위험 파악, 위험 평가·우선순위, 안전교육, 인센티브",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "5-7",
+        "title": "인간-기계 시스템과 사용자 중심 설계",
+        "pages": "32~38",
+        "rows": [
+          {
+            "id": "5-7-1",
+            "depth": 0,
+            "text": "인간-기계 시스템 → 인간과 기계의 상호작용",
+            "unordered": false
+          },
+          {
+            "id": "5-7-2",
+            "depth": 1,
+            "text": "인간 → 감각 기능 / 정보처리 / 동작 기능",
+            "unordered": false
+          },
+          {
+            "id": "5-7-3",
+            "depth": 1,
+            "text": "기계 → [[표시기|Display]](정보 전달) / [[조작기|Control]](인간의 명령 입력)",
+            "unordered": false
+          },
+          {
+            "id": "5-7-4",
+            "depth": 1,
+            "text": "핵심 설계주제 → [[표시기 설계|표시기의 설계|표시기]] / [[조작기 설계|조작기의 설계|조작기|조작구 설계]] / [[환경 요소|환경]]",
+            "unordered": true
+          },
+          {
+            "id": "5-7-5",
+            "depth": 0,
+            "text": "[[UI|User Interface|사용자 인터페이스]] → 인간과 기계 사이 정보 전달이 이루어지는 부분",
+            "unordered": false
+          },
+          {
+            "id": "5-7-6",
+            "depth": 1,
+            "text": "인간-컴퓨터 상호작용 → [[HCI|Human Computer Interaction]]",
+            "unordered": false
+          },
+          {
+            "id": "5-7-7",
+            "depth": 0,
+            "text": "[[UX|User Experience|사용자 경험]] → 제품·서비스 이용 과정의 종합적 경험",
+            "unordered": false
+          },
+          {
+            "id": "5-7-8",
+            "depth": 0,
+            "text": "[[UCD|User Centered Design|사용자 중심 설계]] → 사용자의 요구·환경을 반영한 설계",
+            "unordered": false
+          },
+          {
+            "id": "5-7-9",
+            "depth": 0,
+            "text": "[[감성공학|Kansei Engineering]] → 주관적인 이미지·느낌을 물리적 설계요소로 해석하여 반영",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "5-8",
+        "title": "작업관리",
+        "pages": "39~44",
+        "rows": [
+          {
+            "id": "5-8-1",
+            "depth": 0,
+            "text": "작업관리: 경제성·효율성·안전성을 고려한 작업방법 및 조건 개발",
+            "unordered": false
+          },
+          {
+            "id": "5-8-2",
+            "depth": 1,
+            "text": "최선의 방법과 순서를 결정 → [[작업설계|Work Design]] / 표준시간 결정 → [[작업측정|Work Measurement]]",
+            "unordered": false
+          },
+          {
+            "id": "5-8-3",
+            "depth": 0,
+            "text": "작업설계의 3가지 방법",
+            "unordered": false
+          },
+          {
+            "id": "5-8-4",
+            "depth": 1,
+            "text": "[[공정분석|Process Analysis]] → 경과시간, 이동거리, 공정 흐름 분석",
+            "unordered": false
+          },
+          {
+            "id": "5-8-5",
+            "depth": 2,
+            "text": "공정 유형: ○ [[가공]], ⇒ [[운반]], D [[정체|대기]], □ [[검사]], ▽ [[저장]]",
+            "unordered": false
+          },
+          {
+            "id": "5-8-6",
+            "depth": 2,
+            "text": "공정흐름도 → [[작업공정도|Operation Process Chart]] / [[조립공정도|Assembly Process Chart]] / [[유통공정도|Flow Process Chart]]",
+            "unordered": true
+          },
+          {
+            "id": "5-8-7",
+            "depth": 1,
+            "text": "[[동작분석|Motion Analysis]] → 가장 효율적이고 안전한 작업방식 설계, 서블릭 활용",
+            "unordered": false
+          },
+          {
+            "id": "5-8-8",
+            "depth": 2,
+            "text": "서블릭 예: SH 찾기 / ST 고르기 / G 잡기 / TL 운반 / A 조립 / DA 분리 / RL 놓기 / I 검사 / UD 지연 / RE 휴식 / PN 생각",
+            "unordered": false
+          },
+          {
+            "id": "5-8-9",
+            "depth": 1,
+            "text": "[[동작경제의 원칙|Principles of Motion Economy]] → 길브레스 부부 제안",
+            "unordered": false
+          },
+          {
+            "id": "5-8-10",
+            "depth": 2,
+            "text": "두 손 동시에 시작·종료, 대칭, 시선이동 최소화 → [[신체 사용에 관한 원칙|신체의 사용에 관한 원칙|신체 사용]]",
+            "unordered": false
+          },
+          {
+            "id": "5-8-11",
+            "depth": 2,
+            "text": "공구 위치 고정·가까이 배치·공구 결합 → [[작업장 배치에 관한 원칙|작업장의 배치에 관한 원칙|작업장 배치]]",
+            "unordered": false
+          },
+          {
+            "id": "5-8-12",
+            "depth": 0,
+            "text": "작업측정: [[표준시간|Standard Time|ST]] → 정상적 환경·작업속도에서 작업 1단위 완성에 필요한 시간",
+            "unordered": false
+          },
+          {
+            "id": "5-8-13",
+            "depth": 1,
+            "text": "직접 시간 측정 → [[스톱워치법|Stop Watch Time Study]]",
+            "unordered": false
+          },
+          {
+            "id": "5-8-14",
+            "depth": 1,
+            "text": "여러 순간의 관측으로 시간 비율 추정 → [[워크 샘플링법|Work Sampling|WS|작업표본법]]",
+            "unordered": false
+          },
+          {
+            "id": "5-8-15",
+            "depth": 1,
+            "text": "미리 정해진 동작시간 → [[PTS법|PTS|Predetermined Time Standard]]",
+            "unordered": false
+          },
+          {
+            "id": "5-8-16",
+            "depth": 1,
+            "text": "축적된 시간자료 활용 → [[표준 데이터법|Standard Data]] / 자동 측정법",
+            "unordered": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "제품 설계 및 개발",
+    "sections": [
+      {
+        "id": "6-1",
+        "title": "제품개발의 목표와 산업공학",
+        "pages": "3~6",
+        "rows": [
+          {
+            "id": "6-1-1",
+            "depth": 0,
+            "text": "성공하는 제품 → [[소비자 기호 만족|소비자의 기호 만족|소비자 선호 만족]], 낮은 [[생산비용|생산 비용]]·가격, 높은 서비스·[[품질 만족도|품질]]",
+            "unordered": false
+          },
+          {
+            "id": "6-1-2",
+            "depth": 0,
+            "text": "[[제품서비스공학|제품 서비스 공학]] → 전략·마케팅과 기술적 제약의 소통, 생산·서비스 문제의 개발단계 반영, 시스템적 분석",
+            "unordered": false
+          },
+          {
+            "id": "6-1-3",
+            "depth": 1,
+            "text": "제품공학의 주제: 전략적 제품계획, 고객요구 분석, 컨셉, 사양, 기능·구조, 프로젝트, 리스크",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "6-2",
+        "title": "전략적 제품계획",
+        "pages": "7~16",
+        "rows": [
+          {
+            "id": "6-2-1",
+            "depth": 0,
+            "text": "전략적 제품계획 → 고객 요구와 경쟁환경을 반영하여 [[상품성]] 극대화",
+            "unordered": false
+          },
+          {
+            "id": "6-2-2",
+            "depth": 0,
+            "text": "제품개발 프로세스 → Planning → [[Concept Development|컨셉 개발]] → [[System-Level Design|시스템 수준 설계|시스템설계]] → [[Detail Design|상세설계]] → [[Testing and Refinement|시험 및 개선|시험과 개선]] → Production Ramp-Up",
+            "unordered": false
+          },
+          {
+            "id": "6-2-3",
+            "depth": 0,
+            "text": "제품계획 → 개발할 제품 포트폴리오 / 시장 진입 시점 / 환경 변화 반영",
+            "unordered": false
+          },
+          {
+            "id": "6-2-4",
+            "depth": 1,
+            "text": "제품-기술 로드맵의 4요소 → [[시장|고객]] / [[제품]] / [[기술]] / [[R&D 프로젝트|연구개발 프로젝트]]",
+            "unordered": true
+          },
+          {
+            "id": "6-2-5",
+            "depth": 1,
+            "text": "[[시장구분도|Market Segment Map]] → 시장 세분화, 제품 출시시기 및 경쟁제품 비교",
+            "unordered": false
+          },
+          {
+            "id": "6-2-6",
+            "depth": 1,
+            "text": "[[기술 로드맵|Technology Roadmap]] → 기능별 기술 발전 및 적용시기",
+            "unordered": false
+          },
+          {
+            "id": "6-2-7",
+            "depth": 1,
+            "text": "[[제품 로드맵|Product Roadmap]] → 플랫폼·파생제품 개발계획",
+            "unordered": false
+          },
+          {
+            "id": "6-2-8",
+            "depth": 0,
+            "text": "기술의 성능 향상 패턴 → [[Technology S-Curve|기술 S곡선|기술 발달 곡선|S-Curve]]",
+            "unordered": false
+          },
+          {
+            "id": "6-2-9",
+            "depth": 1,
+            "text": "확산시기 → [[도입기]] → [[성장기]] → [[성숙기]] → [[쇠퇴기]]",
+            "unordered": false
+          },
+          {
+            "id": "6-2-10",
+            "depth": 1,
+            "text": "초기시장과 성장시장 사이 단절 → [[Chasm|캐즘]]",
+            "unordered": false
+          },
+          {
+            "id": "6-2-11",
+            "depth": 0,
+            "text": "[[Bass 모형|Bass Model|배스 모형]] → 확산=혁신+모방",
+            "unordered": false
+          },
+          {
+            "id": "6-2-12",
+            "depth": 1,
+            "text": "f(t)/(1−F(t)) = p+qA(t)/M",
+            "unordered": false
+          },
+          {
+            "id": "6-2-13",
+            "depth": 1,
+            "text": "M → [[잠재시장의 크기|잠재시장 크기|잠재시장]] / A(t) → [[누적채택량|누적 채택량]]",
+            "unordered": false
+          },
+          {
+            "id": "6-2-14",
+            "depth": 1,
+            "text": "f(t) → [[신규확산비율|신규 확산 비율|신규채택률]] / F(t) → [[누적확산비율|누적 확산 비율|누적채택률]]",
+            "unordered": false
+          },
+          {
+            "id": "6-2-15",
+            "depth": 1,
+            "text": "p → [[혁신계수]] / q → [[모방계수]]",
+            "unordered": false
+          },
+          {
+            "id": "6-2-16",
+            "depth": 0,
+            "text": "제품개발 프로젝트 네 유형",
+            "unordered": false
+          },
+          {
+            "id": "6-2-17",
+            "depth": 1,
+            "text": "New Platforms → [[신규 플랫폼]] / Derivatives → [[파생제품]]",
+            "unordered": false
+          },
+          {
+            "id": "6-2-18",
+            "depth": 1,
+            "text": "Improvements → [[제품 개선|개선|기존 제품 개선]] / Fundamentally New → [[근본적으로 새로운 제품|완전 신제품|신제품]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "6-3",
+        "title": "고객요구 분석",
+        "pages": "17~19",
+        "rows": [
+          {
+            "id": "6-3-1",
+            "depth": 0,
+            "text": "고객의 목소리 → [[VOC|Voice of the Customer]]",
+            "unordered": false
+          },
+          {
+            "id": "6-3-2",
+            "depth": 0,
+            "text": "[[Kano Diagram|카노 모형|카노 다이어그램]] → 기능 구현 정도와 고객만족도의 관계",
+            "unordered": false
+          },
+          {
+            "id": "6-3-3",
+            "depth": 1,
+            "text": "없으면 불만, 있어도 당연 → [[기본적 품질|Basic Performance|기본 품질|당연적 품질]]",
+            "unordered": false
+          },
+          {
+            "id": "6-3-4",
+            "depth": 1,
+            "text": "기능 구현에 비례하여 만족도 증가 → [[기대 품질|Expected Performance|일원적 품질|기대적 품질]]",
+            "unordered": false
+          },
+          {
+            "id": "6-3-5",
+            "depth": 1,
+            "text": "없어도 큰 불만 없고 있으면 감동 → [[매력적 품질|Delighted Performance|매력 품질|감동 품질]]",
+            "unordered": false
+          },
+          {
+            "id": "6-3-6",
+            "depth": 0,
+            "text": "고객요구 수렴의 5단계",
+            "unordered": false
+          },
+          {
+            "id": "6-3-7",
+            "depth": 1,
+            "text": "[[범위 설정]](Mission Statement) → [[데이터 수집]](인터뷰·설문·관찰) → [[데이터 해석]](Need Statements) → [[요구사항 정리|요구사항의 정리]](계층화) → [[중요도 부여|중요도 설정]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "6-4",
+        "title": "제품 컨셉과 사양",
+        "pages": "20~27",
+        "rows": [
+          {
+            "id": "6-4-1",
+            "depth": 0,
+            "text": "제품 컨셉 → 형상·기능·특징, 기술·원리·형상, 고객 요구 충족 방법",
+            "unordered": false
+          },
+          {
+            "id": "6-4-2",
+            "depth": 1,
+            "text": "컨셉 개발 → 고객요구 → 목표사양 → 컨셉 생성 → 선택 → 시험 → 최종사양 → 후속 개발계획",
+            "unordered": false
+          },
+          {
+            "id": "6-4-3",
+            "depth": 0,
+            "text": "제품 사양: Specification = [[척도|Metric]] + [[수치|Value]]",
+            "unordered": false
+          },
+          {
+            "id": "6-4-4",
+            "depth": 1,
+            "text": "고객요구·벤치마킹 기반 → [[목표사양|Target Specs]]",
+            "unordered": false
+          },
+          {
+            "id": "6-4-5",
+            "depth": 1,
+            "text": "선택 컨셉·실현가능성·시험·상충관계 반영 → [[최종사양|Final Specs]]",
+            "unordered": false
+          },
+          {
+            "id": "6-4-6",
+            "depth": 0,
+            "text": "사양 설정 6단계",
+            "unordered": false
+          },
+          {
+            "id": "6-4-7",
+            "depth": 1,
+            "text": "고객요구 → 척도·단위 설정 → 척도와 요구사항 연결 → 요구사항 벤치마킹 → 척도 벤치마킹 → 목표치 설정",
+            "unordered": false
+          },
+          {
+            "id": "6-4-8",
+            "depth": 0,
+            "text": "정성적 사양결정: [[QFD|Quality Function Deployment|품질기능전개]] → 고객요구와 기술특성 연결, 품질의 집",
+            "unordered": false
+          },
+          {
+            "id": "6-4-9",
+            "depth": 0,
+            "text": "고객선호모형 기반 사양설정: [[선택 모형|Discrete Choice Analysis|이산선택모형]]",
+            "unordered": false
+          },
+          {
+            "id": "6-4-10",
+            "depth": 1,
+            "text": "u(X)=Σβᵢxᵢ+ε / βᵢ는 [[선호계수|선호도 계수|속성별 선호계수]], xᵢ는 속성값, ε은 비관찰 특성·개인 선호",
+            "unordered": false
+          },
+          {
+            "id": "6-4-11",
+            "depth": 1,
+            "text": "상품성 최대화의 제약 → 기술적 한계 및 속성 간 [[트레이드오프|Trade-off|상충관계]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "6-5",
+        "title": "제품구조의 시스템적 분석",
+        "pages": "28~40",
+        "rows": [
+          {
+            "id": "6-5-1",
+            "depth": 0,
+            "text": "설계 공리론: 설계 = 도메인 간 대응관계 정립",
+            "unordered": false
+          },
+          {
+            "id": "6-5-2",
+            "depth": 1,
+            "text": "CA → [[Customer Domain|고객영역]] / FR → [[Functional Domain|기능영역]]",
+            "unordered": false
+          },
+          {
+            "id": "6-5-3",
+            "depth": 1,
+            "text": "DP → [[Physical Domain|물리영역]] / PV → [[Process Domain|공정영역]]",
+            "unordered": false
+          },
+          {
+            "id": "6-5-4",
+            "depth": 0,
+            "text": "[[기능분해|Functional Decomposition]] → How보다 What, 고객요구 → 기능 → 형상",
+            "unordered": false
+          },
+          {
+            "id": "6-5-5",
+            "depth": 1,
+            "text": "기능 → 입력과 출력의 관계 / 기능구조 → 하위 기능의 조합",
+            "unordered": false
+          },
+          {
+            "id": "6-5-6",
+            "depth": 1,
+            "text": "경계작용(Flow) → [[에너지]] / [[재료]] / [[정보|신호]]",
+            "unordered": true
+          },
+          {
+            "id": "6-5-7",
+            "depth": 0,
+            "text": "제품구조 분석도구",
+            "unordered": false
+          },
+          {
+            "id": "6-5-8",
+            "depth": 1,
+            "text": "기능과 기능 사이 관계 → [[Functional Diagram|기능도|기능 다이어그램]]",
+            "unordered": false
+          },
+          {
+            "id": "6-5-9",
+            "depth": 1,
+            "text": "기능을 구현하는 부품 집합 → [[Function-Component Mapping|기능 부품 매핑|기능-부품 매핑]]",
+            "unordered": false
+          },
+          {
+            "id": "6-5-10",
+            "depth": 2,
+            "text": "독립적 기능·부품 → [[Uncoupled Design|비결합 설계]]",
+            "unordered": false
+          },
+          {
+            "id": "6-5-11",
+            "depth": 2,
+            "text": "순서를 정하면 영향 관리 가능 → [[Decoupled Design|비연성화 설계|순차 설계|분리 설계]]",
+            "unordered": false
+          },
+          {
+            "id": "6-5-12",
+            "depth": 2,
+            "text": "상호의존 기능·부품 → [[Coupled Design|결합 설계]]",
+            "unordered": false
+          },
+          {
+            "id": "6-5-13",
+            "depth": 1,
+            "text": "부품·설계작업 사이 상호작용 행렬 → [[DSM|Design Structure Matrix|설계구조행렬]]",
+            "unordered": false
+          },
+          {
+            "id": "6-5-14",
+            "depth": 0,
+            "text": "[[모듈화|Modularization]] → 독립 모듈 조립으로 제품 생산",
+            "unordered": false
+          },
+          {
+            "id": "6-5-15",
+            "depth": 1,
+            "text": "장점 → [[생산공정의 단순성|생산공정 단순화]] / [[공급자 관리의 편리성|공급자 관리 용이]] / [[제품 다양화의 용이성|제품 다양화]]",
+            "unordered": true
+          },
+          {
+            "id": "6-5-16",
+            "depth": 0,
+            "text": "[[플랫폼 기반 설계|Platform-based Design|플랫폼 설계]] → 공통 설계 공유",
+            "unordered": false
+          },
+          {
+            "id": "6-5-17",
+            "depth": 1,
+            "text": "생산공정 공유 → 혼류생산 / 공급자 공유 → 물량할인, 신뢰성 / 재고 공유 → 수요변동 흡수, 서비스율 향상",
+            "unordered": false
+          },
+          {
+            "id": "6-5-18",
+            "depth": 0,
+            "text": "운영복잡도 관리 → 개발 초기의 아키텍처·플랫폼·포트폴리오 결정",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "6-6",
+        "title": "제품개발 프로젝트 관리",
+        "pages": "41~45",
+        "rows": [
+          {
+            "id": "6-6-1",
+            "depth": 0,
+            "text": "제품개발 → 부품 설계의 종속성으로 인한 반복작업([[Iteration|반복]])",
+            "unordered": false
+          },
+          {
+            "id": "6-6-2",
+            "depth": 1,
+            "text": "선후관계 존재 → [[Dependent|Series|순차적|종속]]",
+            "unordered": false
+          },
+          {
+            "id": "6-6-3",
+            "depth": 1,
+            "text": "독립적인 병렬 작업 → [[Independent|Parallel|병렬|독립]]",
+            "unordered": false
+          },
+          {
+            "id": "6-6-4",
+            "depth": 1,
+            "text": "상호의존 관계 → [[Interdependent|Coupled|결합|상호의존]]",
+            "unordered": false
+          },
+          {
+            "id": "6-6-5",
+            "depth": 0,
+            "text": "DSM → 정보흐름, 순차·병렬·결합작업 분석",
+            "unordered": false
+          },
+          {
+            "id": "6-6-6",
+            "depth": 1,
+            "text": "반복 가속: IT와 조정 기술 → 빠른 반복 / 결합 약화 → 반복 횟수 감소",
+            "unordered": false
+          },
+          {
+            "id": "6-6-7",
+            "depth": 1,
+            "text": "품질 확보를 위해 미리 예정 → [[계획된 반복|Planned Iteration]]",
+            "unordered": false
+          },
+          {
+            "id": "6-6-8",
+            "depth": 1,
+            "text": "설계오류로 인해 발생 → [[계획되지 않은 반복|Unplanned Iteration|비계획 반복]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "6-7",
+        "title": "설계 리스크와 제품개발의 의의",
+        "pages": "46~48",
+        "rows": [
+          {
+            "id": "6-7-1",
+            "depth": 0,
+            "text": "설계 리스크 → 기존 제품의 설계 변경으로 인한 오류 위험",
+            "unordered": false
+          },
+          {
+            "id": "6-7-2",
+            "depth": 1,
+            "text": "구조적으로 종속된 부품의 개발팀 사이 소통이 부족 → [[조정 결핍|Coordinating Deficit|조정결핍]]",
+            "unordered": false
+          },
+          {
+            "id": "6-7-3",
+            "depth": 1,
+            "text": "PPT 사례 → 조정 결핍과 보증수리 빈도의 연관",
+            "unordered": false
+          },
+          {
+            "id": "6-7-4",
+            "depth": 0,
+            "text": "제품개발의 의의 → 효율성에서 [[효과성]] 중심으로 확대",
+            "unordered": false
+          },
+          {
+            "id": "6-7-5",
+            "depth": 1,
+            "text": "고객만족: 품질 좋게 [[Quality]], 빨리 [[Lead Time]], 싸게 [[Cost]]",
+            "unordered": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "생산시스템 설계",
+    "sections": [
+      {
+        "id": "7-1",
+        "title": "생산시스템의 기본 구조",
+        "pages": "3~4",
+        "rows": [
+          {
+            "id": "7-1-1",
+            "depth": 0,
+            "text": "생산시스템 → 입력 → [[변환 서브시스템|Conversion Subsystem|변환]] → 출력 / [[통제 서브시스템|Control Subsystem|통제]]",
+            "unordered": false
+          },
+          {
+            "id": "7-1-2",
+            "depth": 1,
+            "text": "입력: 외부환경, 시장환경, 기본자원",
+            "unordered": false
+          },
+          {
+            "id": "7-1-3",
+            "depth": 1,
+            "text": "직접 산출물 → 제품·서비스 / 간접 산출물 → 폐기물·오염·기술적 발전",
+            "unordered": false
+          },
+          {
+            "id": "7-1-4",
+            "depth": 1,
+            "text": "변환 서브시스템 → [[제품설계|설계|Product Design]] / [[공정계획|Process Planning]] / [[생산관리|Production Control]] / [[보전|설비보전|Maintenance]]",
+            "unordered": true
+          },
+          {
+            "id": "7-1-5",
+            "depth": 1,
+            "text": "통제 서브시스템 → [[재고|Inventory]] / [[품질|Quality]] / [[원가|Cost]]",
+            "unordered": true
+          }
+        ]
+      },
+      {
+        "id": "7-2",
+        "title": "주문 대응 형태",
+        "pages": "5~6",
+        "rows": [
+          {
+            "id": "7-2-1",
+            "depth": 0,
+            "text": "수요와 공급을 맞추는 전략",
+            "unordered": false
+          },
+          {
+            "id": "7-2-2",
+            "depth": 1,
+            "text": "완제품을 미리 만들어 재고 유지 → [[MTS|Make-to-Stock|재고생산]] / Push",
+            "unordered": false
+          },
+          {
+            "id": "7-2-3",
+            "depth": 1,
+            "text": "고객 주문과 함께 생산과 주문충족 과정 개시 → [[MTO|Make-to-Order|주문생산]] / Pull",
+            "unordered": false
+          },
+          {
+            "id": "7-2-4",
+            "depth": 2,
+            "text": "MTO 성과척도 → 리드타임 / 정시 주문충족률",
+            "unordered": false
+          },
+          {
+            "id": "7-2-5",
+            "depth": 2,
+            "text": "부품 재고를 보유, 주문 후 조립 → [[ATO|Assemble-to-Order]]",
+            "unordered": false
+          },
+          {
+            "id": "7-2-6",
+            "depth": 2,
+            "text": "표준 제품의 구성을 주문에 따라 변경 → [[CTO|Configure-to-Order]]",
+            "unordered": false
+          },
+          {
+            "id": "7-2-7",
+            "depth": 2,
+            "text": "주문 후 부품 제작 → [[BTO|Build-to-Order]]",
+            "unordered": false
+          },
+          {
+            "id": "7-2-8",
+            "depth": 2,
+            "text": "주문 후 설계·개발 → [[ETO|Engineer-to-Order]]",
+            "unordered": false
+          },
+          {
+            "id": "7-2-9",
+            "depth": 1,
+            "text": "예측 기반 활동과 주문 기반 활동의 경계 → [[디커플링 포인트|Decoupling Point|디커플링포인트]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "7-3",
+        "title": "생산시스템의 분류",
+        "pages": "7~11",
+        "rows": [
+          {
+            "id": "7-3-1",
+            "depth": 0,
+            "text": "분류 기준 → [[생산량|Volume]]과 [[제품 다양성|Variety|다양성]]",
+            "unordered": false
+          },
+          {
+            "id": "7-3-2",
+            "depth": 1,
+            "text": "다품종 소량, 범용설비, 숙련자, 잦은 셋업 → [[Job-Shop Production|Job Shop|개별생산]]",
+            "unordered": false
+          },
+          {
+            "id": "7-3-3",
+            "depth": 1,
+            "text": "묶음 단위 가공, 묶음별 셋업, 높은 WIP → [[Batch Production|묶음생산|배치생산]]",
+            "unordered": false
+          },
+          {
+            "id": "7-3-4",
+            "depth": 1,
+            "text": "표준화·전용설비·자동이송·낮은 WIP → [[Mass Production|대량생산]]",
+            "unordered": false
+          },
+          {
+            "id": "7-3-5",
+            "depth": 1,
+            "text": "멈춤 없이 장시간 생산, 화학공장 등 → [[Continuous Production|연속생산]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "7-4",
+        "title": "공장설계 및 기본 설비배치",
+        "pages": "12~17",
+        "rows": [
+          {
+            "id": "7-4-1",
+            "depth": 0,
+            "text": "Plant Layout → 인력·설비·공간·운반장치 등의 최적 배치",
+            "unordered": false
+          },
+          {
+            "id": "7-4-2",
+            "depth": 1,
+            "text": "Material Handling → 자재의 공정 간 운반",
+            "unordered": false
+          },
+          {
+            "id": "7-4-3",
+            "depth": 0,
+            "text": "기본 배치 3가지",
+            "unordered": false
+          },
+          {
+            "id": "7-4-4",
+            "depth": 1,
+            "text": "기능별로 설비를 모음, 범용설비, 가변경로 → [[공정별 배치|Process Layout]]",
+            "unordered": false
+          },
+          {
+            "id": "7-4-5",
+            "depth": 2,
+            "text": "장점 → [[유연성|Flexibility|신축성]] / 목표 → 자재운반비 최소화",
+            "unordered": false
+          },
+          {
+            "id": "7-4-6",
+            "depth": 1,
+            "text": "작업순서에 따라 설비를 배치, 전용설비, 고정경로 → [[제품별 배치|Product Layout]]",
+            "unordered": false
+          },
+          {
+            "id": "7-4-7",
+            "depth": 2,
+            "text": "장점 → [[효율성|Efficiency]] / 목표 → 작업장 간 작업량 균형",
+            "unordered": false
+          },
+          {
+            "id": "7-4-8",
+            "depth": 1,
+            "text": "제품을 고정하고 작업자·설비 이동 → [[고정형 배치|Fixed-Position Layout|고정위치 배치]]",
+            "unordered": false
+          },
+          {
+            "id": "7-4-9",
+            "depth": 0,
+            "text": "제품별 vs 공정별: 표준화/MTS vs 다양화/MTO, 높은 vs 낮은 생산량, 적은 vs 많은 재공품, 고정 vs 가변 경로",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "7-5",
+        "title": "설비배치 설계기법",
+        "pages": "18~21",
+        "rows": [
+          {
+            "id": "7-5-1",
+            "depth": 0,
+            "text": "[[Block Diagramming|블록 다이어그래밍|블록 도식]] → 작업장 공간 요구량 도식화",
+            "unordered": false
+          },
+          {
+            "id": "7-5-2",
+            "depth": 0,
+            "text": "[[Relationship Diagramming|관계 다이어그래밍|관계도]] → 인접 선호도에 따른 배치",
+            "unordered": false
+          },
+          {
+            "id": "7-5-3",
+            "depth": 1,
+            "text": "Activity Relationship Chart → 정성적 인접도 평가",
+            "unordered": false
+          },
+          {
+            "id": "7-5-4",
+            "depth": 2,
+            "text": "절대적으로 필요 → [[A]] / 특히 중요 → [[E]] / 중요 → [[I]]",
+            "unordered": false
+          },
+          {
+            "id": "7-5-5",
+            "depth": 2,
+            "text": "보통 → [[O]] / 중요하지 않음 → [[U]] / 인접 바람직하지 않음 → [[X]]",
+            "unordered": false
+          },
+          {
+            "id": "7-5-6",
+            "depth": 1,
+            "text": "SLP 예시 점수 A=16, E=8, I=4, O=2, U=0, X=−80 (예시 점수)",
+            "unordered": false
+          },
+          {
+            "id": "7-5-7",
+            "depth": 0,
+            "text": "[[SLP|Systematic Layout Planning|체계적 설비배치계획]] → 관계 분석 → 초기 관계도 → 공간 요구량 고려 → 최종 배치",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "7-6",
+        "title": "하이브리드 배치와 셀형 배치",
+        "pages": "22~27",
+        "rows": [
+          {
+            "id": "7-6-1",
+            "depth": 0,
+            "text": "하이브리드 배치 → 공정별 배치의 유연성과 제품별 배치의 효율성 결합",
+            "unordered": false
+          },
+          {
+            "id": "7-6-2",
+            "depth": 1,
+            "text": "유형 3가지 → [[셀형 배치|Cellular Layout]] / [[유연 생산 시스템|FMS]] / [[혼류형 조립라인|Mixed-Model Assembly Lines]]",
+            "unordered": true
+          },
+          {
+            "id": "7-6-3",
+            "depth": 0,
+            "text": "[[셀형 배치|Cellular Layout]] → 유사 부품군을 한 셀에서 가공, U자형 배치·다기능 작업자",
+            "unordered": false
+          },
+          {
+            "id": "7-6-4",
+            "depth": 1,
+            "text": "유사 제조 요구의 부품군 분류 → [[GT|Group Technology|그룹 테크놀로지]]",
+            "unordered": false
+          },
+          {
+            "id": "7-6-5",
+            "depth": 1,
+            "text": "기계-부품 행렬을 이용한 군집화 → Machine-Part Group Formation",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "7-7",
+        "title": "유연 생산시스템(FMS)",
+        "pages": "28~38",
+        "rows": [
+          {
+            "id": "7-7-1",
+            "depth": 0,
+            "text": "[[FMS|Flexible Manufacturing System|유연 생산시스템]] → 효율성을 유지하며 유연성 확보",
+            "unordered": false
+          },
+          {
+            "id": "7-7-2",
+            "depth": 1,
+            "text": "기본 구성 → [[작업장|Workstations]] / [[자동화 자재운송 시스템|Automated Material Handling System|자재운송 시스템]] / [[컴퓨터 제어 시스템|Computer Control System]]",
+            "unordered": true
+          },
+          {
+            "id": "7-7-3",
+            "depth": 1,
+            "text": "수치제어 기계 → [[NC|CNC]] / 자동 공구교환 → [[ATC]] / 자동 팔레트교환 → [[APC]]",
+            "unordered": false
+          },
+          {
+            "id": "7-7-4",
+            "depth": 1,
+            "text": "자동 자재운송 → 컨베이어 / [[AGV|Automated Guided Vehicle|무인운반차]]",
+            "unordered": false
+          },
+          {
+            "id": "7-7-5",
+            "depth": 1,
+            "text": "효율성 → 팔레트 활용, 사전 준비, 준비시간·대기시간 감소",
+            "unordered": false
+          },
+          {
+            "id": "7-7-6",
+            "depth": 0,
+            "text": "기계 수에 따른 분류",
+            "unordered": false
+          },
+          {
+            "id": "7-7-7",
+            "depth": 1,
+            "text": "1개 CNC → [[Single Machine Cell|단일 기계 셀]]",
+            "unordered": false
+          },
+          {
+            "id": "7-7-8",
+            "depth": 1,
+            "text": "2~3개 작업장 → [[FMC|Flexible Manufacturing Cell|유연 제조 셀]]",
+            "unordered": false
+          },
+          {
+            "id": "7-7-9",
+            "depth": 1,
+            "text": "4개 이상 작업장 → [[FMS|Flexible Manufacturing System]]",
+            "unordered": false
+          },
+          {
+            "id": "7-7-10",
+            "depth": 0,
+            "text": "FMS 배치 유형 5가지",
+            "unordered": false
+          },
+          {
+            "id": "7-7-11",
+            "depth": 1,
+            "text": "[[Line Layout|Progressive Layout|직선형]] / [[Loop Layout|순환형]] / [[Ladder-Type Layout|사다리형]] / [[Open-Field Layout|개방형]] / [[Robot-Centered Layout|로봇 중심형]]",
+            "unordered": true
+          },
+          {
+            "id": "7-7-12",
+            "depth": 1,
+            "text": "장점 → 품질·효율·다양성·유연성, 재고·리드타임 감소 / 단점 → 높은 초기 비용, 사전계획, 숙련인력, 복잡성",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "7-8",
+        "title": "혼류형 조립라인",
+        "pages": "39",
+        "rows": [
+          {
+            "id": "7-8-1",
+            "depth": 0,
+            "text": "[[Mixed-Model Assembly Lines|혼류형 조립라인]] → 하나의 라인에서 복수의 제품모델 생산",
+            "unordered": false
+          },
+          {
+            "id": "7-8-2",
+            "depth": 1,
+            "text": "핵심 요소 4가지 → [[Line Balancing|라인밸런싱]] / [[U-shaped Lines|U자형 라인|U자형 배치]] / [[Flexible Workforce|유연한 인력|다기능 작업자]] / [[Model Sequencing|모델 순서계획|생산순서 결정]]",
+            "unordered": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "생산 및 운영관리",
+    "sections": [
+      {
+        "id": "8-1",
+        "title": "생산·운영관리의 목표",
+        "pages": "3~7",
+        "rows": [
+          {
+            "id": "8-1-1",
+            "depth": 0,
+            "text": "운영관리 → 제품과 서비스 생산을 효율적·효과적으로 관리 / COO → [[최고운영책임자|Chief Operating Officer]]",
+            "unordered": false
+          },
+          {
+            "id": "8-1-2",
+            "depth": 1,
+            "text": "핵심 목표 → [[수요]]와 [[공급]]의 일치",
+            "unordered": false
+          },
+          {
+            "id": "8-1-3",
+            "depth": 1,
+            "text": "과잉공급 → 재고·할인·낭비 / 공급부족 → 판매기회 상실, [[기회비용]]",
+            "unordered": false
+          },
+          {
+            "id": "8-1-4",
+            "depth": 1,
+            "text": "원가 → 자재구입비, 물류비, 인건비, 품질유지비, 보증비, 간접비, 기타",
+            "unordered": false
+          },
+          {
+            "id": "8-1-5",
+            "depth": 0,
+            "text": "수요·공급 일치의 네 가지 해법",
+            "unordered": false
+          },
+          {
+            "id": "8-1-6",
+            "depth": 1,
+            "text": "공급 차원 → [[생산성을 높여라|Maximizing Productivity|생산성 향상]] / [[변동성의 역습|Variability Strikes Back|변동성 관리]]",
+            "unordered": false
+          },
+          {
+            "id": "8-1-7",
+            "depth": 1,
+            "text": "수요 차원 → [[수요는 아무도 몰라|Betting on Uncertain Demand|수요예측]] / [[수요를 창출하라|Revenue Management|수익경영]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "8-2",
+        "title": "공급 차원 I: 생산성 향상",
+        "pages": "8~15",
+        "rows": [
+          {
+            "id": "8-2-1",
+            "depth": 0,
+            "text": "[[병목|Bottleneck]] → 시스템 처리능력을 제한하는 공정",
+            "unordered": false
+          },
+          {
+            "id": "8-2-2",
+            "depth": 1,
+            "text": "순차공정 처리용량 = 각 자원 용량의 [[최솟값|min|최소값]]",
+            "unordered": false
+          },
+          {
+            "id": "8-2-3",
+            "depth": 1,
+            "text": "산출율(Throughput) = min(가용 투입률, 수요율, [[처리용량|Capacity]])",
+            "unordered": false
+          },
+          {
+            "id": "8-2-4",
+            "depth": 1,
+            "text": "생산성 = [[산출율|Throughput|산출량]] / 자원투입량",
+            "unordered": false
+          },
+          {
+            "id": "8-2-5",
+            "depth": 0,
+            "text": "[[라인밸런싱|Line Balancing]] → 작업장 간 작업량 균형, 병목 완화",
+            "unordered": false
+          },
+          {
+            "id": "8-2-6",
+            "depth": 1,
+            "text": "PPT 개선 전 800초/개 → 시간당 [[4.5]]개 / 개선 후 600초/개 → 시간당 [[6]]개",
+            "unordered": false
+          },
+          {
+            "id": "8-2-7",
+            "depth": 0,
+            "text": "[[묶음처리|Batch Processing]] → 고정 준비비용·시간 분산, 규모의 경제",
+            "unordered": false
+          },
+          {
+            "id": "8-2-8",
+            "depth": 1,
+            "text": "처리용량 = B/(S+BT) / B=[[묶음크기|Batch Size]], S=[[준비시간|Setup Time]], T=[[단위처리시간|처리시간]]",
+            "unordered": false
+          },
+          {
+            "id": "8-2-9",
+            "depth": 1,
+            "text": "묶음크기 증가 → 처리용량 증가, [[재고]] 증가",
+            "unordered": false
+          },
+          {
+            "id": "8-2-10",
+            "depth": 1,
+            "text": "권장 묶음크기 → 병목 처리용량과 묶음처리 용량 일치",
+            "unordered": false
+          },
+          {
+            "id": "8-2-11",
+            "depth": 0,
+            "text": "[[일정계획|Scheduling]] → 작업순서 최적화로 유휴시간 감소",
+            "unordered": false
+          },
+          {
+            "id": "8-2-12",
+            "depth": 0,
+            "text": "물류 네트워크 최적화 → 시설입지 결정 및 운송 경로 결정",
+            "unordered": false
+          },
+          {
+            "id": "8-2-13",
+            "depth": 1,
+            "text": "입지 → 물량-거리, 중심지법, 최대거리 최소화, 최소거리 최대화",
+            "unordered": false
+          },
+          {
+            "id": "8-2-14",
+            "depth": 1,
+            "text": "경로 → 최단경로, 외판원, 최소비용-최대유통",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "8-3",
+        "title": "공급 차원 II: 변동성과 대기행렬",
+        "pages": "16~22",
+        "rows": [
+          {
+            "id": "8-3-1",
+            "depth": 0,
+            "text": "변동성 → 투입간격 및 처리시간 변동 → 대기·유휴시간·처리능력 손실",
+            "unordered": false
+          },
+          {
+            "id": "8-3-2",
+            "depth": 1,
+            "text": "이용률 u = p/a / p=[[평균 처리시간|처리시간]], a=[[평균 투입간격|투입간격]]",
+            "unordered": false
+          },
+          {
+            "id": "8-3-3",
+            "depth": 1,
+            "text": "변동계수 [[CV|Coefficient of Variation]] = [[표준편차]] / [[평균]]",
+            "unordered": false
+          },
+          {
+            "id": "8-3-4",
+            "depth": 0,
+            "text": "대기행렬 규칙",
+            "unordered": false
+          },
+          {
+            "id": "8-3-5",
+            "depth": 1,
+            "text": "평균 대기시간 근사식: Wq = p × u/(1−u) × (CVa²+CVp²)/2",
+            "unordered": false
+          },
+          {
+            "id": "8-3-6",
+            "depth": 1,
+            "text": "평균 흐름시간 W = [[Wq+p|p+Wq|대기시간+처리시간]]",
+            "unordered": false
+          },
+          {
+            "id": "8-3-7",
+            "depth": 1,
+            "text": "[[Little's Law|리틀의 법칙|Little Law|리틀 법칙]]: L = [[λW|lambda W|람다 W|λ*W]]",
+            "unordered": false
+          },
+          {
+            "id": "8-3-8",
+            "depth": 1,
+            "text": "L → [[평균 고객수|평균 재고량|공정중 재고|시스템 내 평균 고객수]] / λ → [[평균 투입률|도착률|평균 도착률]] / W → [[평균 흐름시간|평균 체류시간|흐름시간]]",
+            "unordered": false
+          },
+          {
+            "id": "8-3-9",
+            "depth": 1,
+            "text": "λ = [[1/a]] (평균 투입간격 a)",
+            "unordered": false
+          },
+          {
+            "id": "8-3-10",
+            "depth": 1,
+            "text": "PPT 예제: a=5분, p=3분, 표준편차 각각 1분·2분 → 이용률 [[0.6|60%]], Wq≈1.09분, W≈4.09분, L≈0.818명",
+            "unordered": false
+          },
+          {
+            "id": "8-3-11",
+            "depth": 0,
+            "text": "[[버퍼|Buffer]] → 변동성을 흡수하여 목표 처리율 유지",
+            "unordered": false
+          },
+          {
+            "id": "8-3-12",
+            "depth": 1,
+            "text": "버퍼 유형 → [[추가적인 생산능력|추가 생산능력|생산능력]] / [[재고]] / [[여유시간|시간]]",
+            "unordered": true
+          }
+        ]
+      },
+      {
+        "id": "8-4",
+        "title": "수요 차원 I: 수요예측",
+        "pages": "23~27",
+        "rows": [
+          {
+            "id": "8-4-1",
+            "depth": 0,
+            "text": "수요예측 → 생산계획의 출발점, 예측 기반 사전생산",
+            "unordered": false
+          },
+          {
+            "id": "8-4-2",
+            "depth": 1,
+            "text": "개인·집단의 주관적 판단, 자료 부족 시 유용 → [[정성적 기법|Qualitative Method]]",
+            "unordered": false
+          },
+          {
+            "id": "8-4-3",
+            "depth": 2,
+            "text": "대표 기법 → [[델파이법|Delphi Method|델파이]]",
+            "unordered": false
+          },
+          {
+            "id": "8-4-4",
+            "depth": 1,
+            "text": "과거 수요 패턴을 이용 → [[시계열분석|Time-Series Analysis|시계열분석 기법]]",
+            "unordered": false
+          },
+          {
+            "id": "8-4-5",
+            "depth": 1,
+            "text": "수요와 관련된 다른 변수를 이용 → [[인과형 기법|Causal Method|인과형]]",
+            "unordered": false
+          },
+          {
+            "id": "8-4-6",
+            "depth": 1,
+            "text": "시계열 자료 = [[패턴]] + [[불규칙변동|Random Variation|불규칙 변동]]",
+            "unordered": false
+          },
+          {
+            "id": "8-4-7",
+            "depth": 0,
+            "text": "예측오차에 대한 대응 → 재고",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "8-5",
+        "title": "재고관리와 일회주문모형",
+        "pages": "28~34",
+        "rows": [
+          {
+            "id": "8-5-1",
+            "depth": 0,
+            "text": "[[재고|Inventory|Stock]] → 당장 쓰지 않지만 필요에 의해 보관하는 자원",
+            "unordered": false
+          },
+          {
+            "id": "8-5-2",
+            "depth": 1,
+            "text": "보유 목적 → 미래 수요, 수요 변동 대비, 주문·생산비 절감",
+            "unordered": false
+          },
+          {
+            "id": "8-5-3",
+            "depth": 1,
+            "text": "유형: 완제품 → [[완성품 재고|완제품 재고|Finished Goods]] / 가공 전 → [[원자재 재고|Raw Materials]]",
+            "unordered": false
+          },
+          {
+            "id": "8-5-4",
+            "depth": 1,
+            "text": "생산공정 중 작업 대상 → [[재공품 재고|WIP|재공품]] / 서비스 자원",
+            "unordered": false
+          },
+          {
+            "id": "8-5-5",
+            "depth": 1,
+            "text": "보유 비용 → 기회비용, 진부화, 부패·도난·화재 위험, 공간 점유",
+            "unordered": false
+          },
+          {
+            "id": "8-5-6",
+            "depth": 0,
+            "text": "수요변동과 재고비용의 모델링: D=수요(확률변수), Q=주문량(결정변수)",
+            "unordered": false
+          },
+          {
+            "id": "8-5-7",
+            "depth": 1,
+            "text": "비용 구성 → 주문비용, 과다비용, 부족비용",
+            "unordered": false
+          },
+          {
+            "id": "8-5-8",
+            "depth": 1,
+            "text": "수요를 모두 충족할 확률 → [[Service Level|서비스 수준|서비스율]] / 수요 중 충족 비율 → [[Fill Rate|충족률|수요충족률]]",
+            "unordered": false
+          },
+          {
+            "id": "8-5-9",
+            "depth": 1,
+            "text": "Service Level = P(Q≥D) / Fill Rate = (E[D]−E[(D−Q)⁺])/E[D]",
+            "unordered": false
+          },
+          {
+            "id": "8-5-10",
+            "depth": 0,
+            "text": "[[Newsvendor Model|Newsvendor|일회주문모형|일회 주문 모형|신문판매원 모형|단일기간 재고모형]] → 확률적 수요의 단일기간 재고모형",
+            "unordered": false
+          },
+          {
+            "id": "8-5-11",
+            "depth": 1,
+            "text": "재고 1개 부족 시 손실 → [[한계부족비용|부족비용|Cu|Cs]]",
+            "unordered": false
+          },
+          {
+            "id": "8-5-12",
+            "depth": 1,
+            "text": "재고 1개 초과 시 손실 → [[한계초과비용|초과비용|Co|Ce]]",
+            "unordered": false
+          },
+          {
+            "id": "8-5-13",
+            "depth": 1,
+            "text": "임계비율 CR = [[Cu/(Cu+Co)|Cu/(Co+Cu)|Cs/(Cs+Ce)|Cs/(Ce+Cs)]]",
+            "unordered": false
+          },
+          {
+            "id": "8-5-14",
+            "depth": 1,
+            "text": "최적 재고량 S*: P(D≤S*)≈CR (이산수요에서는 누적확률이 CR 이상이 되는 최소 재고량)",
+            "unordered": false
+          },
+          {
+            "id": "8-5-15",
+            "depth": 1,
+            "text": "부족비용 증가 → 최적 재고량 [[증가]] / 초과비용 증가 → 최적 재고량 [[감소]]",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "8-6",
+        "title": "공급망과 채찍효과",
+        "pages": "35~37",
+        "rows": [
+          {
+            "id": "8-6-1",
+            "depth": 0,
+            "text": "SCM → 공급망 참여자 전체의 재고를 최적화",
+            "unordered": false
+          },
+          {
+            "id": "8-6-2",
+            "depth": 1,
+            "text": "하류(Downstream) → 최종 고객 / 상류(Upstream) → 원자재·부품 공급자",
+            "unordered": false
+          },
+          {
+            "id": "8-6-3",
+            "depth": 0,
+            "text": "[[채찍효과|Bullwhip Effect]] → 하류의 수요·주문변동이 상류로 갈수록 증폭되는 현상",
+            "unordered": false
+          },
+          {
+            "id": "8-6-4",
+            "depth": 1,
+            "text": "PPT 사례 → PC, 반도체, 반도체 제조장비 산업의 수요 변동 비교",
+            "unordered": false
+          }
+        ]
+      },
+      {
+        "id": "8-7",
+        "title": "수요 차원 II: 수익경영",
+        "pages": "38~45",
+        "rows": [
+          {
+            "id": "8-7-1",
+            "depth": 0,
+            "text": "판매를 통한 총매출 → [[수익|Revenue|매출]] / 생산 및 판매에 소요된 비용 → [[비용|Cost]]",
+            "unordered": false
+          },
+          {
+            "id": "8-7-2",
+            "depth": 1,
+            "text": "수익−비용 → [[이윤|Profit]] / 판매수익 중 변동비를 제외한 비율 → [[마진|Margin|공헌이익률]]",
+            "unordered": false
+          },
+          {
+            "id": "8-7-3",
+            "depth": 1,
+            "text": "이윤 = 수익 × 마진 − [[고정비|Fixed Cost]]",
+            "unordered": false
+          },
+          {
+            "id": "8-7-4",
+            "depth": 0,
+            "text": "이윤 개선 → 비용절감 / 수익창출",
+            "unordered": false
+          },
+          {
+            "id": "8-7-5",
+            "depth": 1,
+            "text": "고정비가 높은 서비스 산업에서 특히 강조되는 방향 → [[수익창출|수익 증가|매출 증가]]",
+            "unordered": false
+          },
+          {
+            "id": "8-7-6",
+            "depth": 0,
+            "text": "[[수익경영|Revenue Management]] → 고객의 지불의사와 자원의 제약을 고려하여 수익 극대화",
+            "unordered": false
+          },
+          {
+            "id": "8-7-7",
+            "depth": 1,
+            "text": "비용 중심 가격결정 → 비용 + 마진 / 가치 중심 가격결정 → [[지불의사금액|WTP|Willingness-to-Pay|지불의사]]",
+            "unordered": false
+          },
+          {
+            "id": "8-7-8",
+            "depth": 1,
+            "text": "항공권 사례: 단일가격 2억원, 차등가격 3.5억원 → 수익 [[75%|75]] 증가",
+            "unordered": false
+          },
+          {
+            "id": "8-7-9",
+            "depth": 1,
+            "text": "핵심 문제 2가지 → 고객 [[세분화|분류|구분]] / 자원 [[배정|할당]]",
+            "unordered": false
+          },
+          {
+            "id": "8-7-10",
+            "depth": 1,
+            "text": "프리미엄 좌석 과다 → 빈 좌석 / 부족 → 고가 판매기회 상실",
+            "unordered": false
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -14,10 +14,21 @@
   const download = document.getElementById('download-records');
   if (!download) return;
   const keys = [
-    ['ie1-4-cloze-v1', '1~4장 키워드'], ['ie7-cloze-v1', '7장 키워드'], ['ie8-9-cloze-v1', '8~9장 키워드'], ['ie10-cloze-v1', '10장 키워드'],
-    ['snu-ie-ox-chapter-1-4-v1', '1~4장 OX'], ['snu-ie-ox-chapter-7-v1', '7장 OX'], ['snu-ie-ox-chapter-8-9-v1', '8~9장 OX'], ['snu-ie-ox-chapter-10-v1', '10장 OX'],
-    ['snu-ie-multi-chapter-1-4-v1', '1~4장 다지선다'], ['snu-ie-multi-chapter-7-v1', '7장 다지선다'], ['snu-ie-multi-chapter-8-9-v1', '8~9장 다지선다'], ['snu-ie-multi-chapter-10-v1', '10장 다지선다'],
+    ['ie1-4-cloze-v1', '1~4장 키워드'], ['ie5-cloze-v1', '5장 키워드'], ['ie6-cloze-v1', '6장 키워드'], ['ie7-cloze-v1', '7장 키워드'], ['ie8-9-cloze-v1', '8~9장 키워드'], ['ie10-cloze-v1', '10장 키워드'],
+    ['snu-ie-ox-chapter-1-4-v1', '1~4장 OX'], ['snu-ie-ox-chapter-5-v1', '5장 OX'], ['snu-ie-ox-chapter-6-v1', '6장 OX'], ['snu-ie-ox-chapter-7-v1', '7장 OX'], ['snu-ie-ox-chapter-8-9-v1', '8~9장 OX'], ['snu-ie-ox-chapter-10-v1', '10장 OX'],
+    ['snu-ie-multi-chapter-1-4-v1', '1~4장 다지선다'], ['snu-ie-multi-chapter-5-v1', '5장 다지선다'], ['snu-ie-multi-chapter-6-v1', '6장 다지선다'], ['snu-ie-multi-chapter-7-v1', '7장 다지선다'], ['snu-ie-multi-chapter-8-9-v1', '8~9장 다지선다'], ['snu-ie-multi-chapter-10-v1', '10장 다지선다'],
+    ...Array.from({length: 8}, (_, i) => 'ie' + String(i + 1).padStart(2, '0')).flatMap(id => [
+      [id + '-lecture-cloze-v1', id.toUpperCase() + ' 수업자료 빈칸'],
+      ['snu-ie-ox-chapter-' + id + '-v1', id.toUpperCase() + ' 수업자료 OX'],
+      ['snu-ie-multi-chapter-' + id + '-v1', id.toUpperCase() + ' 수업자료 다지선다'],
+    ]),
     ['snu-ie-lecture-study-v1', '강의 위키'],
+    ...[5, 6].flatMap(ch => [
+      ['ie' + ch + '-cloze-v2', ch + '장 빈칸 (이전 5단계 기록)'],
+      ['ie' + ch + '-cloze-v3', ch + '장 키워드 빈칸노트'],
+      ['snu-ie-ox-chapter-' + ch + '-v2', ch + '장 OX (개정)'],
+      ['snu-ie-multi-chapter-' + ch + '-v2', ch + '장 다지선다 (개정)'],
+    ]),
   ];
   const status = document.getElementById('record-status');
   function snapshot() {

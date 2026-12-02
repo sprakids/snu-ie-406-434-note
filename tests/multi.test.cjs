@@ -5,7 +5,7 @@ const path = require('node:path');
 const core = require('../multi-core.js');
 const root = path.resolve(__dirname, '..');
 const read = name => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
-const banks = ['1-4', 7, '8-9', 10].map(ch => core.hydrate(read(`multi-data-${ch}.json`), read(`quiz-data-${ch}.json`)));
+const banks = ['1-4', 5, 6, 7, '8-9', 10].map(ch => core.hydrate(read(`multi-data-${ch}.json`), read(`quiz-data-${ch}.json`)));
 for (const b of banks) {
   test(`${b.chapter}: 全 학습 항목과 각 표시 키워드의 명시적 출제`, () => {
     const html = fs.readFileSync(path.join(root, `chapter-${b.chapter}.html`), 'utf8');

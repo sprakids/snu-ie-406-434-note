@@ -10,7 +10,7 @@ export function pdfURL(id,filename,page,part=false) {
   return '/assets/lectures/'+id+'/'+name+'#page='+page;
 }
 export function bookURL(n) {
-  const chapter=n<=127?'1-4':n>=195&&n<=241?'7':n>=249&&n<=295?'8-9':n>=303&&n<=353?'10':'';
+  const chapter=n<=127?'1-4':n>=133&&n<=161?'5':n>=165&&n<=189?'6':n>=195&&n<=241?'7':n>=249&&n<=295?'8-9':n>=303&&n<=353?'10':'';
   return chapter?'/textbook.html?chapter='+chapter+'&page='+n:'/assets/lectures/book/'+n+'.webp';
 }
 export function buildSections(id,data,goals,part=false) {

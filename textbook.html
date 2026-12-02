@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head><script src="/campus-theme.js"></script>
+<head><script src="/campus-theme.js"></script><script src="/study-chapters.js"></script><script src="/lecture-materials.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>교재 · 산업공학의 이해 빈칸노트</title>
@@ -16,7 +16,7 @@
   <header>
     <div><div class="title-row"><a class="campus-logo-link" href="/" aria-label="메인 화면으로 이동"><span class="campus-logo-art"><img class="campus-brand-logo" src="/assets/snu-ie-logo.jpg" width="210" height="70" alt="서울대학교 산업공학과"><img class="campus-brand-logo campus-logo-dark" src="/assets/snu-ie-logo-dark.png" width="210" height="70" alt="" aria-hidden="true"></span></a><h1>산업경영공학 시스템 접근</h1><a class="button-link" href="/">메인 화면</a></div><p id="chapter-label">교재를 준비하고 있습니다.</p></div>
     <nav aria-label="교재 페이지 이동">
-      <label for="chapter">장</label><select id="chapter" aria-label="교재 장 선택"><option value="1-4">1~4장 통합</option><option value="7">7장 · 경제성 분석</option><option value="8-9">8~9장 통합</option><option value="10">10장 · 인적자원관리</option></select>
+      <label for="chapter">장</label><select id="chapter" aria-label="교재 장 선택"><option value="1-4">1~4장 통합</option><option value="5">5장 · 제조시스템의 설계</option><option value="6">6장 · 서비스시스템의 설계</option><option value="7">7장 · 경제성 분석</option><option value="8-9">8~9장 통합</option><option value="10">10장 · 인적자원관리</option></select>
       <button id="previous" type="button">이전 쪽</button>
       <form id="page-form"><label for="page-number">교재</label><input id="page-number" type="number" inputmode="numeric" required aria-label="교재 쪽수"><span>쪽</span><button type="submit" id="go">이동</button></form>
       <button id="next" type="button">다음 쪽</button>
@@ -29,19 +29,37 @@
   <footer><span>원본 PDF의 해당 쪽을 화면용 이미지로 표시합니다. 쪽수는 교재에 인쇄된 번호입니다.</span><br><a id="pdf-link" target="_blank" rel="noopener">원본 화질 PDF로 열기</a><a id="notes-link" href="/">빈칸노트로 돌아가기</a><div class="policy-footer"><nav aria-label="사이트 안내" data-policy-links><a href="/privacy.html" class="privacy-link">개인정보처리방침</a><a href="/terms.html">이용안내·약관</a><a href="/about.html">자료 출처·운영자</a><a href="/help.html">학습기록 관리·도움말</a></nav><p class="operator">운영 · 산업공학과 26학번 김예준 · <a href="mailto:sprakids@snu.ac.kr">sprakids@snu.ac.kr</a></p><p>개인 학습용 서비스 · 교재와 원자료의 권리는 각 권리자에게 있습니다.</p></div></footer>
   <script type="module">
     const $=id=>document.getElementById(id);
-    const params=new URLSearchParams(location.search),chapter=['1-4','8-9'].includes(params.get('chapter'))?params.get('chapter'):params.get('chapter')==='10'?10:7;
-    const [first,last]=chapter==='1-4'?[23,127]:chapter==='8-9'?[249,295]:chapter===10?[303,353]:[195,241];
-    const pages=chapter==='1-4'?[[23,43],[47,58],[65,88],[93,127]].flatMap(([a,b])=>Array.from({length:b-a+1},(_,i)=>a+i)):chapter==='8-9'?[[249,262],[267,295]].flatMap(([a,b])=>Array.from({length:b-a+1},(_,i)=>a+i)):Array.from({length:last-first+1},(_,i)=>first+i);
-    const file='/assets/textbook-chapter-'+chapter+'.pdf';
+    const params=new URLSearchParams(location.search);
+    const lecture=IELectures.get(params.get('lecture'));
+    const chapter=lecture?.course || IEChapters.bankId(params.get('chapter'),7);
+    const pages=lecture ? Array.from({length:lecture.count},(_,i)=>i+1) : IEChapters.pages(chapter);
+    const pageLabel=n=>lecture ? lecture.course.toUpperCase()+' 슬라이드 '+n : '교재 '+n+'쪽';
+    const first=pages[0], last=pages[pages.length-1];
+    const file=lecture ? '/assets/lectures/'+lecture.course+'/'+lecture.file : '/assets/textbook-chapter-'+chapter+'.pdf';
     let pageNumber=Math.min(last,Math.max(first,Math.trunc(Number(params.get('page'))||first)));
     if(!pages.includes(pageNumber))pageNumber=pages.find(p=>p>=pageNumber)||last;
     let zoom=Math.min(200,Math.max(1,Math.round(Number(params.get('zoom'))||100)));
     let ticket=0,pendingImage=null,displayedPage=null;
     $('chapter-label').textContent=chapter==='1-4'?'1~4장 통합 · 교재 23–43 / 47–58 / 65–88 / 93–127쪽':chapter==='8-9'?'8~9장 통합 · 교재 249–262 / 267–295쪽':chapter+'장 · 교재 '+first+'–'+last+'쪽';
-    $('chapter').value=String(chapter);$('page-number').min=first;$('page-number').max=last;
-    $('notes-link').href='/#'+chapter;
+    if(lecture){
+      document.querySelector('h1').textContent=IELectures.label(lecture);
+      $('chapter-label').textContent=lecture.file+' / PDF '+lecture.count+'장';
+      document.querySelector('header nav').setAttribute('aria-label','강의 슬라이드 이동');
+      document.querySelector('label[for=chapter]').textContent='수업자료';
+      $('chapter').setAttribute('aria-label','수업자료 선택');
+      $('chapter').replaceChildren(...IELectures.documents.map(doc=>new Option(IELectures.label(doc),doc.id)));
+      document.querySelector('label[for=page-number]').textContent='슬라이드';
+      document.querySelector('#page-form span').textContent='/ '+lecture.count;
+      $('page-number').setAttribute('aria-label','PDF 슬라이드 번호');
+      $('zoom').setAttribute('aria-label','수업자료 배율');
+      $('paper').setAttribute('aria-label','수업자료 슬라이드');
+      $('previous').textContent='이전 슬라이드'; $('next').textContent='다음 슬라이드';
+      document.querySelector('footer > span').textContent='슬라이드 번호는 표지를 1장으로 센 PDF 페이지 번호입니다.';
+    }
+    $('chapter').value=lecture?.id || String(chapter);$('page-number').min=first;$('page-number').max=last;
+    $('notes-link').href=lecture ? IELectures.note(chapter) : '/#'+chapter;
     function updateURL(){
-      const url=new URL(location.href);url.searchParams.set('chapter',chapter);url.searchParams.set('page',pageNumber);
+      const url=new URL(location.href);if(lecture)url.searchParams.set('lecture',lecture.id);else url.searchParams.set('chapter',chapter);url.searchParams.set('page',pageNumber);
       if(zoom===100)url.searchParams.delete('zoom');else url.searchParams.set('zoom',zoom);
       history.replaceState(null,'',url);
     }
@@ -49,7 +67,7 @@
       $('page-number').setCustomValidity('');$('page-number').value=pageNumber;
       $('previous').disabled=pageNumber===first;$('next').disabled=pageNumber===last;
       $('pdf-link').href=file+'#page='+(pages.indexOf(pageNumber)+1);
-      document.title='교재 '+pageNumber+'쪽 · 산업공학의 이해 빈칸노트';updateURL();
+      document.title=pageLabel(pageNumber)+' · 산업공학의 이해 빈칸노트';updateURL();
     }
     function setZoom(value){
       const parsed=Number(value);
@@ -64,11 +82,11 @@
       // changes and tablet toolbar resizing never clear or reload this image.
       if(pendingImage)pendingImage.removeAttribute('src');
       const image=new Image();pendingImage=image;
-      image.id='page-image';image.alt='산업경영공학 시스템 접근 · 교재 '+requested+'쪽';
+      image.id='page-image';image.alt=(lecture?lecture.title:'산업경영공학 시스템 접근')+' / '+pageLabel(requested);
       image.decoding='async';image.fetchPriority='high';
-      $('status').textContent='교재 '+requested+'쪽을 여는 중입니다…';
+      $('status').textContent=pageLabel(requested)+' 여는 중…';
       $('retry').hidden=true;$('paper').setAttribute('aria-busy','true');
-      image.src='/assets/pages/'+chapter+'-'+requested+'.webp';
+      image.src=lecture ? '/assets/lectures/'+lecture.folder+'/'+String(requested).padStart(2,'0')+'.webp' : '/assets/pages/'+chapter+'-'+requested+'.webp';
       try{
         await image.decode();
         if(current!==ticket)return;
@@ -76,11 +94,11 @@
         $('paper').replaceChildren(image);
         pendingImage=null;displayedPage=requested;
         $('paper').setAttribute('aria-busy','false');
-        $('status').textContent='교재 '+requested+'쪽 · '+(({'1-4':'1~4장 통합','8-9':'8~9장 통합'})[chapter]||chapter+'장');
+        $('status').textContent=lecture ? pageLabel(requested)+' / '+lecture.count : '교재 '+requested+'쪽 · '+(({'1-4':'1~4장 통합','8-9':'8~9장 통합'})[chapter]||chapter+'장');
       }catch(error){
         if(current!==ticket)return;
         pendingImage=null;$('paper').setAttribute('aria-busy','false');$('retry').hidden=false;
-        $('status').textContent='교재 '+requested+'쪽을 불러오지 못했습니다.'+(displayedPage?' 현재 '+displayedPage+'쪽을 유지하고 있습니다.':'')+' 다시 시도하거나 아래 PDF 링크를 이용해 주세요.';
+        $('status').textContent=pageLabel(requested)+' 불러오기에 실패했습니다.'+(displayedPage?' 현재 '+displayedPage+'쪽을 유지하고 있습니다.':'')+' 다시 시도하거나 아래 PDF 링크를 이용해 주세요.';
         console.error(error);
       }
     }
@@ -90,13 +108,13 @@
       pageNumber=number;updateControls();$('paper').scrollLeft=0;loadPage();
     }
     $('previous').onclick=()=>go(pages[pages.indexOf(pageNumber)-1]);$('next').onclick=()=>go(pages[pages.indexOf(pageNumber)+1]);
-    $('page-number').oninput=()=>{const valid=pages.includes(Number($('page-number').value));$('page-number').setCustomValidity(valid?'':chapter==='1-4'?'학습 범위: 23–43, 47–58, 65–88, 93–127쪽 중에서 입력해 주세요.':chapter==='8-9'?'학습 범위: 249–262, 267–295쪽 중에서 입력해 주세요.':'이 장의 교재 범위 안에서 입력해 주세요.');};
+    $('page-number').oninput=()=>{const valid=pages.includes(Number($('page-number').value));$('page-number').setCustomValidity(valid?'':lecture?'1부터 '+last+' 사이의 슬라이드 번호를 입력해 주세요.':chapter==='1-4'?'학습 범위: 23–43, 47–58, 65–88, 93–127쪽 중에서 입력해 주세요.':chapter==='8-9'?'학습 범위: 249–262, 267–295쪽 중에서 입력해 주세요.':'이 장의 교재 범위 안에서 입력해 주세요.');};
     $('page-form').onsubmit=event=>{event.preventDefault();go(Number($('page-number').value));};
     $('zoom').oninput=()=>setZoom($('zoom').value);
     $('zoom-number').oninput=()=>{if($('zoom-number').validity.valid&&$('zoom-number').value!=='')setZoom($('zoom-number').value);};
     $('zoom-number').onchange=()=>setZoom($('zoom-number').value);
     $('fit').onclick=()=>setZoom(100);$('retry').onclick=loadPage;
-    $('chapter').onchange=()=>{const next=$('chapter').value;location.href='/textbook.html?chapter='+next+'&page='+(next==='1-4'?23:next==='8-9'?249:next==='10'?303:195)+'&zoom='+zoom;};
+    $('chapter').onchange=()=>{const next=$('chapter').value;location.href=lecture ? IELectures.source(next,1)+'&zoom='+zoom : '/textbook.html?chapter='+next+'&page='+IEChapters.first(next)+'&zoom='+zoom;};
     updateControls();setZoom(zoom);loadPage();
   </script>
 </body>
