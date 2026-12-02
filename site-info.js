@@ -25,7 +25,7 @@
       ['snu-ie-multi-chapter-' + id + '-v1', id.toUpperCase() + ' 수업자료 다지선다'],
     ]),
     ['snu-ie-lecture-exam-v1', '전 범위 실전 모의고사'],
-    ['snu-ie-lecture-study-v1', '강의 위키'],
+    ['snu-ie-lecture-study-v1', '혼자서 공부하기'],
     ...[5, 6].flatMap(ch => [
       ['ie' + ch + '-cloze-v2', ch + '장 빈칸 (이전 5단계 기록)'],
       ['ie' + ch + '-cloze-v3', ch + '장 키워드 빈칸노트'],
