@@ -58,3 +58,36 @@ test('기저의 원 제약식, 일반형, 잔량 풀이를 원본 순서로 읽�
   assert.match(blocks[2], /여유변수[\s\S]*24개[\s\S]*formula-card/);
   assert.match(blocks.at(-1), /꼭짓점/);
 });
+
+test('원본 개념과 계산을 보충 설명을 열지 않고도 읽을 수 있다', async () => {
+  const {slideGuideHTML} = await import('../lecture-slide-guide.js');
+  const formulas = read('equations');
+  function openText(id, number) {
+    const page = read(id + '/lessons')[number - 1];
+    const html = slideGuideHTML({page, equations:formulas[id][number] || [],
+      annotate:text=>text, figureHTML:()=>'', imageSrc:'/slide.webp'});
+    return html.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ');
+  }
+
+  assert.match(openText('ie01',10), /내부 회로[\s\S]*블랙박스/);
+  assert.match(openText('ie05',20), /돌림힘[\s\S]*0\.30[\s\S]*6 N/);
+  assert.doesNotMatch(formulas.ie05[25][0].check, /기억|약어/);
+  assert.match(openText('ie07',5), /Assemble-to-Order[\s\S]*Configure-to-Order[\s\S]*Build-to-Order[\s\S]*Engineer-to-Order/);
+  assert.match(openText('ie08',9), /생산성[\s\S]*개\/인시/);
+  assert.match(openText('ie08',28), /582[\s\S]*118[\s\S]*818÷200/);
+  assert.match(openText('ie08',46), /190개[\s\S]*900개²[\s\S]*90개/);
+});
+
+test('원본 분류와 수치 표가 화면에 소실되지 않는다', () => {
+  const stages = read('ie06/lessons')[22].reading.map(block=>block.anchor);
+  assert.deepEqual(stages.map(label=>label.split('단계')[0]), ['1','2','3','4','5','6']);
+  const cars = read('ie06/lessons')[24].figure;
+  assert.deepEqual(cars.rows.find(([label])=>label.includes('VDS')).slice(1), ['200','177','159']);
+  const fms = read('ie07/lessons');
+  function numberedItems(n) {
+    return fms[n-1].reading.flatMap(block=>block.parts)
+      .filter(part=>typeof part==='string' && /^\d+\. /.test(part)).map(line=>parseInt(line,10));
+  }
+  assert.deepEqual(numberedItems(37), Array.from({length:15}, (_,i)=>i+1));
+  assert.deepEqual(numberedItems(38), [1,2,3,4,5,6,1,2,3,4,5,6]);
+});
