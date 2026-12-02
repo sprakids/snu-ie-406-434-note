@@ -2,8 +2,8 @@ import {number,limit,lerp,line,dot,rect,label,path,slider,field,state} from './l
 
 const bottleneck = {
   title:'검사 기계를 늘리면 몇 명이 먼저 나갈까요?',
-  prompt:'진료실은 한 시간에 6명을 진료합니다. 검사 속도를 바꾼 뒤 두 단계 사이에 생기는 줄을 살펴보세요.',
-  origin:'IE01 7~11쪽, 교재 27쪽의 시스템 관점을 병원 사례에 적용했습니다. 교육용 조건으로 환자 12명이 대기하고 검사 후에만 진료를 받습니다. 한 시간의 검사와 그다음 한 시간의 진료를 차례로 셉니다.',
+  prompt:'한 시간에 검사를 마친 환자가 9명이고 다음 시간에 진료할 수 있는 환자가 6명이면, 3명이 검사와 진료 사이에 남습니다.',
+  origin:'IE01 7~11쪽, 교재 27쪽의 시스템 관점을 병원 사례에 적용했습니다. 환자 12명이 대기하고 검사 후에만 진료를 받습니다. 한 시간의 검사와 그다음 한 시간의 진료를 차례로 셉니다.',
   steps:2,controls:[slider('capacity','검사 가능 인원',2,12,9,'명')],
   frame({capacity},t){
     const screened=capacity, served=Math.min(screened,6);
@@ -21,8 +21,8 @@ const bottleneck = {
 };
 const cases=['넓은 촬영 공간','밖에서 잘 안 보이는 입구','인근 가족 고객 증가','인근 경쟁점 개업'];
 const swot={
-  title:'사진관 사례를 두 축에 놓기',prompt:'사례를 하나 고르고 먼저 사분면을 예상해 보세요. 재생하면 조직 안팎과 목표에 유리한지를 차례로 판단합니다.',
-  origin:'IE02 10~11쪽의 SWOT 축과 사진관 사례를 사용합니다. 가족 고객 증가와 경쟁점 개업은 두 외부 조건을 비교하기 위한 가정입니다.',
+  title:'사진관 사례를 두 축에 놓기',prompt:'사진관의 넓은 촬영실은 내부 강점, 경쟁점 개업은 외부 위협입니다. 두 기준이 만나는 칸에 각 사례가 놓입니다.',
+  origin:'IE02 10~11쪽의 SWOT 축과 사진관 사례를 사용합니다. 가족 고객 증가와 경쟁점 개업은 기회와 위협의 차이를 보여 주는 보충 사례입니다.',
   steps:2,controls:[field('example','사례',cases)],
   frame({example},t){const i=cases.indexOf(example), col=i>=2?1:0,row=i%2;const x=col?358:177,y=row?161:86;
     let d=label(177,37,'내부')+label(358,37,'외부')+label(49,90,'유리')+label(49,166,'불리');
@@ -34,7 +34,7 @@ const swot={
   }
 };
 const inventory={
-  title:'내일 아침으로 넘어가는 재고',prompt:'쌀 10포에서 시작합니다. 입고와 수요를 정하고, 팔린 양과 남은 양이 어떻게 이어지는지 보세요.',
+  title:'내일 아침으로 넘어가는 재고',prompt:'아침 재고 10포에 새로 들인 쌀을 더하고 실제 판매한 양을 빼면 다음 날로 넘어갈 재고가 됩니다.',
   origin:'IE03 32~33쪽의 재고 상태식을 구입, 판매, 마감 순서로 그렸습니다. 재고를 넘은 수요는 그날 판매하지 못한 것으로 가정합니다.',
   steps:3,controls:[slider('buy','당일 입고',0,10,4,'포'),slider('demand','당일 수요',0,20,6,'포')],
   frame({buy,demand},t){
@@ -51,11 +51,11 @@ const coin={
   frame({heads},t){const p=heads/100, probabilities=[(1-p)**2,p*(1-p),p*(1-p),p*p], counts=[0,1,1,2], grouped=[probabilities[0],probabilities[1]+probabilities[2],probabilities[3]];
     let d='';for(let i=0;i<4;i++){const y=50+i*42,Y=58+counts[i]*62;d+=label(18,y+5,['뒤뒤','뒤앞','앞뒤','앞앞'][i],'start')+label(86,y+5,number(probabilities[i]*100,1)+'%')+line(120,y,275,Y);d+=dot(lerp(120,275,limit(t)),lerp(y,Y,limit(t)),5,'mark');}
     for(let k=0;k<3;k++){const y=58+k*62;d+=label(287,y+5,`${k}개`,'start')+rect(326,y-9,108,16,'track')+rect(326,y-9,108*grouped[k]*limit(t-1),16,'ink')+label(442,y+5,number(grouped[k]*100,1)+'%','start',13);}
-    return state(d,['네 경로의 확률은 두 던지기에서 해당 면이 나올 확률을 곱합니다.','앞뒤와 뒤앞은 모두 앞면 1개에 연결됩니다. 같은 도착점의 확률을 더하세요.',`앞면 0개, 1개, 2개의 확률은 차례로 ${grouped.map(v=>number(100*v,1)+'%').join(', ')}입니다. 반올림 전 합은 100%입니다.`][Math.floor(t)]);
+    return state(d,['네 경로의 확률은 두 던지기에서 해당 면이 나올 확률을 곱합니다.','앞뒤와 뒤앞은 모두 앞면 1개에 연결됩니다. 앞면 1개의 확률은 그 두 경로의 확률을 더한 값입니다.',`앞면 0개, 1개, 2개의 확률은 차례로 ${grouped.map(v=>number(100*v,1)+'%').join(', ')}입니다. 반올림 전 합은 100%입니다.`][Math.floor(t)]);
   }
 };
 const compound={
-  title:'단리와 복리가 갈라지는 시점',prompt:'같은 원금 100만원에서 이자율을 조절해 두 곡선의 간격을 비교하세요.',
+  title:'단리와 복리가 갈라지는 시점',prompt:'100만원에 연 10%를 적용하면 2년 뒤 단리는 120만원, 복리는 121만원입니다. 두 번째 해부터 첫해 이자에도 이자가 붙습니다.',
   origin:'IE04 9~10쪽의 단리와 복리 예시를 5년까지 연장합니다. 매년 말 이자가 붙고 중도 입출금은 없습니다.',
   steps:5,controls:[slider('rate','연 이자율',0,20,10,'%')],
   frame({rate},t){const r=rate/100, a=n=>100*(1+n*r),b=n=>100*(1+r)**n, max=Math.max(110,Math.ceil(b(5)/10)*10);
@@ -74,7 +74,7 @@ const compound={
   }
 };
 const dice={
-  title:'주사위 두 개로 위험 분산 보기',prompt:'지급액 상한을 선택하면 그 이하를 받는 경우만 칠해집니다. 주사위 하나와 두 눈의 평균을 비교하세요.',
+  title:'주사위 두 개로 위험 분산 보기',prompt:'1,000원 이하를 받을 확률은 한 번 던지면 1/6이고 두 눈의 평균을 쓰면 두 번 모두 1이어야 하므로 1/36입니다.',
   origin:'IE04 25쪽의 공정하고 서로 독립인 주사위 사례입니다. 지급액은 눈 또는 두 눈의 평균에 1,000원을 곱한 금액입니다.',
   steps:2,controls:[slider('ceiling','이하 지급액',1000,6000,1000,'원',500)],
   frame({ceiling},t){let count=0,d=label(100,29,'주사위 하나')+label(348,29,'두 주사위의 조합 36개');
@@ -85,17 +85,17 @@ const dice={
   }
 };
 const reach={
-  title:'같은 선반에 누가 닿을까요?',prompt:'손잡이 높이를 바꿔 세 사람이 모두 닿을 수 있는 가장 높은 위치를 찾아보세요.',
+  title:'같은 선반에 누가 닿을까요?',prompt:'최대 도달 높이가 150, 170, 190 cm인 세 사람 중 가장 짧은 사람의 한계인 150 cm가 모두 닿을 수 있는 최고 위치입니다.',
   origin:'IE05 11~15쪽의 도달 범위 설계를 설명하기 위한 가상 이용자 3명입니다. 각자의 최고 도달 높이는 150, 170, 190cm로 정했습니다.',
   steps:3,controls:[slider('height','손잡이 높이',120,205,175,'cm')],
   frame({height},t){const Y=v=>188-(v-100)*1.44;
     let d=line(43,Y(height),468,Y(height),'guide-b',2)+label(468,Math.max(25,Y(height)-7),`손잡이 ${height}cm`,'end');
     const limits=[150,170,190];limits.forEach((v,i)=>{const x=107+134*i, frac=limit(t-i);d+=line(x,188,x,Y(v),'axis',4)+dot(x,Y(v),5)+dot(x,lerp(188,Y(Math.min(height,v)),frac),7,height<=v?'ink':'mark')+label(x,213,`최대 ${v}cm`);});
-    const n=limits.filter(v=>v>=height).length;return state(d,Math.floor(t)===3?`손잡이 ${height}cm에는 세 사람 중 ${n}명이 닿습니다. 모두 닿는 최고 위치는 가장 짧은 도달 높이인 150cm입니다.`:`손을 뻗은 높이와 손잡이 선의 위치를 비교해 보세요. 각 세로선 끝은 그 사람의 최대 도달 높이입니다.`);
+    const n=limits.filter(v=>v>=height).length;return state(d,Math.floor(t)===3?`손잡이 ${height}cm에는 세 사람 중 ${n}명이 닿습니다. 모두 닿는 최고 위치는 가장 짧은 도달 높이인 150cm입니다.`:`손잡이 선이 최대 도달 높이보다 위에 있는 사람은 손이 닿지 않습니다. 각 세로선 끝은 그 사람의 최대 도달 높이입니다.`);
   }
 };
 const spec={
-  title:'75초 기준을 바꾸면 합격도 바뀔까요?',prompt:'두 번째 조립 시간을 바꾸고 평균 기준과 개인별 기준을 동시에 시험하세요.',
+  title:'75초 기준을 바꾸면 합격도 바뀔까요?',prompt:'70초와 80초의 평균은 75초입니다. 평균 기준은 통과하지만 두 사람 모두 75초 이내여야 한다면 80초 기록이 기준을 넘습니다.',
   origin:'IE06 22쪽의 평균 조립시간 75초 기준을 적용합니다. 첫 번째 70초와 두 번째 기본값 80초는 비교용 기록입니다.',
   steps:2,controls:[slider('seconds','두 번째 기록',50,100,80,'초')],
   frame({seconds},t){const avg=(70+seconds)/2, X=n=>75+(n-50)*7.5;
@@ -103,11 +103,11 @@ const spec={
     [50,60,70,80,90,100].forEach(v=>d+=label(X(v),185,v));
     const one=70, two=lerp(70,seconds,limit(t));d+=dot(X(one),76,7,'ink')+label(X(one),63,'첫째 70초')+dot(X(two),105,7,'mark')+label(X(two),132,`둘째 ${number(two,0)}초`);
     if(t>1)d+=dot(lerp(X(two),X(avg),limit(t-1)),162,8,'bars')+label(X(avg),213,`평균 ${avg}초`);
-    return state(d,['측정 대상은 조립에 걸린 시간이고 단위는 초입니다. 75초인 기준선을 먼저 찾으세요.',`두 기록은 70초와 ${seconds}초입니다. 각 기록이 75초 이하인지 살펴보세요.`,`평균 기준은 ${avg}초로 ${avg<=75?'합격':'미달'}, 모든 사람 기준은 최댓값 ${Math.max(70,seconds)}초로 ${Math.max(70,seconds)<=75?'합격':'미달'}입니다.`][Math.floor(t)]);
+    return state(d,['측정 대상은 조립에 걸린 시간이고 단위는 초입니다. 가로 기준선은 75초입니다.',`두 기록은 70초와 ${seconds}초입니다. 첫 기록은 기준보다 5초 짧고 두 번째 기록은 ${seconds<=75?"기준 이내":"기준 초과"}입니다.`,`평균 기준은 ${avg}초로 ${avg<=75?'합격':'미달'}, 모든 사람 기준은 최댓값 ${Math.max(70,seconds)}초로 ${Math.max(70,seconds)<=75?'합격':'미달'}입니다.`][Math.floor(t)]);
   }
 };
 const schedule={
-  title:'직렬과 병렬의 완료 시점',prompt:'작업 B의 기간과 선행 조건을 바꾸고, 두 팀의 시간이 언제 겹치는지 확인하세요.',
+  title:'직렬과 병렬의 완료 시점',prompt:'4일 작업과 3일 작업을 한 팀씩 동시에 시작하면 4일, 앞 작업이 끝난 뒤 다음 작업을 시작하면 7일이 걸립니다.',
   origin:'IE06 42쪽의 직렬과 병렬 구조를 작업 A 4일, B 기본 3일인 예로 설명합니다. 각 작업에는 별도 인력을 배치합니다.',
   steps:4,controls:[field('dependency','선행 조건',['A가 끝나야 B 시작','두 작업 동시 시작']),slider('days','B 작업 기간',1,6,3,'일')],
   frame({dependency,days},t){const start=dependency==='두 작업 동시 시작'?0:4,finish=Math.max(4,start+days),time=finish*t/4,X=n=>74+n*38;
@@ -118,7 +118,7 @@ const schedule={
   }
 };
 const order={
-  title:'주문이 닿는 위치 옮기기',prompt:'완제품 재고, 주문 후 조립, 주문 후 생산 중 하나를 선택해 주문 뒤 남은 작업을 비교하세요.',
+  title:'주문이 닿는 위치 옮기기',prompt:'재고생산에서는 주문 뒤 배송만 남습니다. 주문 후 조립에서는 미리 만든 부품을 조립하는 시간도 고객이 기다립니다.',
   origin:'IE07 5~7쪽의 주문 분기점을 네 단계로 단순화했습니다. 자재 확보 2일, 부품 제작 3일, 조립 2일, 배송 1일은 실습용 시간입니다.',
   steps:4,controls:[field('method','생산방식',['완제품 재고 (MTS)','주문 후 조립 (ATO)','주문 후 생산 (MTO)'])],
   frame({method},t){const cut=method.includes('MTS')?3:method.includes('ATO')?2:1, tasks=['자재 확보','부품 제작','조립','배송'],days=[2,3,2,1],remaining=days.slice(cut).reduce((a,b)=>a+b,0);
@@ -128,7 +128,7 @@ const order={
   }
 };
 const balance={
-  title:'조립 라인의 빈 시간',prompt:'직선 배치와 U자 배치를 바꿔 어떤 작업장이 12분을 채우는지 살펴보세요.',
+  title:'조립 라인의 빈 시간',prompt:'사이클 12분에 각 작업장 부하가 얼마나 가까운지로 배치 효과를 비교합니다. 한 작업장이 10분 일을 하면 그 주기의 빈 시간은 2분입니다.',
   origin:'IE07 39쪽에 나온 A 4분, B 5분, C 2분, D 10분, E 3분과 사이클 12분을 그대로 사용합니다.',
   steps:3,controls:[field('layout','배치',['직선 배치','U자 배치'])],
   frame({layout},t){const groups=layout==='직선 배치'?[[['A',4],['B',5]],[['C',2],['D',10]],[['E',3]]]:[[['A',4],['B',5],['E',3]],[['C',2],['D',10]]];let d=label(280,30,'각 작업장의 한 사이클 = 12분');

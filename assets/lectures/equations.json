@@ -16,7 +16,7 @@
       {
         "formula": "ŷ = a + bx",
         "symbols": "x는 입력값, ŷ는 예측한 결과, a는 x가 0일 때 예측값, b는 x가 1만큼 증가할 때의 예측 변화입니다.",
-        "check": "단일 입력 직선으로 단순화한 예입니다. x를 하나 늘렸을 때 예측값이 b만큼 달라지는지 확인하세요.",
+        "check": "단일 입력 직선으로 단순화한 예입니다. x를 x+1로 바꾸면 예측값은 a+b(x+1)=a+bx+b가 됩니다. 원래의 a+bx에서 정확히 b만큼 변합니다.",
         "derivation": "기울기는 입력 한 단위당 예측값이 바뀌는 양입니다. 절편 3, 기울기 2인 직선에 x=4를 넣으면 11입니다. 관측값이 12라면 이 점의 잔차는 1입니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover accent=\"true\"><mi>y</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mi>x</mi></mrow></math>"
@@ -166,7 +166,7 @@
       {
         "formula": "최소 수송비 = min Σᵢ Σⱼ cᵢⱼ xᵢⱼ",
         "symbols": "i는 출발지, j는 목적지, xᵢⱼ는 해당 구간의 수송량, cᵢⱼ는 한 단위 수송비입니다. Σ는 모든 구간의 비용을 더하고 min은 그 합을 최소화한다는 뜻입니다.",
-        "check": "한 구간의 물량을 옮겼다면 출발지 공급 한도와 목적지 필요량을 동시에 다시 확인하세요.",
+        "check": "공장 2가 매장 1로 300을 보내면 공장 2의 용량 300을 모두 씁니다. 매장 1은 나머지 100을 공장 1에서 받아 요구량 400을 채웁니다.",
         "derivation": "출발지 i에서 도착지 j로 보낸 양에 그 구간의 단가를 곱해 모든 경로를 합합니다. 공급 한도와 수요 조건을 만족하는 운송안의 합계만 비교합니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>최소&#x000A0;수송비</mtext><mo>&#x0003D;</mo><mo>min</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math>"
@@ -266,7 +266,7 @@
       {
         "formula": "P(X = x) = p(x)     /     P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx",
         "symbols": "P는 확률, X는 확률변수, x는 그 값입니다. p는 이산 확률함수, f는 연속 확률밀도, a와 b는 구간의 양 끝입니다. 적분 기호와 dx는 x축을 따라 면적을 더하라는 뜻입니다.",
-        "check": "이산 그래프는 막대의 값, 연속 그래프는 곡선 밑의 면적을 읽으세요.",
+        "check": "이산 그래프에서 한 막대의 높이는 그 값의 확률입니다. 연속 그래프에서는 두 값 사이 곡선 아래의 면적이 그 구간의 확률입니다.",
         "derivation": "이산형은 서로 배타적인 값들의 확률을 더합니다. 연속형에서는 작은 구간의 확률이 밀도와 폭의 곱에 가까워지고, 이를 나눠 더한 극한이 적분입니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>",
@@ -278,7 +278,7 @@
       {
         "formula": "P(X=x) = C(n,x) pˣ (1−p)ⁿ⁻ˣ\nf(x) = exp(−(x−μ)² / (2σ²)) / (σ√(2π))",
         "symbols": "첫 식에서 P는 확률, X는 독립 시행의 성공 수, x는 관측한 성공 수, n은 시행 횟수, p는 매번 같은 성공 확률, C(n,x)는 가능한 성공 위치 조합 수입니다. 둘째 식에서 f는 밀도, x는 연속적인 위치, μ는 평균, σ는 표준편차, π는 원주율입니다. exp는 자연상수 e를 밑으로 한 지수함수, √는 제곱근입니다.",
-        "check": "복잡한 정규분포 식에서는 먼저 μ를 보세요. μ에서 같은 거리만큼 왼쪽과 오른쪽으로 움직이면 높이가 같습니다.",
+        "check": "정규분포 식에서 x=μ이면 지수의 (x−μ)²가 0이 되어 곡선이 가장 높습니다. μ에서 같은 거리만큼 왼쪽과 오른쪽으로 움직이면 높이가 같습니다.",
         "derivation": "이항식은 특정 성공 순서의 확률에 그 성공 횟수를 만드는 순서 수를 곱합니다. 정규밀도는 평균을 중심으로 표준편차 단위의 거리를 재어 좌우 대칭으로 작아지며 전체 면적을 1로 맞춥니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo><msup><mi>p</mi><mi>x</mi></msup><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mi>n</mi><mo>&#x02212;</mo><mi>x</mi></mrow></msup></mrow></math>",
@@ -290,7 +290,7 @@
       {
         "formula": "X̄ = (X₁ + … + Xₙ) / n,  표준오차 = σ / √n",
         "symbols": "Xᵢ는 i번째 독립 관측, n은 표본 크기, X̄는 표본평균, σ는 같은 모집단에서 뽑은 관측 하나의 표준편차입니다. √는 제곱근입니다.",
-        "check": "표본 수를 네 배로 늘리면 평균의 표준오차가 절반이 됩니다. 평균 여러 개의 분포를 그리는 상황을 떠올려 보세요.",
+        "check": "표본 수를 네 배로 늘리면 평균의 표준오차가 절반이 됩니다. 같은 크기로 새 표본을 뽑을 때마다 평균 하나를 기록하면 그 평균들의 분포가 표본평균의 표본분포입니다.",
         "derivation": "독립이고 같은 분산 σ²을 갖는 관측값 n개의 합은 분산이 nσ²입니다. 합을 n으로 나누면 평균의 분산은 σ²/n, 제곱근을 취하면 표준오차가 됩니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mi>X</mi><mo stretchy=\"true\">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>X</mi><mi>n</mi></msub></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>",
@@ -329,7 +329,7 @@
         "formula": "E[X] = (1+2+3+4+5+6)/6 = 3.5",
         "symbols": "X는 공정한 주사위를 한 번 던져 얻는 눈, E는 기댓값입니다.",
         "check": "모든 눈의 확률이 1/6이므로 6개 값을 같은 비중으로 평균합니다.",
-        "derivation": "각 눈이 나오는 비율이 1/6이므로 여섯 결과에 1/6씩 곱해 더합니다. 기대값 3.5는 가능한 눈 하나가 아니라 여러 번 반복한 평균의 기준입니다.",
+        "derivation": "각 눈이 나오는 비율이 1/6이므로 여섯 결과에 1/6씩 곱해 더합니다. 여섯 눈의 합은 21입니다. 같은 확률을 곱해 여섯 항을 더한 21/6=3.5가 반복 평균의 기준입니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><mi>X</mi><mo stretchy=\"false\">]</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>3</mn><mo>&#x0002B;</mo><mn>4</mn><mo>&#x0002B;</mo><mn>5</mn><mo>&#x0002B;</mo><mn>6</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>3.5</mn></mrow></math>"
         ]
@@ -350,7 +350,7 @@
       {
         "formula": "X = a + (b−a)U\nY = a + (b−a)(U₁+U₂)/2",
         "symbols": "U, U₁, U₂는 0~1 균등 난수이고 U₁과 U₂는 서로 독립입니다. a와 b는 하한과 상한, X는 균등분포 표본, Y는 중심이 (a+b)/2인 대칭 삼각분포 표본입니다.",
-        "check": "두 난수의 평균은 한쪽 끝보다 가운데에 모이기 쉽습니다. 양 끝을 넣어 생성 범위도 확인하세요.",
+        "check": "두 난수의 평균은 한쪽 끝보다 가운데에 모이기 쉽습니다. U=0을 넣으면 X=a이고 U가 1에 가까워지면 X는 b에 가까워집니다. Y도 두 난수가 함께 0이나 1에 가까워질 때 같은 경계에 다가갑니다.",
         "derivation": "0~1 균등난수에 구간 폭 b−a를 곱하고 왼끝 a를 더하면 새 구간을 고르게 채웁니다. 독립인 두 균등난수의 평균은 중앙을 만들 수 있는 조합이 많아 삼각분포가 됩니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>X</mi><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo><mi>U</mi></mrow></math>",
@@ -363,7 +363,7 @@
         "formula": "X̄ ± t* S/√n",
         "symbols": "X̄는 반복 이익의 평균, S는 표본표준편차, n은 독립 반복 횟수입니다. t*는 자유도 n−1인 t분포에서 양쪽 꼬리에 합쳐 10%를 남기는 양의 임계값입니다. ±는 위아래 경계를 함께 적은 표시입니다.",
         "check": "표시한 임계값 1.729로 반올림한 구간은 약 [92,268, 107,732]달러입니다. 두 끝값을 평균 내면 출발한 100,000달러이고, 폭은 오차한계의 두 배입니다.",
-        "derivation": "진짜 모평균 μ를 뺀 표본평균을 추정 표준오차 S/√n으로 나누면 자유도 n−1의 t값을 얻습니다. 이 값이 −t*와 t* 사이에 들도록 부등식을 μ에 대해 풀면 평균 양쪽으로 같은 오차한계를 더하고 빼게 됩니다. 아래는 반복시트 읽기용 가상 자료입니다.",
+        "derivation": "진짜 모평균 μ를 뺀 표본평균을 추정 표준오차 S/√n으로 나누면 자유도 n−1의 t값을 얻습니다. 이 값이 −t*와 t* 사이에 들도록 부등식을 μ에 대해 풀면 평균 양쪽으로 같은 오차한계를 더하고 빼게 됩니다. 계산 예에서는 서로 독립인 판촉 결과 20개의 평균과 표준편차를 사용합니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>T</mi><mo>&#x0003D;</mo><mfrac><mrow><mover><mi>X</mi><mo stretchy=\"true\">&#x000AF;</mo></mover><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow><mrow><mi>S</mi><mo>&#x0002F;</mo><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></math>",
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mi>X</mi><mo stretchy=\"true\">&#x000AF;</mo></mover><mtext>&#x000A0;</mtext><mi>&#x000B1;</mi><mtext>&#x000A0;</mtext><msup><mi>t</mi><mo>&#x0002A;</mo></msup><mfrac><mrow><mi>S</mi></mrow><mrow><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></math>"
@@ -393,7 +393,7 @@
       {
         "formula": "F = P(1+i)ⁿ,  P = F/(1+i)ⁿ",
         "symbols": "P는 오늘의 금액, F는 n기간 뒤 금액, i는 한 기간 이자율을 소수로 쓴 값, n은 기간 수입니다.",
-        "check": "100만원에 10%를 두 번 곱하면 121만원입니다. 반대 방향으로는 1.1로 두 번 나누세요.",
+        "check": "100만원에 연 10% 이자를 두 번 붙이면 100×1.1×1.1=121만원입니다. 121÷1.1÷1.1=100이므로 현재가치는 다시 100만원입니다.",
         "derivation": "한 기간 말의 원금과 이자를 합한 금액이 다음 기간의 원금입니다. 같은 비율을 n번 곱하고 현재로 돌아올 때는 같은 인수로 나눕니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>F</mi><mo>&#x0003D;</mo><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mi>n</mi></msup></mrow></math>",
@@ -414,7 +414,7 @@
       {
         "formula": "F = P(1+i)ⁿ,  P = F/(1+i)ⁿ",
         "symbols": "P는 오늘의 금액, F는 n기간 뒤 금액, i는 한 기간 이자율을 소수로 쓴 값, n은 기간 수입니다.",
-        "check": "100만원에 10%를 두 번 곱하면 121만원입니다. 반대 방향으로는 1.1로 두 번 나누세요.",
+        "check": "100만원에 연 10% 이자를 두 번 붙이면 100×1.1×1.1=121만원입니다. 121÷1.1÷1.1=100이므로 현재가치는 다시 100만원입니다.",
         "derivation": "한 기간 말의 원금과 이자를 합한 금액이 다음 기간의 원금입니다. 같은 비율을 n번 곱하고 현재로 돌아올 때는 같은 인수로 나눕니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>F</mi><mo>&#x0003D;</mo><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mi>n</mi></msup></mrow></math>",
@@ -465,7 +465,7 @@
       {
         "formula": "P = A/(1+i) + … + A/(1+i)ⁿ = A[1−(1+i)⁻ⁿ]/i",
         "symbols": "P와 A는 같은 화폐 단위의 현재가치와 매 기간 말 정액, i는 일정한 기간 이자율, n은 지급 횟수입니다. 이자율 0일 때는 P=nA입니다.",
-        "derivation": "첫 항 A/(1+i)에 등비수열의 합 (1−rⁿ)/(1−r)을 곱하세요. 여기서 공비 r=1/(1+i)입니다. 각 항은 한 지급액을 오늘로 옮긴 값입니다.",
+        "derivation": "첫 항은 A/(1+i), 이웃한 두 항의 비는 r=1/(1+i)입니다. 따라서 n번째 지급까지의 합은 첫 항에 (1−rⁿ)/(1−r)을 곱한 값입니다. 여기서 공비 r=1/(1+i)입니다. 각 항은 한 지급액을 오늘로 옮긴 값입니다.",
         "check": "두 번 받는 121만원의 현가를 210만원으로 구한 뒤 1.1²을 곱하면 종가 254.1만원과 일치합니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>A</mi></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi></mrow></mfrac><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><mfrac><mrow><mi>A</mi></mrow><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>i</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mi>n</mi></msup></mrow></mfrac></mrow></math>",
@@ -611,7 +611,7 @@
       {
         "formula": "μ ± 3σ",
         "symbols": "μ는 측정치의 평균, σ는 표준편차입니다. ±는 평균 위쪽과 아래쪽 경계를 나타냅니다.",
-        "check": "정규분포라면 평균에서 양쪽으로 표준편차의 세 배 범위에 약 99.7%가 들어옵니다. 문 높이처럼 한 방향만 제약하는 설계는 어느 쪽 꼬리가 중요한지 먼저 보세요.",
+        "check": "정규분포라면 평균에서 양쪽으로 표준편차의 세 배 범위에 약 99.7%가 들어옵니다. 문이 낮을 때 머리를 부딪히는 사람은 키가 큰 쪽에 있으므로 문 높이의 기준은 분포의 위쪽 꼬리에서 정합니다.",
         "derivation": "정규분포에서 평균을 기준으로 위아래 세 표준편차를 잡은 범위입니다. 평균 100, 표준편차 5인 치수라면 85~115이며 실제 인구에 적용하기 전에 해당 치수의 분포를 확인합니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>&#x003BC;</mi><mi>&#x000B1;</mi><mn>3</mn><mi>&#x003C3;</mi></mrow></math>"
@@ -622,7 +622,7 @@
       {
         "formula": "τ = Fd",
         "symbols": "τ는 힘의 회전 효과(토크), F는 힘의 크기(N, 뉴턴), d는 회전축에서 힘의 작용선까지의 수직거리(m, 미터)입니다.",
-        "check": "힘과 거리가 수직일 때 20N × 0.30m는 6N m입니다. 같은 짐을 몸 가까이 잡아 비교해 보세요.",
+        "check": "힘과 거리가 수직일 때 20N × 0.30m는 6N m입니다. 같은 20 N의 짐을 회전축에서 0.15 m 떨어진 곳에 잡으면 토크는 3 N·m입니다. 거리가 절반이라 토크도 6에서 3으로 줄었습니다.",
         "derivation": "회전축에서 힘의 작용선까지 잰 수직거리가 지레팔입니다. 같은 10N을 0.2m에서 수직으로 가하면 2N m이고 거리를 절반으로 줄이면 모멘트도 절반입니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mi>F</mi><mi>d</mi></mrow></math>"
@@ -633,8 +633,8 @@
       {
         "formula": "7 ± 2",
         "symbols": "7은 슬라이드에서 제시한 기억 단위 수의 중심값, ±2는 위아래로 두 단위의 폭입니다.",
-        "check": "5~9라는 범위를 읽고 어떤 정보를 한 묶음으로 셌는지 확인하세요.",
-        "derivation": "강의가 소개하는 지각 판단의 경험적 범위입니다. 하나의 자극 차원에서 서로 구별하는 범주 수라는 과제 조건을 함께 기억하세요. 7에서 2를 빼고 더하면 5~9입니다.",
+        "check": "예를 들어 세 글자를 익숙한 약어 하나로 기억하면 세 글자가 한 묶음입니다. 7±2의 5~9는 이렇게 센 묶음의 수입니다.",
+        "derivation": "강의가 소개하는 지각 판단의 경험적 범위입니다. 음높이만 달리한 소리를 구별하는 실험이라면 자극의 차원은 음높이 하나이고, 측정값은 서로 구별할 수 있었던 범주의 개수입니다. 7에서 2를 빼고 더하면 5~9입니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mn>7</mn><mi>&#x000B1;</mi><mn>2</mn></mrow></math>"
         ]
@@ -782,8 +782,8 @@
       {
         "formula": "서비스율 = P(D≤Q),    수요충족률 = 1−E[(D−Q)⁺]/E[D]",
         "symbols": "D는 기간 수요(개), Q는 기간 시작 주문량(개), P는 확률, E는 기댓값입니다. x⁺=max(x,0)는 양수 부분입니다. 평균 수요가 양수이고 보유량까지 공급합니다.",
-        "derivation": "수요에서 초과 수요의 양수 부분을 빼면 실제 공급량입니다. 장기 평균 공급량을 평균 수요로 나누세요.",
-        "check": "교육용으로 10개를 준비하고 수요 5개와 15개가 반반이면 전량 공급 확률은 1/2입니다. 평균 부족량은 (0+5)/2=2.5개, 평균 수요는 (5+15)/2=10개여서 Fill Rate=1−2.5/10=75%입니다. 두 경우의 출고량을 합산해도 15/20=75%입니다.",
+        "derivation": "수요에서 초과 수요의 양수 부분을 빼면 실제 공급량입니다. 평균 수요에서 평균 부족량을 빼면 평균 공급량입니다. 이를 평균 수요로 나눈 값이 요구 수량 중 실제로 공급한 비율입니다.",
+        "check": "예를 들어 10개를 준비하고 수요 5개와 15개가 반반이면 전량 공급 확률은 1/2입니다. 평균 부족량은 (0+5)/2=2.5개, 평균 수요는 (5+15)/2=10개여서 Fill Rate=1−2.5/10=75%입니다. 두 경우의 출고량을 합산해도 15/20=75%입니다.",
         "mathml": [
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>서비스율</mtext><mo>&#x0003D;</mo><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mi>D</mi><mo>&#x02264;</mo><mi>Q</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>",
           "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>수요충족률</mtext><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">&#x00028;</mo><mi>D</mi><mo>&#x02212;</mo><mi>Q</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo></msup><mo stretchy=\"false\">]</mo></mrow><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><mi>D</mi><mo stretchy=\"false\">]</mo></mrow></mfrac></mrow></math>"

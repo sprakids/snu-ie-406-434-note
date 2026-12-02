@@ -20,7 +20,8 @@ export function auditObjectives(goals,lessons) {
       if(!Array.isArray(item.concepts) || !item.concepts.length)ok=false;
       for(const [page,term] of item.concepts||[]){
         const entries=lessons[page-1]?.elements||[];
-        const found=page>=item.start && page<=item.end && entries.some(([name,body])=>name===term && body?.trim());
+        const found=page>=item.start && page<=item.end && entries.some(([name,body],i)=>name===term && body?.trim() &&
+          lessons[page-1].reading?.some(block=>block.parts.some(p=>p?.element===i || p?.detail===i)));
         if(found)conceptCount++;
         else {ok=false;missingConcepts.push({page,term});}
       }

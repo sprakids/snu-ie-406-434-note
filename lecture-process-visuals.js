@@ -3,7 +3,7 @@ import {number, limit, lerp, line, dot, rect, label, path, slider, field, state}
 // Orders go upstream. Materials and finished products go downstream.
 const supplyFlow = {
   title:'주문 한 건이 공장에 닿기까지',
-  prompt:'소매점에서 주문을 넣은 뒤, 부품과 완제품이 어느 방향으로 움직이는지 따라가 보세요.',
+  prompt:'소매점의 주문 정보는 조립 공장을 거쳐 부품사로 올라갑니다. 부품과 완제품은 반대 방향으로 이동합니다.',
   origin:'IE01 24~25쪽의 SCM과 공급 불확실성을 부품사, 조립 공장, 소매점의 세 단계로 단순화했습니다.',
   steps:4, controls:[],
   frame(_, t) {
@@ -36,7 +36,7 @@ const supplyFlow = {
 
 const airportQueue = {
   title:'검사대 앞에서는 언제 줄이 늘어날까요?',
-  prompt:'검사 시간을 바꾸고 다음 사건으로 이동해 보세요. 승객별로 줄에서 보낸 시간과 검사받은 시간을 나란히 볼 수 있습니다.',
+  prompt:'승객별 대기시간은 검사 시작 시각에서 도착 시각을 뺀 값입니다. 한 검사가 길어지면 뒤에 도착한 승객의 시작도 밀립니다.',
   origin:'IE03 41~43쪽의 공항 이산사건 시뮬레이션을 검사대 한 곳에 적용했습니다. 승객은 시작 후 0분, 1분, 3분에 도착하고 도착한 순서대로 검사받는 예시입니다.',
   steps:5, controls:[slider('service','한 명의 검사 시간',2,6,2,'분',2)],
   frame({service},t){
@@ -78,7 +78,7 @@ const airportQueue = {
 
 const projectNPV = {
   title:'한 번에 받는 120만원과 나누어 받는 140만원',
-  prompt:'할인율을 바꾸며 7년 말에 어느 선이 더 높은지 보세요. 두 선은 오늘 투자한 100만원만큼 아래에서 출발합니다.',
+  prompt:'두 선은 최초 투자비 100만원 때문에 −100만원에서 출발합니다. 할인율을 올릴수록 7년간 나눠 받는 B안의 먼 미래 수입이 더 크게 할인됩니다.',
   origin:'IE04 16~18쪽의 투자안입니다. A는 1년 말에 120만원, B는 7년 동안 매년 말 20만원을 받습니다. 누적 순현가는 그때까지의 수입을 오늘 가치로 바꾸어 더한 뒤 최초 투자액을 뺀 값입니다.',
   steps:7,controls:[slider('rate','연 할인율',0,25,5,'%',0.5)],
   frame({rate},t){
@@ -125,7 +125,7 @@ for(const n of [10,20,40]){
 const span=Math.max(10,...Object.values(intervals).flat().map(v=>Math.ceil(Math.max(100-v.low,v.high-100)/5)*5));
 const confidence = {
   title:'신뢰구간을 여덟 번 그리면',
-  prompt:'표본 수를 바꾸어 구간의 폭을 비교하세요. 가운데 세로선은 모평균 100, 각 가로선은 서로 다른 표본에서 구한 90% 신뢰구간입니다.',
+  prompt:'가운데 세로선은 모평균 100, 가로선 하나는 한 표본의 90% 신뢰구간입니다. 가로선이 세로선에 닿으면 그 구간은 모평균을 포함합니다.',
   origin:'IE03 48~49쪽의 양측 t 구간을 사용합니다. 모평균 100, 표준편차 15인 정규모집단에서 뽑은 예시 자료입니다. 각 줄에서 앞의 10개, 20개 또는 40개를 사용하고 표준편차는 표본으로 추정합니다.',
   steps:7,controls:[field('size','한 표본의 관측 수',['20개','10개','40개'])],
   frame({size},t){
@@ -155,7 +155,7 @@ const dependencies={A:'C',B:'',C:'B',D:'EFL',E:'FHK',F:'BIL',G:'BK',H:'ADIK',I:'
 const incoming='행으로 읽기 (받음)',outgoing='열로 읽기 (보냄)';
 const dsm={
   title:'행을 읽을 때와 열을 읽을 때',
-  prompt:'작업 하나를 고르고 읽는 방향을 바꿔 보세요. 표에서 표시된 칸을 따라가면 같은 작업이 누구에게 정보를 주고 누구에게서 받는지 드러납니다.',
+  prompt:'D행에는 E, F, L이 표시됩니다. 이 세 작업의 결과가 D로 들어갑니다. B열에는 C, F, G, J, K가 표시되어 B의 결과가 나가는 방향을 보여 줍니다.',
   origin:'IE06 36쪽의 A~L 작업 행렬을 사용합니다. 행은 받는 작업, 열은 보내는 작업입니다. 왼쪽에는 선택한 행 또는 열에서 연결이 있는 칸만 표시합니다.',
   steps:2,controls:[field('task','기준 작업',['D',...Object.keys(dependencies).filter(key=>key!=='D')]),field('reading','표 읽는 방향',[incoming,outgoing])],
   frame({task,reading},t){

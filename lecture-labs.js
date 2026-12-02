@@ -5,7 +5,7 @@ import {modelLabs} from './lecture-model-labs.js';
 import {wikiLabs} from './lecture-wiki-labs.js';
 
 const feedback = {
-  title:'온도 조절기의 되먹임', prompt:'방 온도를 바꿔 보세요. 센서에서 읽은 값이 다음 가열량을 어떻게 바꿀까요?',
+  title:'온도 조절기의 되먹임', prompt:'센서가 잰 온도와 목표 온도의 차이가 클수록 다음 주기에 더 많이 가열합니다.',
   origin:'IE01 10쪽의 되먹임 구조를 온도 조절기로 옮긴 예입니다. 한 주기에 목표와의 차이를 절반씩 줄인다고 가정합니다.',
   steps:4, controls:[slider('temp','시작 온도',10,30,16,'℃'),slider('goal','목표 온도',16,28,22,'℃')],
   frame({temp,goal},t) {
@@ -20,7 +20,7 @@ const feedback = {
   }
 };
 const decision = {
-  title:'세 대안의 기대순익',prompt:'판매허가 확률을 바꾸며 즉시 수입, 포기, 관망의 기대순익을 비교하세요.',
+  title:'세 대안의 기대순익',prompt:'판매허가 확률이 50%이면 기대순익은 즉시 수입 1, 포기 0, 관망 0.45입니다. 허가 확률이 바뀌면 세 선택의 순위도 달라집니다.',
   origin:'IE02 17쪽의 세 대안과 조건부 수입 가능 확률 30%를 사용합니다. 사각형은 결정, 원은 사건입니다. 끝에는 비용을 뺀 순익을 표시합니다.',
   steps:3,controls:[slider('approval','판매허가 확률',0,100,50,'%')],
   frame({approval},t) {
@@ -52,7 +52,7 @@ const decision = {
   }
 };
 const juice = {
-  title:'두 주스와 남은 과일',prompt:'두 주스의 생산량을 바꿔 보세요. 이익이 큰 점에서도 냉장고의 재고로 주문을 채울 수 있을까요?',
+  title:'두 주스와 남은 과일',prompt:'새콤주스 5잔과 달콤주스 5잔에는 키위 30개와 딸기 40개가 듭니다. 이 점에서 한 잔을 더 만들면 재고를 넘습니다.',
   origin:'IE03 13~16쪽의 한 잔당 과일, 재고, 이익을 그대로 사용합니다. 음영은 두 재고 조건을 동시에 만족하는 영역입니다.',
   steps:3,controls:[slider('x','새콤주스',0,10,5,'잔'),slider('y','달콤주스',0,10,5,'잔')],
   frame({x,y},t) {
@@ -66,11 +66,11 @@ const juice = {
       d+=label(268,base,`${name}  ${number(used)} / ${cap}개`,'start')+rect(268,base+10,195,15,'track')+rect(268,base+10,195*limit(used/cap),15,used>cap?'warn':'ink')+label(268,base+44,used>cap?`${number(used-cap)}개 부족`:`${number(cap-used)}개 남음`,'start',13);
     }
     const ok=4*x+2*y<=30 && 2*x+6*y<=40;
-    return state(d,[`원점에서 시작합니다. 냉장고에는 키위 30개, 딸기 40개가 있습니다.`,`새콤주스 ${x}잔에 키위 ${4*x}개, 딸기 ${2*x}개가 듭니다. 점이 오른쪽으로 움직였습니다.`,`달콤주스 ${y}잔을 더하면 키위 ${4*x+2*y}개와 딸기 ${2*x+6*y}개가 필요합니다.`,ok?`실행 가능합니다. 이익은 500 × ${x} + 400 × ${y} = ${number(500*x+400*y)}원입니다.`:'재고를 초과해 이 점의 생산 계획은 실행할 수 없습니다. 부족하다고 표시된 과일을 확인해 보세요.'][Math.floor(t)]);
+    return state(d,[`원점에서 시작합니다. 냉장고에는 키위 30개, 딸기 40개가 있습니다.`,`새콤주스 ${x}잔에 키위 ${4*x}개, 딸기 ${2*x}개가 듭니다. 점이 오른쪽으로 움직였습니다.`,`달콤주스 ${y}잔을 더하면 키위 ${4*x+2*y}개와 딸기 ${2*x+6*y}개가 필요합니다.`,ok?`실행 가능합니다. 이익은 500 × ${x} + 400 × ${y} = ${number(500*x+400*y)}원입니다.`:'재고를 초과해 이 점의 생산 계획은 실행할 수 없습니다. 필요량에서 재고를 빼면 부족한 과일의 수량이 나옵니다.'][Math.floor(t)]);
   }
 };
 const discount = {
-  title:'미래의 돈을 오늘로',prompt:'2년 뒤 121만원은 오늘 얼마일까요? 이자율을 바꾸고 돈이 시간축을 거슬러 가는 모습을 따라가세요.',
+  title:'미래의 돈을 오늘로',prompt:'연 10%에서 2년 뒤 121만원을 한 해씩 거슬러 올라가면 110만원, 100만원이 됩니다.',
   origin:'IE04 9~13쪽의 복리와 현가 관계를 사용합니다. 기본값은 연 10%, 2년 뒤 121만원입니다.',
   steps:2,controls:[slider('amount','2년 뒤 금액',20,300,121,'만원'),slider('rate','연 이자율',0,30,10,'%')],
   frame({amount,rate},t) {
@@ -83,7 +83,7 @@ const discount = {
   }
 };
 const arm = {
-  title:'팔꿈치에서 짐을 멀리 들면',prompt:'짐의 무게와 팔꿈치에서 짐까지의 수평거리를 바꿔 보세요. 같은 짐인데 무엇이 달라질까요?',
+  title:'팔꿈치에서 짐을 멀리 들면',prompt:'같은 짐을 팔꿈치에서 두 배 멀리 들면 팔꿈치를 돌리려는 외력의 토크도 두 배가 됩니다.',
   origin:'IE05 19~20쪽의 팔 분절 그림에서 팔꿈치에 대한 외부 하중만 떼어 낸 정적 예입니다. 팔 자체의 무게는 생략합니다.',
   steps:3,controls:[slider('force','아래로 당기는 힘',5,60,20,'N'),slider('distance','수평거리',5,40,30,'cm')],
   frame({force,distance},t) {
@@ -97,7 +97,7 @@ const arm = {
 };
 const diffusion = {
   title:'제품 채택이 퍼지는 두 힘',prompt:'입소문의 세기를 바꾸면 누적 채택자가 늘어나는 시점과 신규 채택의 정점이 어떻게 달라질까요?',
-  origin:'IE06 13~14쪽의 Bass 모형을 1기간 간격으로 근사합니다. 잠재고객 1,000명과 아래 계수는 실습용 가정입니다.',
+  origin:'IE06 13~14쪽의 Bass 모형을 1기간 간격으로 근사합니다. 이 계산의 초기 시장은 잠재고객 1,000명입니다.',
   steps:20,controls:[slider('p','혁신계수 p',0,10,3,'%'),slider('q','모방계수 q',0,80,38,'%')],
   frame({p,q},t) {
     let total=0; const rows=[{total:0,added:0}];
@@ -113,7 +113,7 @@ const diffusion = {
 };
 const machines={A:[1,2,4,8,10],B:[5,7,11,12],C:[3,6,9],D:[1,2,4,8,10],E:[5,6,12],F:[1,4,8],G:[3,6,9,12],H:[7,11,12]};
 const matrix={
-  title:'부품을 따라 움직이는 생산 셀',prompt:'부품 하나를 고른 뒤 행과 열을 재배열해 보세요. 흩어진 작업점들이 어느 기계 주변에 모일까요?',
+  title:'부품을 따라 움직이는 생산 셀',prompt:'부품을 표시하는 행과 기계를 표시하는 열을 함께 옮기면 같은 기계를 거치는 부품들의 점이 한 블록에 모입니다.',
   origin:'IE07 26쪽의 부품 A~H와 기계 1~12의 대응표를 사용합니다. 점 하나가 그 부품이 거쳐야 할 기계 한 대를 뜻합니다.',
   steps:2,controls:[field('part','강조할 부품',Object.keys(machines))],
   frame({part},t){
@@ -123,12 +123,12 @@ const matrix={
     for(let i=1;i<=12;i++)d+=label(X(i),28,i,'middle',13);
     for(const r of rows){d+=label(44,Y(r)+5,r);for(const n of machines[r])d+=dot(X(n),Y(r),r===part?7:4,r===part?'mark':'ink');}
     d+=label(253,218,`부품 ${part}가 거치는 기계  ${machines[part].join(', ')}`);
-    return state(d,[`기본표에서 부품 ${part}의 점 ${machines[part].length}개를 찾으세요. 윗줄 숫자가 기계 번호입니다.`,'비슷한 기계를 쓰는 부품끼리 행을 모읍니다. 각 점은 원래 부품과 함께 이동합니다.',`기계 열까지 모으면 점이 뭉쳐 셀이 보입니다. ${part}의 기계 번호와 점의 수는 처음과 같습니다.`][Math.floor(t)]);
+    return state(d,[`기본표에서 부품 ${part}의 행에는 점이 ${machines[part].length}개 있습니다. 윗줄 숫자가 기계 번호입니다.`,'비슷한 기계를 쓰는 부품끼리 행을 모읍니다. 각 점은 원래 부품과 함께 이동합니다.',`기계 열까지 모으면 점이 뭉쳐 셀이 보입니다. ${part}의 기계 번호와 점의 수는 처음과 같습니다.`][Math.floor(t)]);
   }
 };
 const commute={
-  title:'수업 시작 전에 도착할까?',prompt:'출발 시점과 이동수단을 정한 뒤, 도착 점이 9시 30분 기준선의 어느 쪽에서 멈출지 예측해 보세요.',
-  origin:'IE03 및 Part1 3~7쪽의 수업 시작 9시 30분, 버스 50분, 택시 25분 단축, 가족 차 20분 단축을 사용합니다. 실험에서는 이동 시간이 일정하다고 가정합니다.',
+  title:'수업 시작 전에 도착할까?',prompt:'오전 9시에 출발하면 버스 50분은 9시 50분 도착, 택시 25분은 9시 25분 도착입니다. 수업 시작은 9시 30분입니다.',
+  origin:'IE03 및 Part1 3~7쪽의 수업 시작 9시 30분, 버스 50분, 택시 25분 단축, 가족 차 20분 단축을 사용합니다. 각 수단의 소요시간을 고정해 출발 시각의 효과를 계산합니다.',
   steps:3,controls:[field('mode','이동수단',['버스','택시','가족 차']),slider('departure','9시 기준 출발 시차',-30,10,0,'분')],
   frame({mode,departure},t){
     const minutes={'버스':50,'택시':25,'가족 차':30}[mode],arrival=departure+minutes,delta=arrival-30;
@@ -137,7 +137,7 @@ const commute={
     let d=line(52,151,457,151)+line(X(30),45,X(30),161,'guide-b',3)+label(X(30),30,'수업 시작 9시 30분');
     for(const v of [-30,0,30,60]) d+=dot(X(v),151,4)+label(X(v),178,time(v),'middle',13);
     d+=line(start,115,end,115,'axis',5)+dot(start,115,5)+dot(pos,115,8,'mark')+label(pos,90,time(lerp(departure,arrival,limit((t-1)/1.3))));
-    return state(d,[`수업 시작 시각을 기준으로 정합니다. 오늘의 출발은 ${time(departure)}입니다.`,`${mode}의 예상 소요시간은 ${minutes}분입니다. 출발 시각에 이 시간을 더해 보세요.`,`이동 중입니다. 목표 시각까지 남은 시간과 전체 소요시간을 비교하세요.`,`${time(arrival)} 도착, ${delta===0?'정각입니다':delta>0?delta+'분 늦습니다':-delta+'분 일찍 도착합니다'}. 슬라이드에서는 택시의 예상 비용 10,000원과 실제 비용 12,000원도 대조합니다.`][Math.floor(t)]);
+    return state(d,[`수업 시작 시각을 기준으로 정합니다. 오늘의 출발은 ${time(departure)}입니다.`,`${mode}의 예상 소요시간은 ${minutes}분입니다. ${time(departure)}에 더하면 도착 예정은 ${time(arrival)}입니다.`,`이동 중입니다. 예상 도착 시각은 ${time(arrival)}, 수업 시작은 9시 30분입니다.`,`${time(arrival)} 도착, ${delta===0?'정각입니다':delta>0?delta+'분 늦습니다':-delta+'분 일찍 도착합니다'}. 슬라이드에서는 택시의 예상 비용 10,000원과 실제 비용 12,000원도 대조합니다.`][Math.floor(t)]);
   }
 };
 export const labs = {commute,feedback,decision,juice,discount,arm,diffusion,matrix,...wikiLabs,...processVisuals,...modelLabs};

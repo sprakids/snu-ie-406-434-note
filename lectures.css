@@ -178,6 +178,21 @@ html[data-theme=dark] .lecture-page {--point:#ffac80;--second:#87d8bf}
 @media(max-width:480px){.wiki-pass{padding:20px 16px}.wiki-article .lab-controls{grid-template-columns:1fr}.wiki-search{align-items:stretch;flex-direction:column}.wiki-search input{flex:none;width:100%}}
 @media(max-height:540px){body.lecture-page{height:auto;min-height:100dvh;overflow:auto}.lecture-page .home-panel{overflow:visible}.wiki-rail{max-height:75vh}}
 
+/* Each heading points to a phrase, formula or region on the preceding slide. */
+.wiki-slide-link {display:block;cursor:zoom-in}
+.wiki-annotation {margin:1.6rem 0;overflow-wrap:anywhere}
+.wiki-annotation>h4 {font-size:1.02rem;line-height:1.6;margin:0 0 .45rem;color:var(--accent);word-break:keep-all}
+.wiki-annotation>p,.wiki-detail p {margin:.45rem 0;line-height:1.85}
+.wiki-detail,.wiki-region {margin:.45rem 0}
+.wiki-detail summary,.wiki-region summary {width:fit-content;cursor:pointer;color:var(--accent);font-size:.9rem}
+.wiki-region>div {position:relative;overflow:hidden;margin:.5rem 0;max-width:48rem;border-radius:8px;background:white}
+.wiki-region img {display:block;position:absolute;max-width:none;height:auto;margin:0}
+.wiki-source-formula {padding:.5rem 1rem;background:var(--panel);border-inline-start:3px solid var(--edge);overflow-x:auto}
+.concept-figure h5 {margin:0;font-size:1rem;line-height:1.55}
+.wiki-page-nav {display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--edge)}
+.wiki-page-nav a {padding:.3rem 0}
+.wiki-page-nav a[rel="next"] {margin-inline-start:auto}
+
 @media print {
   body.lecture-page,.lecture-page .home-panel {display:block;height:auto;overflow:visible}
   .lecture-page .header-actions,.wiki-rail,.wiki-search,.wiki-end,.wiki-review {display:none}
