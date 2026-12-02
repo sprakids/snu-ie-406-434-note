@@ -91,3 +91,28 @@ test('모든 공식 카드에는 기호, 유도와 검산이 있다',()=>{
     }
   }
 });
+
+test('단일 창구의 입력 눈금과 원본 변동계수로 본문 수치를 재현',async()=>{
+  const {modelLabs:{queueWait}}=await import('../lecture-model-labs.js');
+  const inputs=Object.fromEntries(queueWait.controls.map(control=>[control.id,control.value]));
+  for(const [use,expected] of [[60,'1.09분'],[90,'6.54분'],[97,'23.50분']]){
+    const {caption}=queueWait.frame({...inputs,use},3);
+    assert.ok(caption.includes('평균 대기 '+expected),caption);
+  }
+  assert.match(queueWait.frame({...inputs,use:97,serviceSpread:0,arrival:0},3).caption,/평균 대기 0.00분/);
+});
+
+test('수식은 쪽별 설명과 함께 오프라인 MathML로 표시',()=>{
+  const equations=read('equations');
+  for(const pages of Object.values(equations)){
+    for(const card of Object.values(pages).flat()){
+      assert.ok(card.mathml?.length>0,card.formula);
+      for(const line of [...card.mathml,...(card.workedMath||[])]){
+        assert.match(line,/^<math xmlns="http:\/\/www.w3.org\/1998\/Math\/MathML" display="block">/);
+        assert.doesNotMatch(line,/<(?:script|style|annotation-xml)\b|\b(?:href|src|on\w+)\s*=/i);
+      }
+    }
+  }
+  assert.match(equations.ie08[28][0].mathml.join(''),/<mfrac>/);
+  assert.match(equations.ie03[36][0].mathml.join(''),/<msubsup>|<munderover>/);
+});

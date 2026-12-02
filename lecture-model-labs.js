@@ -42,20 +42,25 @@ const sampleMeans = {
 };
 
 const queueWait = {
-  title: '이용률이 높아질 때 대기는 얼마나 늘까요?', prompt: '평균 처리시간은 3분입니다. 이용률과 두 변동계수를 바꿔 곡선의 기울기를 비교하세요.',
-  origin: 'IE08 표시 19~20쪽, PDF 27~28쪽. 안정된 선착순 단일 창구의 평균 대기시간 근사입니다. 초기 처리시간 변동계수는 2/3을 0.67로 반올림했습니다.',
-  controls: [slider('use','창구 이용률',1,99,60,'%'),slider('arrival','도착간격 변동계수',0,2,.2,'배',.01),slider('service','처리시간 변동계수',0,2,.67,'배',.01)],
+  title: '이용률과 평균 대기시간', prompt: '평균 처리시간은 3분입니다. 이용률을 60%, 90%, 97%로 바꾸면 밀린 일을 처리할 여유가 줄면서 평균 대기가 얼마나 길어지는지 확인할 수 있습니다.',
+  origin: 'IE08 표시 19~20쪽, PDF 27~28쪽. 선착순 단일 창구의 안정 상태에서 평균 대기를 근사합니다. 원본의 처리시간 표준편차 2분을 평균 3분으로 나누어 반올림 전 변동계수를 사용합니다.',
+  controls: [slider('use','창구 이용률',1,99,60,'%'),slider('arrival','도착간격 변동계수',0,2,.2,'배',.01),slider('serviceSpread','처리시간 표준편차',0,6,2,'분',.01)],
   steps: 3,
-  frame({use,arrival,service},t) {
-    const wait = u => 3*(u/(1-u))*(arrival**2+service**2)/2;
-    const x=u=>56+421*u, y=w=>183-Math.min(20,w)*6.4;
-    const points=[];for(let i=0;i<=99;i++)points.push((i?'L':'M')+x(i/100)+' '+y(wait(i/100)));
+  frame({use,arrival,serviceSpread,service=serviceSpread/3},t) {
+    const variability=3*(arrival**2+service**2)/2;
+    const wait=u=>variability*u/(1-u);
     const u=use/100, w=wait(u), active=u*t/3;
+    const top=Math.max(20,Math.ceil(w/10)*10);
+    const x=u=>56+421*u, y=w=>183-128*w/top;
+    const until=Math.min(.99,top/(top+variability));
+    const points=['M'+x(0)+' '+y(0)];
+    for(let i=1;i/100<until;i++)points.push('L'+x(i/100)+' '+y(wait(i/100)));
+    points.push('L'+x(until)+' '+y(wait(until)));
     let d=line(56,183,480,183)+line(56,183,56,52)+path(points.join(' '),'npv-a')+
-      label(65,28,'대기 (분)')+label(44,187,'0','end')+label(44,59,'20','end')+
+      label(65,28,'대기 (분)')+label(44,187,'0','end')+label(44,59,String(top),'end')+
       label(56,207,'0%')+label(466,207,'100%')+label(265,225,'이용률')+
       dot(x(active),y(wait(active)),6,'mark');
-    return state(d,'이용률 '+use+'%에서 평균 대기 '+w.toFixed(2)+'분, 평균 흐름시간 '+(w+3).toFixed(2)+'분입니다. 그래프의 위쪽 표시 한도는 20분입니다.');
+    return state(d,'이용률 '+use+'%에서 평균 대기 '+w.toFixed(2)+'분, 평균 흐름시간 '+(w+3).toFixed(2)+'분입니다. 이용률 배수는 '+(u/(1-u)).toFixed(2)+'이고 처리시간 변동계수는 '+service.toFixed(3)+'입니다.');
   }
 };
 
