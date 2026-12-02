@@ -116,3 +116,28 @@ test('수식은 쪽별 설명과 함께 오프라인 MathML로 표시',()=>{
   assert.match(equations.ie08[28][0].mathml.join(''),/<mfrac>/);
   assert.match(equations.ie03[36][0].mathml.join(''),/<msubsup>|<munderover>/);
 });
+
+test('의사결정나무가 허가 확률을 바꾸어도 포기와 관망의 사건 경로를 유지한다', async () => {
+  const {labs} = await import('../lecture-labs.js');
+  const frame = approval => labs.decision.frame({approval}, 3);
+  assert.match(frame(0).caption, /즉시 수입 -1, 포기 0, 관망 0 × 0.9 = 0/);
+  assert.match(frame(50).caption, /즉시 수입 1, 포기 0, 관망 0.5 × 0.9 = 0.45/);
+  assert.match(frame(100).caption, /즉시 수입 3, 포기 0, 관망 1 × 0.9 = 0.9/);
+  for (const text of ['포기 → 0', '수입 가능 30% → 3', '수입 불가 70% → 0']) {
+    assert.ok(frame(50).drawing.includes(text));
+  }
+});
+
+test('DSM 재배열은 열과 행을 함께 옮겨 세 정보 흐름을 보존한다', () => {
+  const page = read('ie06/lessons')[42];
+  const [before, after] = [page.figure, ...page.figures];
+  assert.deepEqual(before.columns.slice(1), ['C', 'A', 'B']);
+  assert.deepEqual(after.columns.slice(1), ['A', 'B', 'C']);
+  for (const table of [before, after]) {
+    assert.deepEqual(table.rows.map(row => row[0]), table.columns.slice(1));
+    const arrows = table.rows.flatMap(([receiver, ...cells]) =>
+      cells.flatMap((mark, column) => mark === '×' ? [table.columns[column+1] + '→' + receiver] : [])
+    );
+    assert.deepEqual(arrows.sort(), ['A→B', 'B→C', 'C→B']);
+  }
+});

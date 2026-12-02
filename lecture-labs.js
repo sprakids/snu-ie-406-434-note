@@ -20,19 +20,35 @@ const feedback = {
   }
 };
 const decision = {
-  title:'두 선택의 기대순익',prompt:'판매허가 가능성을 낮추면 언제부터 먼저 수입하는 편이 불리할까요?',
-  origin:'IE02 17쪽의 순익 3, −1, 0과 관망 후 수입 가능성 30%를 사용합니다. 허가 확률의 기본값은 슬라이드와 같은 50%입니다.',
+  title:'세 대안의 기대순익',prompt:'판매허가 확률을 바꾸며 즉시 수입, 포기, 관망의 기대순익을 비교하세요.',
+  origin:'IE02 17쪽의 세 대안과 조건부 수입 가능 확률 30%를 사용합니다. 사각형은 결정, 원은 사건입니다. 끝에는 비용을 뺀 순익을 표시합니다.',
   steps:3,controls:[slider('approval','판매허가 확률',0,100,50,'%')],
   frame({approval},t) {
-    const p=approval/100, now=3*p-(1-p), wait=.3*3*p, top=65, bottom=159;
-    let d=line(64,111,190,top)+line(64,111,190,bottom)+line(190,top,335,31)+line(190,top,335,96)+line(190,bottom,335,145)+line(190,bottom,335,202);
-    d+=rect(42,93,44,36,'soft')+label(64,117,'선택')+dot(190,top,7)+dot(190,bottom,7)+label(153,45,'즉시 수입')+label(149,191,'관망');
-    d+=label(345,35,`허가 ${approval}% → 3`,'start')+label(345,100,`불허 ${100-approval}% → −1`,'start')+label(345,149,'허가 후 수입 가능 → 3','start',13)+label(345,206,'그 밖의 결과 → 0','start',13);
-    const branch=(s,y,Y)=>{const z=limit(s);return dot(lerp(190,335,z),lerp(y,Y,z),6,'mark')};
-    if(t>0)d+=branch(t,top,31)+branch(t,top,96);
-    if(t>1)d+=branch(t-1,bottom,145)+branch(t-1,bottom,202);
-    const best = Math.abs(now-wait)<1e-9?'두 선택의 기대순익이 같습니다.':now>wait?'즉시 수입의 기대순익이 더 큽니다.':'관망의 기대순익이 더 큽니다.';
-    return state(d,[`먼저 허가와 불허를 분리합니다. 둘의 확률을 더하면 100%입니다.`,`즉시 수입은 3 × ${number(p,2)} − 1 × ${number(1-p,2)} = ${number(now,3)}입니다.`,`관망은 허가 뒤 수입할 때만 3을 얻습니다. ${number(p,2)} × 0.3 × 3 = ${number(wait,3)}입니다.`,`즉시 수입 ${number(now,3)}, 관망 ${number(wait,3)}, 포기 0. ${best}`][Math.floor(t)]);
+    const p=approval/100, now=3*p-(1-p), wait=p*0.3*3;
+    const root=[42,102], immediate=[145,48], waiting=[145,176], allowed=[294,151];
+    const branches=[
+      [root,immediate],[root,[157,102]],[root,waiting],
+      [immediate,[260,20]],[immediate,[260,71]],
+      [waiting,allowed],[waiting,[290,216]],
+      [allowed,[381,124]],[allowed,[381,173]]
+    ];
+    let drawing=branches.map(([a,b])=>line(...a,...b)).join('');
+    drawing+=rect(19,84,46,36,'soft',2)+label(42,108,'선택');
+    drawing+=dot(...immediate,6)+dot(...waiting,6)+dot(...allowed,6);
+    drawing+=label(86,54,'즉시 수입')+label(182,107,'포기 → 0','start')+label(82,168,'관망');
+    drawing+=label(267,25,'허가 '+approval+'% → 3','start')+label(267,76,'불허 '+(100-approval)+'% → −1','start');
+    drawing+=label(214,148,'허가 '+approval+'%')+label(298,221,'불허 '+(100-approval)+'% → 0','start');
+    drawing+=label(388,129,'수입 가능 30% → 3','start',13)+label(388,178,'수입 불가 70% → 0','start',13);
+    const animated=t<=1?branches.slice(3,5):t<=2?branches.slice(5,7):branches.slice(7);
+    const progress=t>2?t-2:t>1?t-1:t;
+    for(const [a,b] of animated) drawing+=dot(lerp(a[0],b[0],progress),lerp(a[1],b[1],progress),4,'mark');
+    const best=Math.abs(now-wait)<1e-9?'즉시 수입과 관망이 공동 최선입니다.':now>wait?'즉시 수입이 가장 큽니다.':wait>0?'관망이 가장 큽니다.':'관망과 포기의 값이 0으로 같습니다.';
+    return state(drawing,[
+      '결정은 왼쪽에서 한 번 내립니다. 포기하면 순익은 0입니다.',
+      '즉시 수입의 기대순익은 3 × '+number(p,2)+' − 1 × '+number(1-p,2)+' = '+number(now,3)+'입니다.',
+      '관망 후 불허되면 0, 허가되면 평균 0.3 × 3 + 0.7 × 0 = 0.9입니다.',
+      '즉시 수입 '+number(now,3)+', 포기 0, 관망 '+number(p,2)+' × 0.9 = '+number(wait,3)+'. '+best
+    ][Math.floor(t)]);
   }
 };
 const juice = {

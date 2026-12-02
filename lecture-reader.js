@@ -195,7 +195,7 @@ async function article(id,articles,objectives) {
     const exam=v.exam?`<aside class="wiki-exam"><h4>2020학년도 2학기 기말고사 문제 ${e(v.exam.item)}</h4><p>${e(v.exam.focus)}</p></aside>`:'';
     const quizRef=v.quizReference?`<aside class="wiki-exam"><h4>수업 퀴즈 기록 ${e(v.quizReference.item)}</h4><p>${e(v.quizReference.focus)}</p></aside>`:'';
     const slide=`<details class="wiki-original"${v.showSlide?' open':''}><summary>원본 슬라이드</summary><img ${v.showSlide?'src':'data-slide-src'}="${imagePath(n)}" alt="${e(v.title)} 원본, ${pageLabel(n)}" width="${slideWidth}" height="${slideWidth*3/4}" loading="lazy" decoding="async">${toPPT(n)}</details>`;
-    const diagram=(n===cur.start?figureHTML(cur.figure):'')+figureHTML(v.figure);
+    const diagram=(n===cur.start?figureHTML(cur.figure):'')+figureHTML(v.figure)+(v.figures||[]).map(figureHTML).join('');
     return `<section class="sheet wiki-pass" id="reading-${n}"><h3><small class="wiki-page-number">${pageLabel(n)}</small>${e(v.title)}</h3>${opening}${v.showSlide?slide:''}${diagram}${picture}${elements?'<dl class="wiki-elements">'+elements+'</dl>':''}${fHtml}${(cur.labPage||cur.start)===n?activity:''}${practice}${exam}${quizRef}${outline}${v.showSlide?'':slide}<p class="wiki-citations">${toPPT(n)}${v.book?toBook(v.book):''}<a class="page-image" href="${imagePath(n)}" target="_blank" rel="noopener" aria-label="${pageLabel(n)} 이미지 열기">한 쪽 이미지 ↗</a></p></section>`;
   }).join('');
   const extendedBook=[...sourceBooks].map(n=>`<details><summary>${e(book[n].title)}</summary><p>${e(book[n].body)} ${toBook(n)}</p></details>`).join('');
