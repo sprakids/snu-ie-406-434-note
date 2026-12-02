@@ -69,7 +69,7 @@
   .campus-quiz .kind{background:#f3f6fa;color:#61728a;border-radius:8px}
   .campus-quiz .breadcrumb{font-size:11px;color:#7a8796;margin-top:16px}
   .campus-quiz .topic{font-size:13px;color:var(--campus-blue)}
-  .campus-quiz #question-statement{font-family:"Noto Sans KR",sans-serif;font-size:21px;font-weight:600;line-height:1.95;letter-spacing:-.025em}
+  .campus-quiz :is(#question-statement,#exam-question){font-family:"Noto Sans KR",sans-serif;font-size:21px;font-weight:600;line-height:1.95;letter-spacing:-.025em}
   .campus-quiz .source-links a{color:var(--campus-blue)}
   .campus-quiz .choices{gap:16px;margin-top:26px}
   .campus-quiz .choices button{background:#f8fafd;color:var(--campus-blue);border-color:#c7d3e3;border-radius:12px;min-height:76px}
@@ -166,7 +166,7 @@
     .campus-quiz .settings label{min-width:120px}
     .campus-quiz select,.campus-quiz input{font-size:16px}
     .campus-quiz .question-card{padding:22px 20px;border-radius:16px}
-    .campus-quiz #question-statement{font-size:19px;line-height:1.9}
+    .campus-quiz :is(#question-statement,#exam-question){font-size:19px;line-height:1.9}
     .campus-quiz .progress-panel{gap:12px}
     .campus-quiz .score-line{gap:10px;font-size:11px}
     .campus-quiz .statement{padding:18px 15px;margin:14px 0}

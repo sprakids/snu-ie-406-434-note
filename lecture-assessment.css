@@ -4,10 +4,48 @@
 .lecture-figure svg text {fill:currentColor;font-size:12px}
 .lecture-figure table {border-collapse:collapse;width:max-content;max-width:100%;margin:.5rem auto}
 .lecture-figure th,.lecture-figure td {border:1px solid currentColor;padding:.25rem .65rem;text-align:center}
-.exam-controls,.exam-nav,.exam-actions {display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0;align-items:center}
-.exam-controls button[aria-pressed=true],.exam-nav button[aria-current=true] {outline:2px solid currentColor;outline-offset:1px;font-weight:750}
-.exam-nav {gap:.35rem}.exam-nav button {min-width:2.4rem;position:relative}.exam-nav .filled::after {content:"";position:absolute;width:.45rem;height:.2rem;border-radius:.2rem;bottom:.18rem;left:calc(50% - .225rem);background:currentColor}
-.exam-review details {padding:.8rem 0;border-bottom:1px solid currentColor}
-.exam-review summary {cursor:pointer;font-weight:650}.exam-review p {line-height:1.7}
-.exam-review mark {background:#ffe09a;color:#271900;border-radius:.25em;padding:0 .1em}
-#exam-question {line-height:1.65}.exam-mode-nav {margin:1rem 0}.exam-mode-nav a {margin-right:.4rem}
+.exam-mode-nav {margin:1rem 0}
+.exam-mode-nav a {margin-right:.4rem}
+#exam-message:empty {display:none}
+.campus-quiz .exam-progress {grid-template-columns:auto minmax(0,1fr)}
+.exam-confidence,.exam-result-head,.exam-paper-tools {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.exam-confidence {justify-content:flex-start;flex-wrap:wrap;margin-top:20px}
+#confidence-label,.exam-review-meta {color:var(--campus-muted);font-size:12px}
+body.campus-quiz .exam-segments[data-glass-group] {display:inline-flex;gap:2px;max-width:100%;padding:3px;border-radius:12px}
+.campus-quiz .exam-segments button {min-height:40px;min-width:58px;padding:6px 13px;font-size:12px;white-space:nowrap}
+#exam-paper .question-nav button {flex:0 1 auto}
+.exam-paper-tools {align-items:flex-start;margin:16px 0}
+#exam-sheet {min-width:0;flex:1}
+#exam-sheet summary,.exam-review summary {cursor:pointer;min-height:44px}
+#exam-sheet summary {width:fit-content;padding:10px 2px;color:var(--campus-blue);font-size:14px;font-weight:600}
+.exam-nav {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:526px;margin:8px 0}
+.exam-nav button {position:relative;min-width:0;min-height:44px;padding:4px;font-variant-numeric:tabular-nums}
+.exam-nav button[aria-current=true] {font-weight:750;box-shadow:inset 0 0 0 2px var(--campus-blue);--curve-line:var(--campus-blue)}
+.exam-nav .filled::after {content:"";position:absolute;bottom:4px;left:calc(50% - 4px);width:8px;height:3px;border-radius:3px;background:var(--campus-blue)}
+.campus-quiz #exam-submit {background-color:var(--campus-blue);border-color:var(--campus-blue);color:white;padding-inline:20px;white-space:nowrap}
+html[data-theme=dark] .campus-quiz #exam-submit {color:var(--campus-menu)}
+.exam-result-head {flex-wrap:wrap}
+#exam-score {margin:0;font-size:clamp(20px,3vw,25px);line-height:1.5}
+#exam-summary {margin:5px 0 0;color:var(--campus-muted);font-size:13px}
+.exam-filters {margin:20px 0 12px}
+.exam-review details {border-top:1px solid var(--campus-line)}
+.exam-review summary {display:grid;grid-template-columns:3em minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0;list-style:none}
+.exam-review summary::-webkit-details-marker {display:none}
+.exam-review summary::after {content:"";width:7px;height:7px;margin:0 4px;border:solid var(--campus-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.exam-review details[open]>summary::after {transform:rotate(225deg)}
+.exam-review-number {color:var(--campus-blue);font-size:13px;font-weight:700}
+.exam-review-preview {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
+.exam-review-meta {display:block}
+.exam-review details[open] .exam-review-preview {display:none}
+.exam-review .feedback {margin:0 0 16px}
+.exam-review .feedback p {line-height:1.85;overflow-wrap:anywhere}
+.exam-review .feedback-label {margin-top:14px}
+.exam-review mark {background:#ffe5a3;color:#342800;border-radius:.2em;padding:0 .1em}
+@media(max-width:650px) {
+  .exam-paper-tools {display:grid;grid-template-columns:1fr auto}
+  #exam-sheet {grid-area:1/1/2/-1}
+  #exam-submit {grid-area:1/2;align-self:start}
+  .exam-nav {grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
+  .exam-confidence {gap:6px 10px}
+  .exam-review summary {gap:6px}
+}
