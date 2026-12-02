@@ -101,6 +101,20 @@ function setupHeader(id) {
     if(course.id===id) link.setAttribute('aria-current','page');
     nav.append(link);
   }
+  const active=nav.querySelector('[aria-current="page"]');
+  if(active) {
+    const strip=nav.parentElement;
+    // Reveal the current course after a deep link or rotation without moving the lesson.
+    const revealActive=()=>{
+      if(strip.scrollWidth<=strip.clientWidth) return;
+      const tab=active.getBoundingClientRect(), view=strip.getBoundingClientRect();
+      if(tab.left<view.left) strip.scrollLeft+=tab.left-view.left;
+      else if(tab.right>view.right) strip.scrollLeft+=tab.right-view.right;
+    };
+    const observer=new ResizeObserver(revealActive);
+    observer.observe(strip);
+    observer.observe(nav);
+  }
   if(id){
     document.getElementById('wiki-practice-link').href=window.IELectures.note(id);
     document.getElementById('wiki-quiz-link').href='/quiz.html?chapter='+id;

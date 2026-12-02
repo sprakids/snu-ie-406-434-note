@@ -193,6 +193,42 @@ html[data-theme=dark] .lecture-page {--point:#ffac80;--second:#87d8bf}
 .wiki-page-nav a {padding:.3rem 0}
 .wiki-page-nav a[rel="next"] {margin-inline-start:auto}
 
+@media screen and (max-width:864px), screen and (hover:none) and (pointer:coarse) {
+  .campus-home.lecture-page .chapter-bar {
+    flex-wrap:nowrap;
+    gap:8px;
+    padding:3px 8px;
+  }
+  .lecture-page .wiki-brand .campus-logo-link {min-height:44px}
+  .lecture-page .wiki-brand .campus-logo-art {width:114px;height:38px}
+  .lecture-page .wiki-brand .campus-brand-caption,
+  .lecture-page .header-actions > :is(.book-button,.theme-toggle) {display:none}
+
+  .campus-home.lecture-page .header-actions {
+    width:auto;
+    min-width:0;
+    flex:0 1 auto;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+  }
+  .lecture-page .header-actions::-webkit-scrollbar {display:none}
+  .lecture-page #wiki-courses {
+    flex:0 0 auto;
+    flex-wrap:nowrap;
+    width:max-content;
+    padding:2px 3px;
+    gap:1px;
+  }
+  .lecture-page #wiki-courses .wiki-tab {
+    min-width:44px;
+    min-height:44px;
+    padding:4px 6px;
+    font-size:12px;
+  }
+}
+
 @media print {
   body.lecture-page,.lecture-page .home-panel {display:block;height:auto;overflow:visible}
   .lecture-page .header-actions,.wiki-rail,.wiki-search,.wiki-end,.wiki-review {display:none}
