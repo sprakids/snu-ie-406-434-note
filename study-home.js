@@ -5,8 +5,14 @@
     for(const tab of tabs){
       const selected=tab.dataset.chapter===current;
       tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
-      const panel=document.getElementById(tab.getAttribute('aria-controls'));panel.hidden=!selected;
-      const frame=panel.querySelector('iframe');if(selected&&frame&&!frame.getAttribute('src'))frame.src=frame.dataset.src;
+      const panel=document.getElementById(tab.getAttribute('aria-controls'));
+      const opening=selected && panel.hidden;
+      panel.hidden=!selected;
+      const frame=panel.querySelector('iframe');
+      if(selected && frame){
+        if(!frame.getAttribute('src')) frame.src=frame.dataset.src;
+        else if(opening) frame.contentWindow?.dispatchEvent(new Event('study-note-open'));
+      }
     }
     const selected=current==='home'?tabs[1].dataset.chapter:current;
     document.getElementById('open-quiz').href='/quiz.html?chapter='+selected;

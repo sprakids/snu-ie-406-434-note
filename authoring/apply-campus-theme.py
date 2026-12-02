@@ -12,7 +12,7 @@ for path in ROOT.glob('*.html'):
     if path.name == 'index.html':
         classes = 'campus-home'
         logo = '<img class="campus-brand-logo" src="/assets/snu-ie-logo.jpg" width="210" height="70" alt="서울대학교 산업공학과">'
-        source = source.replace('<h1>산업공학의 이해 빈칸노트</h1>', '<h1 aria-label="산공이 학습">' + logo + '<span class="campus-brand-caption">산공이 학습</span></h1>')
+        source = source.replace('<h1>산업공학의 이해 빈칸노트</h1>', '<h1 aria-label="산업공학의 이해 학습">' + logo + '<span class="campus-brand-caption">산업공학의 이해 학습</span></h1>')
         source = re.sub(r'<img class="campus-brand-logo"[^>]*>', logo, source)
     elif path.name.startswith('chapter-'):
         classes = 'campus-note'
@@ -35,7 +35,7 @@ for path in ROOT.glob('*.html'):
         if path.name == 'index.html':
             source = source.replace(LOGO, LOGO_LINK, 1)
         elif path.name in ('quiz.html', 'multi.html'):
-            source = source.replace('<a class="site-name" href="/">산업공학의 이해 빈칸노트</a>', '<a class="site-name campus-logo-link" href="/" aria-label="메인 화면으로 이동">' + LOGO + '<span class="campus-brand-caption">산공이 학습</span></a>')
+            source = source.replace('<a class="site-name" href="/">산업공학의 이해 빈칸노트</a>', '<a class="site-name campus-logo-link" href="/" aria-label="메인 화면으로 이동">' + LOGO + '<span class="campus-brand-caption">산업공학의 이해 학습</span></a>')
         elif path.name.startswith('chapter-'):
             source = re.sub(r'<div class="mark">.*?</div>', lambda _: LOGO_LINK, source, count=1)
         elif path.name == 'textbook.html':
@@ -43,7 +43,7 @@ for path in ROOT.glob('*.html'):
         elif path.name == 'input-check.html':
             source = re.sub(r'(<body[^>]*>)', lambda m: m[1] + '<header class="campus-utility-header">' + LOGO_LINK + '</header>', source, count=1)
         else:
-            source = source.replace('<a class="brand" href="/">산업공학의 이해 빈칸노트</a>', '<a class="brand campus-logo-link" href="/" aria-label="메인 화면으로 이동">' + LOGO + '<span class="campus-brand-caption">산공이 학습</span></a>')
+            source = source.replace('<a class="brand" href="/">산업공학의 이해 빈칸노트</a>', '<a class="brand campus-logo-link" href="/" aria-label="메인 화면으로 이동">' + LOGO + '<span class="campus-brand-caption">산업공학의 이해 학습</span></a>')
     assert source.count('class="campus-brand-logo"') == 1 and 'aria-label="메인 화면으로 이동"' in source, path.name
     if 'class="campus-logo-art"' not in source:
         source = source.replace(LOGO, LOGO_ART, 1)

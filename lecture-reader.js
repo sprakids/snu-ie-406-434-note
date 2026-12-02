@@ -173,7 +173,7 @@ async function article(id,articles,objectives) {
   const pdf=n=>pdfURL(id,data.pdf,n,part);
   document.getElementById('wiki-source-link').href=window.IELectures.source(part?'ie03-part1':id,activePage);
   const title=window.IELectures.get(id).title+(part?' (Part1)':'');
-  document.title=cur.title+' | '+title+' | 산공이 학습';
+  document.title=cur.title+' | '+title+' | 산업공학의 이해 학습';
   const toBook=n=>`<a class="source-link" href="${bookURL(n)}" target="_blank" rel="noopener">교재 ${n}쪽 ↗</a>`;
   const pageLabel=n=>lessons[n-1].printed ? `슬라이드 ${lessons[n-1].printed} / PDF ${n}쪽` : `PPT ${n}쪽`;
   const slideWidth=part||id==='ie08'?672:1680;

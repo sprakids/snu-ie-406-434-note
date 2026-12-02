@@ -57,7 +57,7 @@ const PRESETS=[
  {name:'문장 복원',desc:'절반의 문장은 통째로, 나머지는 키워드 중심으로 복원합니다.',v:[100,100,100,100,50]},
  {name:'백지 복원',desc:'개념명·분류 제목·설명 문장을 모두 가립니다. 순서와 쪽수만 보고 내용을 복원하세요.',v:[100,100,100,100,100]}
 ];
-let cfg=Object.fromEntries(CATS.map((k,i)=>[k,PRESETS[1].v[i]])),seed=1,preset=2,view=DATA[0].id,showAnswers=false,reviewIds=new Set(),active=new Set(),storageOK=true,toastTimer;
+let cfg=Object.fromEntries(CATS.map((k,i)=>[k,PRESETS[1].v[i]])),seed=1,preset=2,view='all',showAnswers=false,reviewIds=new Set(),active=new Set(),storageOK=true,toastTimer;
 let state={values:{},checked:{},manual:{}};
 let inputSafety=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -188,6 +188,7 @@ function paint(b){const el=document.querySelector('[data-gap="'+b.id+'"]');if(!e
 function gradeOne(b){const v=state.values[b.id]||'';state.checked[b.id]=!v.trim()?'pending':isCorrect(b,v)?'correct':b.manual?(state.manual[b.id]||'review'):'wrong';paint(b);}
 function grade(bs){if(inputSafety?.deferAction(()=>grade(bs)))return;bs.forEach(gradeOne);save();updateStats();notify('채점 완료 · 정답 '+bs.filter(b=>state.checked[b.id]==='correct').length+' / 오답 '+bs.filter(b=>state.checked[b.id]==='wrong').length+' / 직접 확인 '+bs.filter(b=>state.checked[b.id]==='review').length);}
 function notify(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4500);}
+window.addEventListener('study-note-open', () => { if (view !== 'all') go('all'); });
 function go(id){view=id;showAnswers=false;if(id==='wrong')reviewIds=new Set(allBlanks.filter(b=>state.checked[b.id]==='wrong').map(b=>b.id));render();window.scrollTo({top:0,behavior:'smooth'});}
 function matchingPreset(){const i=PRESETS.findIndex(p=>CATS.every((k,j)=>p.v[j]===cfg[k]));return i<0?0:i+1;}
 function renderDifficulty(){preset=matchingPreset();$('level').value=preset||$('level').value||2;$('levelName').textContent=preset?String(preset).padStart(2,'0')+' / '+PRESETS[preset-1].name:'직접 조절';$('levelDesc').textContent=preset?PRESETS[preset-1].desc:'항목별 비율을 조합한 나만의 난도입니다.';$('level').setAttribute('aria-valuetext',preset?PRESETS[preset-1].name:'직접 조절');CATS.forEach(k=>{$('pct-'+k).value=cfg[k];$('num-'+k).value=cfg[k];});document.querySelectorAll('[data-preset]').forEach(b=>{b.classList.toggle('chosen',Number(b.dataset.preset)===preset);b.setAttribute('aria-pressed',String(Number(b.dataset.preset)===preset));});const full=allBlanks.filter(b=>active.has(b.id)&&b.kind==='sentence').length;$('density').textContent='전체 '+allItems.length+'개 학습 항목 · 현재 '+active.size+'칸 (문장 전체 '+full+'개 포함)';}
@@ -213,7 +214,7 @@ $('grade').onclick=()=>grade(visibleBlanks());$('reveal').onclick=()=>{showAnswe
 let pendingReset=null;
 function requestReset(scope){const ids=scope==='all'?null:visibleBlanks().map(b=>b.id);if(ids&&!ids.length){notify('현재 범위에 지울 빈칸이 없습니다.');return;}pendingReset={scope,ids};$('resetTitle').textContent=scope==='all'?'처음부터 다시 연습':'현재 범위 비우기';$('resetMessage').textContent=scope==='all'?'모든 단원·난도의 입력 답안, 직접 채점, 오답 기록을 지웁니다. 표시 중인 정답도 숨기고 첫 단원으로 돌아갑니다. 난도와 빈칸 위치는 유지합니다. 되돌릴 수 없으므로 필요한 기록은 먼저 저장해 주세요.':'현재 표시된 '+ids.length+'개 빈칸의 입력값과 채점 기록을 지웁니다. 다른 범위의 기록은 유지합니다.';$('resetConfirm').textContent=scope==='all'?'확인 · 전체 기록 지우기':'확인 · 현재 범위 지우기';$('resetPanel').hidden=false;$('resetCancel').focus();$('resetPanel').scrollIntoView({block:'center',behavior:'smooth'});}
 function cancelReset(){const scope=pendingReset?.scope;pendingReset=null;$('resetPanel').hidden=true;$(scope==='all'?'restart':'reset').focus();}
-function applyReset(){if(!pendingReset)return;const {scope,ids}=pendingReset;pendingReset=null;$('resetPanel').hidden=true;if(scope==='all'){state={values:{},checked:{},manual:{}};reviewIds=new Set();view=DATA[0].id;}else for(const id of ids){delete state.values[id];delete state.checked[id];delete state.manual[id];}showAnswers=false;document.body.classList.remove('answers-on','print-key');save();render();if(scope==='all')window.scrollTo({top:0,behavior:'smooth'});notify(scope==='all'?'전체 학습기록을 지웠습니다. 빈 답안으로 다시 연습하세요.':'현재 범위의 입력값과 정답 표시를 지웠습니다.');}
+function applyReset(){if(!pendingReset)return;const {scope,ids}=pendingReset;pendingReset=null;$('resetPanel').hidden=true;if(scope==='all'){state={values:{},checked:{},manual:{}};reviewIds=new Set();view='all';}else for(const id of ids){delete state.values[id];delete state.checked[id];delete state.manual[id];}showAnswers=false;document.body.classList.remove('answers-on','print-key');save();render();if(scope==='all')window.scrollTo({top:0,behavior:'smooth'});notify(scope==='all'?'전체 학습기록을 지웠습니다. 빈 답안으로 다시 연습하세요.':'현재 범위의 입력값과 정답 표시를 지웠습니다.');}
 $('restart').onclick=()=>requestReset('all');$('reset').onclick=()=>requestReset('current');$('resetCancel').onclick=cancelReset;$('resetConfirm').onclick=applyReset;
 $('resetPanel').addEventListener('keydown',e=>{if(e.key==='Escape')cancelReset();});
 $('expand').onclick=()=>document.querySelectorAll('.group').forEach(x=>x.open=true);$('collapse').onclick=()=>document.querySelectorAll('.group').forEach(x=>x.open=false);

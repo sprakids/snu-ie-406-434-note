@@ -12,7 +12,7 @@
   const input = $('answer-input');
   let bank, state, byId, renderedId = null, composing = false, lastComposition = 0, enterTicket = null, transition = 0;
   let pendingChoices = null, choiceTimer = null;
-  document.title = chapterLabel + ' 다지선다 | 산공이 학습';
+  document.title = chapterLabel + ' 다지선다 | 산업공학의 이해 학습';
   $('quiz-heading').textContent = chapterLabel + ' 다지선다';
   $('chapter-' + chapter).setAttribute('aria-current', 'page');
   $('notes-link').href = lecture ? IELectures.note(chapter) : '/#' + chapter;

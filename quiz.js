@@ -22,7 +22,7 @@
   }
   const storageKey = advanced ? 'snu-ie-advanced-'+chapter+'-v1' : 'snu-ie-ox-chapter-' + chapter + ([5, 6].includes(chapter) ? '-v2' : '-v1');
   let bank, state, byId;
-  document.title = chapterLabel + ' ' + modeName + ' | 산공이 학습';
+  document.title = chapterLabel + ' ' + modeName + ' | 산업공학의 이해 학습';
   $('quiz-heading').textContent = chapterLabel + ' ' + modeName;
   $('chapter-' + chapter).setAttribute('aria-current', 'page');
   $('notes-link').href = lecture ? IELectures.note(chapter) : '/#' + chapter;

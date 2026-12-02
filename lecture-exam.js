@@ -2,28 +2,26 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const key = 'snu-ie-lecture-exam-v1';
-  const confidenceValues = ['확실함', '헷갈림', '찍음'];
   const banks = new Map(), questions = new Map();
   let state, showAll = false;
   const shuffle = array => IEQuiz.shuffle(array);
   function newExam() {
     const courses = shuffle([...banks.keys()]);
     const ids = courses.flatMap((course,i) => shuffle(banks.get(course)).slice(0,i<6 ? 4 : 3));
-    return { ids:shuffle(ids), index:0, answers:{}, confidence:{}, submitted:false };
+    return { ids:shuffle(ids), index:0, answers:{}, submitted:false };
   }
-  const complete = id => typeof state.answers[id] === 'boolean' && confidenceValues.includes(state.confidence[id]);
+  const complete = id => typeof state.answers[id] === 'boolean';
   function restore() {
     let saved;
     try { saved=JSON.parse(localStorage.getItem(key)); } catch { /* Start a fresh paper. */ }
     if (!Array.isArray(saved?.ids) || saved.ids.length !== 30 || new Set(saved.ids).size !== 30 ||
       saved.ids.some(id=>!questions.has(id))) return newExam();
-    const answers={}, confidence={};
+    const answers={};
     for (const id of saved.ids) {
       if(typeof saved.answers?.[id]==='boolean') answers[id]=saved.answers[id];
-      if(confidenceValues.includes(saved.confidence?.[id])) confidence[id]=saved.confidence[id];
     }
     return {ids:saved.ids, index:Number.isInteger(saved.index) && saved.index>=0 && saved.index<30 ? saved.index : 0,
-      answers, confidence, submitted:saved.submitted === true && saved.ids.every(id=>id in answers && id in confidence)};
+      answers, submitted:saved.submitted === true && saved.ids.every(id=>id in answers)};
   }
   function save() {
     try { localStorage.setItem(key,JSON.stringify(state)); }
@@ -48,11 +46,10 @@
     $('exam-position').textContent='문제 '+(state.index+1)+' / 30';
     $('exam-question').textContent=q.statement; renderLectureFigure($('exam-figure'),q.figure);
     for(const el of document.querySelectorAll('[data-answer]')) selectButton(el, state.answers[id] === (el.dataset.answer === 'true'));
-    for(const el of document.querySelectorAll('[data-confidence]')) selectButton(el, state.confidence[id] === el.dataset.confidence);
     $('exam-prev').disabled=state.index===0; $('exam-next').disabled=state.index===29;
     [...$('exam-nav').children].forEach((el,i)=>{
       const filled=complete(state.ids[i]); el.classList.toggle('filled',filled);
-      el.setAttribute('aria-label',(i+1)+'번 '+(filled?'작성 완료':'작성 중 또는 미작성'));
+      el.setAttribute('aria-label',(i+1)+'번 '+(filled?'작성 완료':'미작성'));
       el.setAttribute('aria-current',String(i===state.index));
     });
   }
@@ -68,7 +65,7 @@
     const title = document.createElement('span');
     const preview = element('span', q.statement);
     preview.className = 'exam-review-preview';
-    const meta = element('span', (right?'정답':'오답')+' / '+state.confidence[id]);
+    const meta = element('span', right?'정답':'오답');
     meta.className = 'exam-review-meta';
     title.append(preview, meta);
     summary.append(number, title);
@@ -100,26 +97,23 @@
   function renderResult() {
     $('exam-paper').hidden=true; $('exam-result').hidden=false;
     $('exam-message').textContent='';
-    const wrong=state.ids.filter(id=>state.answers[id]!==questions.get(id).answer);
-    const guessed=state.ids.filter(id=>state.answers[id]===questions.get(id).answer && state.confidence[id]==='찍음');
-    $('exam-score').textContent='30문제 중 '+(30-wrong.length)+'문제 정답';
-    $('exam-summary').textContent='오답 '+wrong.length+'문제, 찍어서 맞힌 문제 '+guessed.length+'문제';
-    const flagged=new Set([...wrong,...guessed]);
-    const items=state.ids.flatMap((id,i)=>showAll||flagged.has(id) ? [solution(questions.get(id),i)] : []);
-    $('exam-solutions').replaceChildren(...(items.length?items:[element('p','오답과 찍어서 맞힌 문제가 없습니다.')]));
+    const wrong=new Set(state.ids.filter(id=>state.answers[id]!==questions.get(id).answer));
+    $('exam-score').textContent='30문제 중 '+(30-wrong.size)+'문제 정답';
+    $('exam-summary').textContent='오답 '+wrong.size+'문제';
+    const items=state.ids.flatMap((id,i)=>showAll||wrong.has(id) ? [solution(questions.get(id),i)] : []);
+    $('exam-solutions').replaceChildren(...(items.length?items:[element('p','30문제를 모두 맞혔습니다.')]));
     selectButton($('exam-flagged'), !showAll); selectButton($('exam-all'), showAll);
   }
-  for(const btn of document.querySelectorAll('[data-answer],[data-confidence]')) btn.onclick=()=>{
+  for(const btn of document.querySelectorAll('[data-answer]')) btn.onclick=()=>{
     if(!state || state.submitted) return;
     const id=state.ids[state.index];
-    if(btn.hasAttribute('data-answer')) state.answers[id]=btn.dataset.answer==='true';
-    else state.confidence[id]=btn.dataset.confidence;
+    state.answers[id]=btn.dataset.answer==='true';
     save(); renderPaper();
   };
   $('exam-prev').onclick=()=>move(state.index-1); $('exam-next').onclick=()=>move(state.index+1);
   $('exam-submit').onclick=()=>{
     const missing=state.ids.findIndex(id=>!complete(id));
-    if(missing>=0) { move(missing); $('exam-message').textContent=(missing+1)+'번의 답과 확신 정도를 모두 선택해 주세요.'; return; }
+    if(missing>=0) { move(missing); $('exam-message').textContent=(missing+1)+'번 문제의 O 또는 X를 선택해 주세요.'; return; }
     state.submitted=true; showAll=false; save(); renderResult(); $('exam-score').focus();
   };
   $('exam-all').onclick=()=>{showAll=true;renderResult();};

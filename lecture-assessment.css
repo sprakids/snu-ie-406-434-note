@@ -8,9 +8,8 @@
 .exam-mode-nav a {margin-right:.4rem}
 #exam-message:empty {display:none}
 .campus-quiz .exam-progress {grid-template-columns:auto minmax(0,1fr)}
-.exam-confidence,.exam-result-head,.exam-paper-tools {display:flex;align-items:center;justify-content:space-between;gap:12px}
-.exam-confidence {justify-content:flex-start;flex-wrap:wrap;margin-top:20px}
-#confidence-label,.exam-review-meta {color:var(--campus-muted);font-size:12px}
+.exam-result-head,.exam-paper-tools {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.exam-review-meta {color:var(--campus-muted);font-size:12px}
 body.campus-quiz .exam-segments[data-glass-group] {display:inline-flex;gap:2px;max-width:100%;padding:3px;border-radius:12px}
 .campus-quiz .exam-segments button {min-height:40px;min-width:58px;padding:6px 13px;font-size:12px;white-space:nowrap}
 #exam-paper .question-nav button {flex:0 1 auto}
@@ -46,6 +45,5 @@ html[data-theme=dark] .campus-quiz #exam-submit {color:var(--campus-menu)}
   #exam-sheet {grid-area:1/1/2/-1}
   #exam-submit {grid-area:1/2;align-self:start}
   .exam-nav {grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
-  .exam-confidence {gap:6px 10px}
   .exam-review summary {gap:6px}
 }

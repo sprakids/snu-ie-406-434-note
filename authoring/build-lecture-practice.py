@@ -105,7 +105,8 @@ def note(key, course, sections):
     # Existing standalone bookmarks should open the same tabbed view as course cards.
     text = text.replace('<head>', f'<head><script>if(window.self===window.top)location.replace("/lecture-practice.html#{key}");</script>', 1)
     slot('<details class="footnote">','</details>', f'<details class="footnote"><summary>자료 출처와 채점 안내</summary><p>{FILES[course["id"]-1]}.pdf. 슬라이드 번호는 표지를 포함한 PDF 페이지입니다. 나열형 빈칸은 순서를 바꾸어 입력해도 채점됩니다.</p>')
-    text = text.replace("view='ch8'","view=DATA[0].id").replace('ie8-9-cloze-v1',key+'-lecture-cloze-v1').replace('8~9장_빈칸노트_',key+'_빈칸노트_')
+    text = text.replace("view='ch8'","view='all'").replace("view=DATA[0].id","view='all'").replace('ie8-9-cloze-v1',key+'-lecture-cloze-v1').replace('8~9장_빈칸노트_',key+'_빈칸노트_')
+    text = text.replace('function go(id)', "window.addEventListener('study-note-open', () => { if (view !== 'all') go('all'); });\nfunction go(id)")
     slot('// Registered aliases from the supplied','function termKey','const synonymGroups=[];\n')
     slot('function parts(', 'function row(', (HERE/'lecture-note-terms.js').read_text(encoding='utf-8')+'\n')
     # Keep each answer's original ID and source page. Present child rows in the
@@ -211,7 +212,7 @@ def content(course):
 def hub(stats):
     # Reuse the live home shell and its actual textbook card, tab and panel markup.
     html = (ROOT / 'index.html').read_text(encoding='utf-8')
-    html = re.sub(r'<title>.*?</title>', '<title>강의별 문제 풀기 | 산공이 학습</title>', html, count=1)
+    html = re.sub(r'<title>.*?</title>', '<title>강의별 문제 풀기 | 산업공학의 이해 학습</title>', html, count=1)
     description = 'IE01~IE08에서 공부할 강의를 고르고 빈칸, 기본 OX, 심화 OX, 사례형 다지선다를 풀어 보세요.'
     html = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{description}">', html, count=1)
     html = html.replace('href="/lecture-practice.html">강의별 문제</a>', 'href="/">교재 학습</a>', 1)
