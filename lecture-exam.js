@@ -66,6 +66,10 @@
     const title = document.createElement('span');
     const preview = element('span', q.statement);
     preview.className = 'exam-review-preview';
+    if (q.fault) {
+      const at = q.statement.lastIndexOf(q.fault);
+      if (at >= 0) preview.replaceChildren(q.statement.slice(0, at), element('mark', q.fault), q.statement.slice(at + q.fault.length));
+    }
     const meta = element('span', right?'정답':'오답');
     meta.className = 'exam-review-meta';
     title.append(preview, meta);
@@ -73,17 +77,11 @@
     const feedback = document.createElement('div');
     feedback.className = right ? 'feedback' : 'feedback wrong';
     item.append(summary, feedback);
-    const statement=element('p',q.statement);
-    if(q.fault) {
-      const at=q.statement.lastIndexOf(q.fault);
-      if(at>=0) statement.replaceChildren(q.statement.slice(0,at),element('mark',q.fault),q.statement.slice(at+q.fault.length));
-    }
     if (q.stem) feedback.append(element('p', q.stem));
     if(q.figure) {
       const figure=document.createElement('figure'); figure.className='lecture-figure';
       renderLectureFigure(figure,q.figure); feedback.append(figure);
     }
-    feedback.append(statement);
     const verdict = element('h3','내 답 '+(state.answers[id]?'O':'X')+' / 정답 '+(q.answer?'O':'X'));
     feedback.prepend(verdict);
     for (const [heading, text] of [['핵심 개념', q.conceptExplanation], ['판정 근거', q.explanation],
