@@ -22,6 +22,7 @@
   }
   const storageKey = advanced ? 'snu-ie-advanced-'+chapter+'-v1' : 'snu-ie-ox-chapter-' + chapter + ([5, 6].includes(chapter) ? '-v2' : '-v1');
   let bank, state, byId;
+  const historicalQuestions = new Map();
   document.title = chapterLabel + ' ' + modeName + ' | 산업공학의 이해 학습';
   $('quiz-heading').textContent = chapterLabel + ' ' + modeName;
   $('chapter-' + chapter).setAttribute('aria-current', 'page');
@@ -33,6 +34,15 @@
     $('save-status').classList.add('storage-warning');
   }
   function save() {
+    if (advanced) {
+      for (const [id, currentEdition] of historicalQuestions) {
+        if (!core.answered(state.answers, id)) {
+          Object.assign(byId.get(id), currentEdition);
+          historicalQuestions.delete(id);
+        }
+      }
+      state.previousEditionIds = [...historicalQuestions.keys()];
+    }
     try { localStorage.setItem(storageKey, JSON.stringify(state)); }
     catch { storageWarning(); }
   }
@@ -52,9 +62,10 @@
     const pages = [...new Set(q.page.match(/\d+/g) || [])];
     $('source-links').replaceChildren(...pages.map(page => {
       const a = document.createElement('a');
+      const label = q.printedPages?.[page] ? chapter.toUpperCase() + ' 슬라이드 ' + q.printedPages[page] + ' / PDF ' + page + '쪽' : sourceLabel(page);
       a.href = sourceUrl(page);
-      a.target = '_blank'; a.rel = 'noopener'; a.textContent = sourceLabel(page) + ' ↗';
-      a.setAttribute('aria-label', sourceLabel(page) + ' 열기 (새 탭)');
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = label + ' ↗';
+      a.setAttribute('aria-label', label + ' 열기 (새 탭)');
       return a;
     }));
     $('book-link').href = sourceUrl(pages[0]);
@@ -75,6 +86,8 @@
     $('question-kind').textContent = q.kind === 'application' ? '공식 적용 연습' : '개념 확인';
     $('question-path').textContent = [q.sectionTitle, ...q.path].join(' › ');
     $('question-topic').textContent = q.topic;
+    $('question-stem').hidden = !q.stem;
+    $('question-stem').textContent = q.stem || '';
     $('question-statement').textContent = q.statement;
     window.renderLectureFigure($('lecture-figure'), q.figure);
     if (q.figure) $('question-kind').textContent = '자료 해석';
@@ -92,6 +105,21 @@
     $('feedback').classList.toggle('wrong', done && choice !== q.answer);
     $('feedback-title').textContent = done ? (choice === q.answer ? '정답입니다.' : '다시 확인해 보세요.') + ' 정답 ' + (q.answer ? 'O' : 'X') : '';
     $('explanation').textContent = done ? (q.fault ? '틀린 부분 ‘' + q.fault + '’. ' : '') + q.explanation : '';
+    if (done && q.conceptExplanation) {
+      const parts = [['핵심 개념', q.conceptExplanation], ['판정 근거', q.explanation]];
+      if (q.fault) parts.push(['틀린 부분', q.fault], ['올바른 진술', q.correctedStatement]);
+      $('explanation').replaceChildren(...parts.flatMap(([heading, value]) => {
+        const label = document.createElement('strong'), paragraph = document.createElement('p');
+        label.textContent = heading; paragraph.textContent = value;
+        return [label, paragraph];
+      }));
+    }
+    if (done && q.solutionFigure) {
+      const figure = document.createElement('figure');
+      figure.className = 'lecture-figure';
+      window.renderLectureFigure(figure, q.solutionFigure);
+      $('explanation').append(figure);
+    }
     $('application-note').hidden = q.kind !== 'application';
     $('position').value = index + 1; $('position').max = state.deck.length;
     $('previous').disabled = index <= 0; $('next').disabled = index >= state.deck.length - 1;
@@ -153,6 +181,15 @@
       byId = new Map(bank.questions.map(q => [q.id, q]));
       let saved;
       try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { storageWarning(); }
+      if (advanced && saved) {
+        const legacyIds = new Set(saved.bankVersion === 1 ? Object.keys(saved.answers || {}) : saved.previousEditionIds || []);
+        for (const q of bank.questions) {
+          if (!q.previous || !legacyIds.has(q.id) || !core.answered(saved.answers || {}, q.id)) continue;
+          historicalQuestions.set(q.id, { ...q });
+          Object.assign(q, q.previous, { conceptExplanation: '', correctedStatement: '' });
+        }
+        if (saved.bankVersion === 1) saved.bankVersion = bank.version;
+      }
       state = core.rebuild(bank, core.restore(bank, saved));
       if (advanced && bank.questions.some(q => q.figure)) {
         const count = bank.questions.filter(q => q.figure).length;

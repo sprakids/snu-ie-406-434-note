@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import sys
 from lecture_banks import build as build_banks, phrasing
 import re
 
@@ -128,7 +129,7 @@ def note(key, course, sections):
     write('chapter-'+key+'.html',text)
 
 
-def content(course):
+def content(course, advanced_only=False):
     key = 'ie%02d'%course['id']
     doc = FILES[course['id']-1]+'.pdf'
     sections, questions = [], []
@@ -201,11 +202,16 @@ def content(course):
                     sections=[{k:s[k] for k in ('id','title','page')} for s in sections])
     advanced, cases = build_banks(course, sections, terms_by_section)
     for prefix, deck in [('quiz', questions), ('advanced', advanced), ('multi', cases)]:
+        if advanced_only and prefix != 'advanced':
+            continue
         bank = dict(metadata, questionCount=len(deck), itemCount=len(deck), questions=deck)
+        if prefix == 'advanced':
+            bank['version'] = 2
         if prefix == 'multi':
             bank.update(format='case-v1', version=2)
         write(f'{prefix}-data-{key}.json', encode(bank)+'\n')
-    note(key,course,sections)
+    if not advanced_only:
+        note(key,course,sections)
     return len(questions),len(advanced),len(cases)
 
 
@@ -302,7 +308,9 @@ def hub(stats):
 
 
 if __name__=='__main__':
-    totals=[content(course) for course in SOURCE]
-    hub(totals)
+    advanced_only = '--advanced-only' in sys.argv[1:]
+    totals = [content(course, advanced_only) for course in SOURCE]
+    if not advanced_only:
+        hub(totals)
     print('Basic OX / advanced OX / case questions per course:',totals)
 

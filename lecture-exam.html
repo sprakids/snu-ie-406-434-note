@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/quiz.css?v=retry-20261023">
   <script defer src="/quiz-core.js?v=retry-20261023"></script>
   <script defer src="/lecture-figures.js"></script>
+  <script defer src="/lecture-exam-selection.js"></script>
   <script defer src="/lecture-exam.js"></script>
 <link rel="stylesheet" href="/site-info.css"><script defer src="/site-info.js"></script><link rel="stylesheet" href="/campus.css"><link rel="stylesheet" href="/campus-effects.css"><script defer src="/campus-effects.js"></script><script defer src="/campus-navigation.js"></script><link rel="stylesheet" href="/campus-theme.css"><script defer src="/campus-curves.js"></script><link rel="stylesheet" href="/lecture-assessment.css"></head>
 <body class="campus-quiz">
@@ -18,7 +19,7 @@
   <main>
     <section class="intro" aria-labelledby="exam-title">
       <div><h1 id="exam-title">전 범위 실전 모의고사</h1>
-        <p>IE01~IE08에서 출제되는 OX 30문항입니다. 각 문항에서 O 또는 X를 선택한 뒤 답안을 제출하세요.</p>
+        <p>다음 30개의 진술에 대하여 옳으면 O, 틀리면 X를 선택하시오. 자료가 제시된 문항은 해당 자료와 주어진 조건을 바탕으로 판단하시오.</p>
       </div>
     </section>
     <p id="exam-message" role="status">문제를 불러오는 중입니다…</p>
@@ -30,12 +31,12 @@
       </div>
       <article class="question-card" aria-labelledby="exam-question">
         <div class="question-top"><span id="exam-position"></span></div>
-        <p class="prompt">다음 설명은 옳을까요?</p>
-        <h2 id="exam-question" tabindex="-1"></h2>
+        <p id="exam-stem" hidden></p>
         <figure id="exam-figure" class="lecture-figure" hidden></figure>
+        <h2 id="exam-question" tabindex="-1"></h2>
         <div class="choices" aria-label="OX 답 선택" role="group">
-          <button type="button" data-answer="true" aria-pressed="false"><strong>O</strong><span>맞아요</span></button>
-          <button type="button" data-answer="false" aria-pressed="false"><strong>X</strong><span>아니에요</span></button>
+          <button type="button" data-answer="true" aria-pressed="false"><strong>O</strong></button>
+          <button type="button" data-answer="false" aria-pressed="false"><strong>X</strong></button>
         </div>
         <div class="question-nav"><button type="button" id="exam-prev">← 이전 문제</button><button type="button" id="exam-next">다음 문제 →</button></div>
       </article>

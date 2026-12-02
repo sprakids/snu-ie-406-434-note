@@ -1,4 +1,5 @@
 """Compile reviewed concept contrasts, paired case conditions and figure-reading tasks."""
+from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
@@ -50,55 +51,66 @@ def page(chapter, pages):
     return value
 
 
+def reviewed_questions(key, titles, terms):
+    """Read complete, independently keyed exam statements in their published order."""
+    slots = {f'{row_id}:{slot}': (term, sid, slide)
+             for term, locations in terms.items() for sid, slide, _, row_id, slot in locations}
+    slides = json.loads((DATA.parents[1] / 'assets' / 'lectures' / key / 'lessons.json').read_text(encoding='utf8'))
+    revisions = json.loads((DATA / 'exam-v1-revisions.json').read_text(encoding='utf8'))
+    charts = {}
+    for (sid, slide, kind, caption, columns, cells), (stem,) in groups('charts.txt'):
+        if sid in titles:
+            figure = dict(type=kind, caption=caption, columns=columns.split(','),
+                          rows=[row.split(',') for row in cells.split(';')])
+            assert all(len(row) == len(figure['columns']) for row in figure['rows'])
+            charts[sid] = (slide, stem, figure)
+
+    result = []
+    for (concept, definition), lines in groups('concepts-' + key[2:] + '.txt'):
+        for line in lines:
+            qid, slot, topic, verdict, skill, statement, fault, correction, reason = line.split('|')
+            answer = verdict == 'O'
+            assert verdict in ('O', 'X') and qid.startswith(key + '-adv-')
+            assert definition and reason and statement and (not fault and not correction if answer else
+                    fault and fault in statement and correction and correction != statement), qid
+            if slot.startswith('figure:'):
+                sid = slot.split(':')[1]
+                slide, stem, figure = charts[sid]
+                extra = dict(kind='figure', figure=figure, stem=stem, stimulusId=key+'-chart-'+sid)
+            else:
+                term, sid, slide = slots.pop(slot)
+                assert topic == term, qid
+                extra = dict(kind='concept', sourceSlot=slot)
+            physical = page(key, slide)
+            printed = {n:slides[int(n)-1].get('printed') for n in physical.split('–')} if key == 'ie08' else {}
+            index = len(result)
+            q = dict(id=qid, itemId=qid, chapter=key, sectionId=sid, sectionTitle=titles[sid], path=[],
+                     topic=topic, keywords=[topic], page=physical, printedPages=printed,
+                     statement=statement, answer=answer, fault=fault, correctedStatement=correction or statement,
+                     conceptId=concept, conceptExplanation=definition, explanation=reason, skill=skill,
+                     order=index, itemOrder=index, sourceRow=0, **extra)
+            if slot == 'figure:8-5':
+                previous = Decimal(0)
+                probabilities = []
+                for quantity, cumulative in figure['rows']:
+                    value = Decimal(cumulative)
+                    probabilities.append([quantity, cumulative, str(value - previous)])
+                    previous = value
+                q['solutionFigure'] = dict(type='table', caption='누적확률의 차이로 구한 수요별 확률',
+                    columns=['수요(부)', '누적확률', '해당 수요의 확률'], rows=probabilities)
+            if qid in revisions:
+                q['previous'] = revisions[qid]
+            result.append(q)
+    assert not slots and len({q['id'] for q in result}) == len(result)
+    return result
+
+
 def build(course, sections, terms):
     key = 'ie%02d' % course['id']
     num = key[2:]
     titles = {s['id']: s['title'] for s in sections}
-    advanced, cases = [], []
-    remaining = {term:locations.copy() for term, locations in terms.items()}
-    entries = [line.split('|', 2) for line in (DATA / f'concepts-{num}.txt').read_text(encoding='utf8').splitlines()]
-    entries = [(None, *entry) for entry in entries]
-    repeats = (DATA / 'repeated-concepts.txt').read_text(encoding='utf8').splitlines()
-    entries += [line.split('|', 3) for line in repeats if line.startswith(str(course['id'])+'-')]
-    odds = [i % 2 == 0 for i in range(len(entries))]
-    random.Random(key + '/concepts').shuffle(odds)
-
-    def claim(sid, slide, term, template, reason, answer, figure=None):
-        correct = phrasing(template, 0)
-        statement = phrasing(template, int(not answer))
-        item = dict(chapter=key, sectionId=sid, sectionTitle=titles[sid], path=[], topic=term,
-                    page=page(key, slide), keywords=[term], statement=statement, answer=answer,
-                    kind='figure' if figure else 'concept', fault='' if answer else CONTRAST.search(template)[2],
-                    explanation=correct + (' ' + reason if reason else ''))
-        item['id'] = f'{key}-adv-{fingerprint(sid, term, statement, answer, figure)}'
-        if figure:
-            item['figure'] = figure
-        return item
-
-    for (expected_row, term, template, *extra), answer in zip(entries, odds):
-        sid, slide, row, source_row, slot = remaining[term].pop(0)
-        assert expected_row is None or expected_row == source_row
-        if not remaining[term]:
-            del remaining[term]
-        reason = extra[0] if extra else row
-        advanced.append(dict(claim(sid, slide, term, template, reason, answer), sourceSlot=f'{source_row}:{slot}'))
-    assert not remaining, list(remaining)
-    for head, lines in groups('charts.txt'):
-        sid, slide, kind, caption, columns, cells = head
-        if sid not in titles:
-            continue
-        figure = dict(type=kind, caption=caption, columns=columns.split(','), rows=[r.split(',') for r in cells.split(';')])
-        assert all(len(r) == len(figure['columns']) for r in figure['rows'])
-        for i, line in enumerate(lines):
-            template, reason = line.split('|')
-            advanced.append(claim(sid, slide, titles[sid], template, reason, (i+course['id'])%2==0, figure))
-    def source_order(q):
-        coordinates = q.get('sourceSlot', '0-0-999:0').replace(':','-').split('-')
-        return list(titles).index(q['sectionId']), int(coordinates[2]), int(coordinates[3])
-    advanced.sort(key=source_order)
-    for i, q in enumerate(advanced):
-        q.update(order=i, itemOrder=i, itemId=q['id'], sourceRow=0)
-
+    advanced = reviewed_questions(key, titles, terms)
+    cases = []
     notes = dict(line.split('|',1) for line in (DATA / 'case-notes.txt').read_text(encoding='utf8').splitlines())
     figures = json.loads((DATA / 'case-figures.json').read_text(encoding='utf8'))
     families = groups(f'cases-{num}.txt')

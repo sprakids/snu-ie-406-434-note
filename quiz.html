@@ -42,10 +42,11 @@
       <p class="breadcrumb" id="question-path"></p>
       <div class="topic-row"><p class="topic" id="question-topic"></p><div class="source-links" id="source-links" aria-label="문제의 교재 출처"></div></div>
       <p class="prompt">다음 설명은 옳을까요?</p>
-      <h2 id="question-statement" tabindex="-1"></h2>
+      <p id="question-stem" hidden></p>
       <figure id="lecture-figure" class="lecture-figure" hidden></figure>
+      <h2 id="question-statement" tabindex="-1"></h2>
       <div class="choices" role="group" aria-label="OX 답 선택"><button id="choose-o" type="button" data-choice="true"><strong>O</strong><span>맞아요</span></button><button id="choose-x" type="button" data-choice="false"><strong>X</strong><span>아니에요</span></button></div>
-      <section id="feedback" class="feedback" aria-live="polite" hidden><h3 id="feedback-title"></h3><p class="feedback-label">교재에 따른 해설</p><p id="explanation"></p><div class="keywords" id="keywords" aria-label="관련 키워드"></div><p class="application-note" id="application-note" hidden>이 문항의 수치는 교재 공식을 적용하기 위해 새로 만든 연습 조건입니다.</p></section>
+      <section id="feedback" class="feedback" aria-live="polite" hidden><h3 id="feedback-title"></h3><p class="feedback-label">교재에 따른 해설</p><div id="explanation"></div><div class="keywords" id="keywords" aria-label="관련 키워드"></div><p class="application-note" id="application-note" hidden>이 문항의 수치는 교재 공식을 적용하기 위해 새로 만든 연습 조건입니다.</p></section>
       <div class="question-nav"><button id="previous" type="button" disabled>← 이전 문제</button><form id="jump-form"><label for="position">문제 번호</label><input id="position" type="number" min="1" value="1" inputmode="numeric" required><button type="submit">이동</button></form><button id="next" type="button" disabled>다음 문제 →</button></div>
     </article>
     <section class="completion" id="completion" hidden><h2>이 목록을 모두 풀었습니다.</h2><p id="completion-text"></p><button id="review-wrong" type="button">이 장 오답 모아 보기</button></section>

@@ -6,10 +6,9 @@
   let state, showAll = false;
   const shuffle = array => IEQuiz.shuffle(array);
   function newExam() {
-    const courses = shuffle([...banks.keys()]);
-    const ids = courses.flatMap((course,i) => shuffle(banks.get(course)).slice(0,i<6 ? 4 : 3));
-    return { ids:shuffle(ids), index:0, answers:{}, submitted:false };
+    return { ids: IELectureExam.selectPaper(banks, shuffle), edition: 2, index: 0, answers: {}, submitted: false };
   }
+  const question = id => IELectureExam.questionForEdition(questions.get(id), state.edition);
   const complete = id => typeof state.answers[id] === 'boolean';
   function restore() {
     let saved;
@@ -20,7 +19,7 @@
     for (const id of saved.ids) {
       if(typeof saved.answers?.[id]==='boolean') answers[id]=saved.answers[id];
     }
-    return {ids:saved.ids, index:Number.isInteger(saved.index) && saved.index>=0 && saved.index<30 ? saved.index : 0,
+    return {ids:saved.ids, edition:saved.edition === 2 ? 2 : 1, index:Number.isInteger(saved.index) && saved.index>=0 && saved.index<30 ? saved.index : 0,
       answers, submitted:saved.submitted === true && saved.ids.every(id=>id in answers)};
   }
   function save() {
@@ -37,13 +36,15 @@
     button.setAttribute('aria-pressed', String(selected));
   }
   function renderPaper() {
-    const id=state.ids[state.index], q=questions.get(id);
+    const id=state.ids[state.index], q=question(id);
     $('exam-paper').hidden=false; $('exam-result').hidden=true;
     const count = state.ids.filter(complete).length;
     $('exam-progress').value = count;
     $('exam-count').textContent = count+' / '+state.ids.length;
     $('exam-message').textContent = '';
     $('exam-position').textContent='문제 '+(state.index+1)+' / 30';
+    $('exam-stem').hidden = !q.stem;
+    $('exam-stem').textContent = q.stem || '';
     $('exam-question').textContent=q.statement; renderLectureFigure($('exam-figure'),q.figure);
     for(const el of document.querySelectorAll('[data-answer]')) selectButton(el, state.answers[id] === (el.dataset.answer === 'true'));
     $('exam-prev').disabled=state.index===0; $('exam-next').disabled=state.index===29;
@@ -77,19 +78,30 @@
       const at=q.statement.lastIndexOf(q.fault);
       if(at>=0) statement.replaceChildren(q.statement.slice(0,at),element('mark',q.fault),q.statement.slice(at+q.fault.length));
     }
-    feedback.append(statement);
+    if (q.stem) feedback.append(element('p', q.stem));
     if(q.figure) {
       const figure=document.createElement('figure'); figure.className='lecture-figure';
       renderLectureFigure(figure,q.figure); feedback.append(figure);
     }
+    feedback.append(statement);
     const verdict = element('h3','내 답 '+(state.answers[id]?'O':'X')+' / 정답 '+(q.answer?'O':'X'));
     feedback.prepend(verdict);
-    const label = element('p', '판정 근거');
-    label.className = 'feedback-label';
-    feedback.append(label, element('p',q.explanation));
+    for (const [heading, text] of [['핵심 개념', q.conceptExplanation], ['판정 근거', q.explanation],
+      ['올바른 진술', !q.answer && q.correctedStatement]]) {
+      if (!text) continue;
+      const label = element('p', heading);
+      label.className = 'feedback-label';
+      feedback.append(label, element('p',text));
+    }
+    if (q.solutionFigure) {
+      const table = document.createElement('figure');
+      table.className = 'lecture-figure';
+      renderLectureFigure(table, q.solutionFigure);
+      feedback.append(table);
+    }
     const links=document.createElement('div'); links.className='source-links';
     for(const p of new Set(q.page.match(/\d+/g))) {
-      const a=element('a',q.chapter.toUpperCase()+' 슬라이드 '+p+' ↗');
+      const a=element('a',q.chapter.toUpperCase()+' 슬라이드 '+(q.printedPages?.[p] || p)+(q.printedPages?.[p] ? ' / PDF '+p+'쪽' : '')+' ↗');
       a.href=IELectures.source(q.chapter,p); a.target='_blank'; a.rel='noopener'; links.append(a);
     }
     feedback.append(links); return item;
@@ -97,10 +109,10 @@
   function renderResult() {
     $('exam-paper').hidden=true; $('exam-result').hidden=false;
     $('exam-message').textContent='';
-    const wrong=new Set(state.ids.filter(id=>state.answers[id]!==questions.get(id).answer));
+    const wrong=new Set(state.ids.filter(id=>state.answers[id]!==question(id).answer));
     $('exam-score').textContent='30문제 중 '+(30-wrong.size)+'문제 정답';
     $('exam-summary').textContent='오답 '+wrong.size+'문제';
-    const items=state.ids.flatMap((id,i)=>showAll||wrong.has(id) ? [solution(questions.get(id),i)] : []);
+    const items=state.ids.flatMap((id,i)=>showAll||wrong.has(id) ? [solution(question(id),i)] : []);
     $('exam-solutions').replaceChildren(...(items.length?items:[element('p','30문제를 모두 맞혔습니다.')]));
     selectButton($('exam-flagged'), !showAll); selectButton($('exam-all'), showAll);
   }
@@ -127,7 +139,7 @@
         if(!response.ok) throw Error('Cannot load '+course.id);
         const bank=await response.json();
         if(bank.chapter!==course.id || bank.questions.length<4) throw Error('Incomplete bank');
-        banks.set(course.id,bank.questions.map(q=>q.id)); bank.questions.forEach(q=>questions.set(q.id,q));
+        banks.set(course.id,bank.questions); bank.questions.forEach(q=>questions.set(q.id,q));
       }));
       for(let i=0;i<30;i++) {
         const btn=element('button',String(i+1));btn.type='button';btn.onclick=()=>{ $('exam-sheet').open=false; move(i); };$('exam-nav').append(btn);
