@@ -422,7 +422,9 @@
         "related": [
           "ie03/solver",
           "ie04/opportunity"
-        ]
+        ],
+        "lab": "shadowPrice",
+        "labPage": 20
       },
       {
         "slug": "model-types",
@@ -478,7 +480,9 @@
         "related": [
           "ie03/probability",
           "ie03/interval"
-        ]
+        ],
+        "lab": "sampleMeans",
+        "labPage": 39
       },
       {
         "slug": "simulation",
@@ -1168,5 +1172,137 @@
       }
     ],
     "pdf": "IE07-Production-System.pdf"
+  },
+  "ie08": {
+    "groups": [
+      "공급과 생산성",
+      "변동성과 대기",
+      "수요예측과 재고",
+      "가격과 수익경영"
+    ],
+    "topics": [
+      {
+        "slug": "operations",
+        "title": "수요와 공급의 불일치",
+        "lead": "내일 몇 개를 만들지 정하려면 덜 만들었을 때와 더 만들었을 때의 손실을 각각 계산해야 합니다.",
+        "related": [
+          "ie01/system",
+          "ie08/capacity"
+        ]
+      },
+      {
+        "slug": "capacity",
+        "title": "병목과 라인밸런싱",
+        "lead": "작업자 세 명이 한 줄에서 일할 때 완제품이 나오는 속도는 어느 작업장에서 결정될까요?",
+        "related": [
+          "ie07/line-balance",
+          "ie08/operations"
+        ]
+      },
+      {
+        "slug": "batch",
+        "title": "묶음처리와 준비시간",
+        "lead": "기계를 전환하는 데 10분이 걸린다면 한 번에 몇 개씩 만드는 편이 좋을까요?",
+        "related": [
+          "ie07/production-types",
+          "ie08/capacity"
+        ]
+      },
+      {
+        "slug": "logistics",
+        "title": "일정계획과 운송 네트워크",
+        "lead": "같은 작업과 이동 경로를 두고도 목표가 바뀌면 다른 해를 고르게 됩니다.",
+        "related": [
+          "ie03/network",
+          "ie08/batch"
+        ]
+      },
+      {
+        "slug": "variability",
+        "title": "변동성이 만드는 대기",
+        "lead": "평균 처리능력이 평균 수요를 감당해도 줄은 생깁니다. 고객별 시간표에서 이유를 찾아보세요.",
+        "related": [
+          "ie03/simulation",
+          "ie08/logistics"
+        ]
+      },
+      {
+        "slug": "queue",
+        "title": "대기시간과 리틀의 법칙",
+        "lead": "대기가 왜 이용률에 비례해서만 늘지 않을까요? 한 창구에서 사람이 들어오는 속도, 머문 시간, 줄의 길이를 같은 단위로 연결해 봅시다.",
+        "related": [
+          "ie03/probability",
+          "ie08/variability"
+        ],
+        "lab": "queueWait",
+        "labPage": 28
+      },
+      {
+        "slug": "buffers",
+        "title": "병목을 보호하는 버퍼",
+        "lead": "공정의 빈칸을 따라가며 어디에 재고를 둬야 대기가 줄어드는지 살펴봅니다.",
+        "related": [
+          "ie07/production",
+          "ie08/queue"
+        ]
+      },
+      {
+        "slug": "forecast",
+        "title": "수요예측과 오차",
+        "lead": "과거 판매량, 기온, 전문가 의견은 각각 다른 정보입니다. 어떤 수요를 예측할지에 따라 출발점이 달라집니다.",
+        "related": [
+          "ie01/prediction",
+          "ie08/buffers"
+        ]
+      },
+      {
+        "slug": "stock",
+        "title": "재고비용과 두 가지 서비스 지표",
+        "lead": "주문 열 건 중 아홉 건을 온전히 처리했다면 판매 요청 수량도 90% 충족했을까요?",
+        "related": [
+          "ie03/inventory",
+          "ie08/forecast"
+        ]
+      },
+      {
+        "slug": "newsvendor",
+        "title": "신문판매원 모형과 임계비율",
+        "lead": "폐점할 때 남은 신문의 손실과 품절로 놓친 이익을 한 부씩 비교하면 적정 주문량을 누적확률에서 읽을 수 있습니다.",
+        "related": [
+          "ie04/opportunity",
+          "ie08/stock"
+        ],
+        "lab": "orderQuantile",
+        "labPage": 46
+      },
+      {
+        "slug": "bullwhip",
+        "title": "공급망의 채찍효과",
+        "lead": "소매점에서 수요가 조금만 변해도 부품 공장의 주문은 크게 흔들릴 수 있습니다.",
+        "related": [
+          "ie01/supply",
+          "ie08/newsvendor"
+        ]
+      },
+      {
+        "slug": "margin",
+        "title": "매출, 비용, 이윤",
+        "lead": "판매가에서 변동비를 뺀 금액으로 고정비를 먼저 회수합니다. 이를 이용하면 가격과 원가 변화가 이윤에 주는 효과를 비교할 수 있습니다.",
+        "related": [
+          "ie04/alternatives",
+          "ie08/bullwhip"
+        ]
+      },
+      {
+        "slug": "revenue",
+        "title": "가격과 좌석 배분",
+        "lead": "일찍 팔리는 저가 좌석과 나중에 팔릴 수 있는 고가 좌석 사이에서 한 자리를 누구에게 남길지 결정해 봅니다.",
+        "related": [
+          "ie02/decision-tree",
+          "ie08/margin"
+        ]
+      }
+    ],
+    "pdf": "IE08-OM.pdf"
   }
 }

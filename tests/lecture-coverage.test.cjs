@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const base = path.resolve(__dirname,'../assets/lectures');
 const read = name => JSON.parse(fs.readFileSync(path.join(base,name+'.json'),'utf8'));
-const targets = {ie01:28,ie02:22,ie03:50,ie03part1:9,ie04:32,ie05:45,ie06:49,ie07:40};
+const targets = {ie01:28,ie02:22,ie03:50,ie03part1:9,ie04:32,ie05:45,ie06:49,ie07:40,ie08:58};
 const objectives = read('objectives'), references = read('textbook');
 
 for (const [file,count] of Object.entries(targets)) {
@@ -60,4 +60,34 @@ test('실험의 시작, 중간, 끝 프레임과 강의 수치',async()=>{
   assert.match(labs.juice.frame({x:6,y:5},3).caption,/재고를 초과/);
   assert.match(labs.discount.frame({amount:121,rate:10},2).caption,/100만원/);
   assert.match(labs.diffusion.frame({p:0,q:40},20).caption,/누적 0명/);
+});
+
+test('단일 정의와 원본 용어 누락을 해당 슬라이드에서 감지',async()=>{
+  const {auditObjectives}=await import('../lecture-objectives.js');
+  const pages=read('ie05/lessons');
+  pages[17].elements=pages[17].elements.filter(([name])=>name!=='조정 용이성');
+  assert.deepEqual(auditObjectives(objectives.ie05,pages).missingConcepts,[{page:18,term:'조정 용이성'}]);
+  const vocab=objectives.ie05.flatMap(g=>g.items).flatMap(i=>i.vocabulary||[])[0];
+  const [page,[term]]=vocab;
+  pages[page-1].outline=pages[page-1].outline.filter(line=>!line.includes(term));
+  assert.ok(auditObjectives(objectives.ie05,pages).missingConcepts.some(x=>x.page===page && x.term===term));
+});
+test('IE08의 표시 번호, 중첩 프레임, 실험 수치와 분위수 경계',async()=>{
+  const pages=read('ie08/lessons');
+  assert.deepEqual(pages.map(p=>p.printed),Array.from({length:46},(_,i)=>Array(({3:2,15:4,18:5,21:5})[i+1]||1).fill(i+1)).flat());
+  const {modelLabs:l}=await import('../lecture-model-labs.js');
+  assert.match(l.shadowPrice.frame({kiwi:31},3).caption,/5.3잔.*4.9잔.*4,610원.*110원/);
+  assert.match(l.queueWait.frame({use:60,arrival:.2,service:2/3},3).caption,/1.09분.*4.09분/);
+  assert.match(l.queueWait.frame({use:60,arrival:.2,service:.67},3).caption,/1.10분.*4.10분/);
+  assert.match(l.queueWait.frame({use:99,arrival:0,service:0},3).caption,/0.00분.*3.00분/);
+  assert.match(l.orderQuantile.frame({under:7,over:3},3).caption,/20개/);
+  assert.match(l.orderQuantile.frame({under:3,over:1},3).caption,/30개/);
+  assert.match(l.sampleMeans.frame({size:'16'},2).caption,/0.125/);
+});
+test('모든 공식 카드에는 기호, 유도와 검산이 있다',()=>{
+  for(const byPage of Object.values(read('equations'))){
+    for(const formula of Object.values(byPage).flat()){
+      assert.ok(['formula','symbols','derivation','check'].every(key=>formula[key]?.trim()));
+    }
+  }
 });

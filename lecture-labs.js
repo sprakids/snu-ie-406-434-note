@@ -1,6 +1,7 @@
 // The drawings interpolate between model states. Controls stay mounted while the SVG changes.
 import {number,limit,lerp,ease,line,dot,rect,label,path,slider,field,state} from './lecture-drawing.js';
 import {processVisuals} from './lecture-process-visuals.js';
+import {modelLabs} from './lecture-model-labs.js';
 import {wikiLabs} from './lecture-wiki-labs.js';
 
 const feedback = {
@@ -123,10 +124,11 @@ const commute={
     return state(d,[`수업 시작 시각을 기준으로 정합니다. 오늘의 출발은 ${time(departure)}입니다.`,`${mode}의 예상 소요시간은 ${minutes}분입니다. 출발 시각에 이 시간을 더해 보세요.`,`이동 중입니다. 목표 시각까지 남은 시간과 전체 소요시간을 비교하세요.`,`${time(arrival)} 도착, ${delta===0?'정각입니다':delta>0?delta+'분 늦습니다':-delta+'분 일찍 도착합니다'}. 슬라이드에서는 택시의 예상 비용 10,000원과 실제 비용 12,000원도 대조합니다.`][Math.floor(t)]);
   }
 };
-export const labs = {commute,feedback,decision,juice,discount,arm,diffusion,matrix,...wikiLabs,...processVisuals};
+export const labs = {commute,feedback,decision,juice,discount,arm,diffusion,matrix,...wikiLabs,...processVisuals,...modelLabs};
 export const labPages = {
   ie01:['feedback',10,[9,10,11]], ie02:['decision',17,[16,17]], ie03:['juice',13,[13,14,15,16,17,18,19,20,21,22,23]],
-  ie04:['discount',13,[8,9,10,11,12,13,15]], ie05:['arm',20,[19,20,23]], ie06:['diffusion',14,[13,14]],ie07:['matrix',26,[24,25,26,27]]
+  ie04:['discount',13,[8,9,10,11,12,13,15]], ie05:['arm',20,[19,20,23]], ie06:['diffusion',14,[13,14]],ie07:['matrix',26,[24,25,26,27]],
+  ie08:['queueWait',28,[27,28]]
 };
 
 export function mountLab(host,key) {

@@ -5,7 +5,8 @@ export function auditObjectives(goals,lessons) {
     return Number.isInteger(item.anchor) && item.anchor>=item.start && item.anchor<=item.end && lesson &&
       (lesson.title+' '+lesson.body).includes(item.term);
   };
-  let complete=0,total=0,previous=0;
+  let complete=0,total=0,previous=0,conceptCount=0;
+  const missingConcepts=[];
   const checked=goals.map(goal=>{
     const items=goal.items.map(item=>{
       const ordered=item.start===previous+1&&item.end>=item.start&&item.end<=lessons.length;
@@ -16,10 +17,25 @@ export function auditObjectives(goals,lessons) {
         if(!record?.title?.trim() || !record.body?.trim() || covered.has(p))ok=false;
         covered.add(p);
       }
+      if(!Array.isArray(item.concepts) || !item.concepts.length)ok=false;
+      for(const [page,term] of item.concepts||[]){
+        const entries=lessons[page-1]?.elements||[];
+        const found=page>=item.start && page<=item.end && entries.some(([name,body])=>name===term && body?.trim());
+        if(found)conceptCount++;
+        else {ok=false;missingConcepts.push({page,term});}
+      }
+      for(const [page,words] of item.vocabulary||[]){
+        const outline=lessons[page-1]?.outline||[];
+        for(const term of words){
+          if(page<item.start || page>item.end || !outline.some(line=>line.includes(term))){
+            ok=false;missingConcepts.push({page,term});
+          }
+        }
+      }
       total++;if(ok)complete++;
       return {...item,ok};
     });
     return {...goal,items,ok:items.length>0&&items.every(i=>i.ok)&&Boolean(goal.prompt&&goal.answer)};
   });
-  return {goals:checked,total,complete,pages:covered.size,ok:checked.every(g=>g.ok)&&covered.size===lessons.length};
+  return {goals:checked,total,complete,conceptCount,missingConcepts,pages:covered.size,ok:checked.every(g=>g.ok)&&covered.size===lessons.length};
 }

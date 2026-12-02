@@ -198,3 +198,12 @@ html[data-theme=dark] .lecture-page {
 .lecture-photo {margin:18px 0;max-width:36rem}
 .lecture-photo img {display:block;width:auto;max-width:100%;height:auto;border-radius:12px}
 .lecture-photo figcaption {margin-top:8px;font-size:.9rem;line-height:1.65;color:var(--muted)}
+
+.wiki-page-number {display:block;margin-bottom:.4rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.wiki-outline,.wiki-original,.wiki-exam {margin:1rem 0}
+.wiki-original summary,.wiki-outline summary {width:fit-content;cursor:pointer;font-weight:650}
+.wiki-original img {display:block;width:100%;height:auto;margin:1rem 0 .4rem;border-radius:12px}
+.wiki-outline li {margin:.35rem 0;overflow-wrap:anywhere}
+.wiki-exam {border-inline-start:3px solid var(--plot);padding:.2rem 1rem}
+.wiki-exam h4,.wiki-exam p {margin:.45rem 0}
+.wiki-review {margin:1.5rem 0}

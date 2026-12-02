@@ -1,6 +1,6 @@
 export const courses = {
   ie01:'산업공학의 정의와 역사', ie02:'전략기획', ie03:'문제해결과정', ie04:'경제성공학',
-  ie05:'인간공학 및 작업관리', ie06:'제품설계 및 개발', ie07:'생산시스템 설계'
+  ie05:'인간공학 및 작업관리', ie06:'제품설계 및 개발', ie07:'생산시스템 설계', ie08:'생산 및 운영관리'
 };
 export function topicURL(id,slug,part=false) {
   return '/lectures.html?lecture='+id+'&topic='+encodeURIComponent(slug)+(part?'&part=1':'');

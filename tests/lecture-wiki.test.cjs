@@ -29,7 +29,7 @@ test('모든 주제의 학습 요소, 원본 자료, 예전 쪽수 주소와 관
     assert.ok(fs.statSync(path.join(root,id,course.pdf)).size>0);
     count+=sections.length;
   }
-  assert.equal(count,80);assert.equal(used.size,Object.keys(labs).length);
+  assert.equal(count,93);assert.equal(used.size,Object.keys(labs).length);
   const part=buildSections('ie03',data,goals.ie03part1,true);
   assert.equal(part.at(-1).end,9);assert.equal(part[2].slug,'model');
   assert.equal(pdfURL('ie03',data.ie03.pdf,9,true),'/assets/lectures/ie03/IE03-Problem-Solving-Part1.pdf#page=9');
