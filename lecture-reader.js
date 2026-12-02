@@ -88,15 +88,49 @@ function figureHTML(figure) {
     :`<ol class="concept-flow">${rows.map(([name,desc])=>`<li><strong>${e(name)}</strong><span>${e(desc)}</span></li>`).join('')}</ol>`;
   return `<figure class="concept-figure"><h3>${e(title)}</h3>${diagram}<figcaption>${e(caption)}</figcaption></figure>`;
 }
+function setupHeader(id) {
+  const nav=document.getElementById('wiki-courses');
+  if(!id) nav.firstElementChild.setAttribute('aria-current','page');
+  for(const course of window.IELectures.courses) {
+    const link=document.createElement('a');
+    link.className='button-link wiki-tab';
+    link.textContent=course.id.toUpperCase();
+    link.href='/lectures.html?lecture='+course.id;
+    link.setAttribute('aria-label',window.IELectures.label(course));
+    if(course.id===id) link.setAttribute('aria-current','page');
+    nav.append(link);
+  }
+  if(id){
+    document.getElementById('wiki-practice-link').href=window.IELectures.note(id);
+    document.getElementById('wiki-quiz-link').href='/quiz.html?chapter='+id;
+    document.getElementById('wiki-multi-link').href='/multi.html?chapter='+id;
+  }
+}
 function catalog(articles,objectives) {
   const recordsByCourse=records(), entries=[];
   const cards=Object.entries(courses).map(([id,name])=>{
     const sections=buildSections(id,articles,objectives[id]);
     const cur=findSection(sections,null,recordsByCourse[id]?.last||1);
     sections.forEach(s=>entries.push({id,name,...s}));
-    return `<article class="course-card"><h2><a href="${topicURL(id,sections[0].slug)}">${e(name)}</a></h2><ul class="catalog-groups">${articles[id].groups.map((g,k)=>`<li><a href="${topicURL(id,sections.find(s=>s.group===k).slug)}">${e(g)}</a></li>`).join('')}</ul><div class="lecture-actions"><a class="lesson-button" href="${topicURL(id,cur.slug)}">${recordsByCourse[id]?.last?'이어 읽기':'수업 읽기'} →</a>${id==='ie03'?`<a class="lesson-button" href="${topicURL(id,sections[0].slug,true)}">Part1</a>`:''}<a class="source-link" href="${pdfURL(id,articles[id].pdf,1)}" target="_blank" rel="noopener">강의 PDF ↗</a></div></article>`;
+    const groups=articles[id].groups.map((group,i)=>{
+      const first=sections.find(section=>section.group===i);
+      return `<li><a href="${topicURL(id,first.slug)}">${e(group)}</a></li>`;
+    }).join('');
+    return `<article class="chapter-card course-card">
+      <p class="chapter-number">${id.toUpperCase()}</p>
+      <h2 class="course-name"><a href="${topicURL(id,sections[0].slug)}">${e(window.IELectures.get(id).title)}</a></h2>
+      <ul class="chapter-description catalog-groups" aria-label="강의 단원">${groups}</ul>
+      <p class="chapter-meta">주제 ${sections.length}개 / PDF ${sections.at(-1).end}쪽</p>
+      <div class="card-actions"><a class="primary" href="${topicURL(id,cur.slug)}">${recordsByCourse[id]?.last?'이어 읽기':'수업 읽기'} →</a>
+        ${id==='ie03'?`<a class="secondary" href="${topicURL(id,sections[0].slug,true)}">Part1</a>`:''}
+        <a class="secondary" href="${pdfURL(id,articles[id].pdf,1)}" target="_blank" rel="noopener">강의 PDF ↗</a>
+      </div></article>`;
   });
-  root.innerHTML=`<header class="lecture-intro"><h1>산업공학 강의 위키</h1></header><form class="wiki-search" role="search"><label for="concept-query">개념 찾기</label><input type="search" id="concept-query" placeholder="예: 현재가치, 재고, SWOT" autocomplete="off"></form><div id="hits" aria-live="polite"></div><div class="course-grid">${cards.join('')}</div>`;
+  root.innerHTML=`<header class="intro"><h1 class="wiki-title">산업공학의 이해<br>강의 위키</h1>
+    <p>IE01~IE08 강의 해설과 원본 슬라이드</p></header>
+    <form class="shortcuts wiki-search" role="search"><label for="concept-query">개념 찾기</label>
+    <input type="search" id="concept-query" placeholder="현재가치, 재고, SWOT" autocomplete="off"></form>
+    <div id="hits" aria-live="polite"></div><div class="chapters course-grid">${cards.join('')}</div>`;
   const search=document.querySelector('#concept-query'),hits=document.querySelector('#hits'),grid=document.querySelector('.course-grid');
   const normalize=s=>s.normalize('NFKC').toLocaleLowerCase().replace(/\s/g,'');
   function searchTopics(){
@@ -122,7 +156,8 @@ async function article(id,articles,objectives) {
   save(id,r=>{r.last=activePage;});
   const route=s=>topicURL(id,s.slug,part);
   const pdf=n=>pdfURL(id,data.pdf,n,part);
-  const title=courses[id]+(part?' (Part1)':'');
+  document.getElementById('wiki-source-link').href=window.IELectures.source(part?'ie03-part1':id,activePage);
+  const title=window.IELectures.get(id).title+(part?' (Part1)':'');
   document.title=cur.title+' | '+title+' | 산업공학 강의 위키';
   const toBook=n=>`<a class="source-link" href="${bookURL(n)}" target="_blank" rel="noopener">교재 ${n}쪽 ↗</a>`;
   const pageLabel=n=>lessons[n-1].printed ? `슬라이드 ${lessons[n-1].printed} / PDF ${n}쪽` : `PPT ${n}쪽`;
@@ -158,14 +193,14 @@ async function article(id,articles,objectives) {
     const outline=v.outline?.length?`<details class="wiki-outline" open><summary>강의자료 핵심 정리</summary><ul>${v.outline.map(s=>'<li>'+e(s)+'</li>').join('')}</ul></details>`:'';
     const exam=v.exam?`<aside class="wiki-exam"><h4>2020학년도 2학기 기말고사 문제 ${e(v.exam.item)}</h4><p>${e(v.exam.focus)}</p></aside>`:'';
     const slide=`<details class="wiki-original"><summary>원본 슬라이드 펼쳐보기</summary><img data-slide-src="${imagePath(n)}" alt="${e(title)} ${pageLabel(n)} 원본" decoding="async">${toPPT(n)}</details>`;
-    return `<section class="wiki-pass" id="reading-${n}"><h3><small class="wiki-page-number">${pageLabel(n)}</small>${e(v.title)}</h3>${outline}<p>${opening}</p>${figureHTML(v.figure)}${picture}${cur.labPage===n?activity:''}${elements?'<dl class="wiki-elements">'+elements+'</dl>':''}${fHtml}${practice}${exam}${slide}<p class="wiki-citations">${toPPT(n)}${v.book?toBook(v.book):''}<a class="page-image" href="${imagePath(n)}" target="_blank" rel="noopener" aria-label="${pageLabel(n)} 이미지 열기">한 쪽 이미지 ↗</a></p></section>`;
+    return `<section class="sheet wiki-pass" id="reading-${n}"><h3><small class="wiki-page-number">${pageLabel(n)}</small>${e(v.title)}</h3>${outline}<p>${opening}</p>${figureHTML(v.figure)}${picture}${cur.labPage===n?activity:''}${elements?'<dl class="wiki-elements">'+elements+'</dl>':''}${fHtml}${practice}${exam}${slide}<p class="wiki-citations">${toPPT(n)}${v.book?toBook(v.book):''}<a class="page-image" href="${imagePath(n)}" target="_blank" rel="noopener" aria-label="${pageLabel(n)} 이미지 열기">한 쪽 이미지 ↗</a></p></section>`;
   }).join('');
   const extendedBook=[...sourceBooks].map(n=>`<details><summary>${e(book[n].title)}</summary><p>${e(book[n].body)} ${toBook(n)}</p></details>`).join('');
-  const parentLink=(s,label)=>s?`<a class="lesson-button" href="${route(s)}">${label} ${e(s.title)}</a>`:'';
+  const parentLink=(s,label)=>s?`<a class="secondary" href="${route(s)}">${label} ${e(s.title)}</a>`:'';
   const generalAudit=auditObjectives(goals,lessons.slice(0,max));
   if(!generalAudit.ok)throw Error('강의 목차와 본문 범위가 맞지 않습니다.');
   const firstTarget=ids[0],last=cur===sections.at(-1);
-  root.innerHTML=`<nav class="wiki-breadcrumb" aria-label="현재 위치"><a href="/lectures.html">강의 위키</a><span aria-hidden="true">/</span><a href="${route(sections[0])}">${e(title)}</a></nav><div class="wiki-layout"><aside class="wiki-rail"><details id="wiki-toc"><summary>강의 목차</summary><nav aria-label="강의 목차"><ol>${toc}</ol><a href="${route(sections.at(-1))}#coverage">마무리 문제</a>${sourceNav}</nav></details></aside><article class="wiki-article"><header class="wiki-heading"><h1>${e(cur.title)}</h1><p class="wiki-lead">${lead}</p></header>${cur===sections[0]||location.hash==='#objectives'?goalsHtml:''}${figureHTML(cur.figure)}${cur.labPage?'':activity}${paragraphs}${extendedBook?`<section class="wiki-book"><h2>교재로 더 읽기</h2>${extendedBook}</section>`:''}${questions.map(v=>`<details class="wiki-exercise"><summary>${e(v.question)}</summary><p>${e(v.answer)}</p></details>`).join('')}<section class="wiki-related"><h2>관련 개념</h2><div class="wiki-links">${related}</div></section><nav class="wiki-links wiki-review" aria-label="이 강의 연습"><a href="/lecture-practice.html#${id}">빈칸 연습</a><a href="/quiz.html?chapter=${id}">기본 OX</a><a href="/quiz.html?chapter=${id}&amp;mode=advanced">심화 OX</a><a href="/multi.html?chapter=${id}">다지선다</a><a href="/lecture-exam.html">전 범위 모의고사</a></nav>${last?assessment(goals,sections,route):''}<details class="wiki-notes" id="notes"><summary>내 메모</summary><label for="note-page">메모할 내용</label> <select id="note-page">${ids.map(n=>`<option value="${n}"${n===activePage?' selected':''}>${e(lessons[n-1].title)}</option>`).join('')}</select><textarea id="reflection" rows="3" aria-label="내 메모"></textarea><small id="save-message" role="status"></small></details><div class="wiki-end"><button class="lesson-button strong" id="mark" type="button" aria-pressed="false"></button><nav class="lecture-actions" aria-label="이전 다음 개념">${parentLink(sections[idx-1],'←')}${parentLink(sections[idx+1],'다음 →')}${last?'<a href="/lectures.html">강의 목록</a>':''}</nav></div></article></div>`;
+  root.innerHTML=`<nav class="wiki-breadcrumb" aria-label="현재 위치"><a href="/lectures.html">강의 위키</a><span aria-hidden="true">/</span><a href="${route(sections[0])}">${id.toUpperCase()} ${e(title)}</a></nav><header class="intro wiki-heading"><h1 class="wiki-title">${e(cur.title)}</h1><p class="wiki-lead">${lead}</p></header><div class="wiki-layout"><aside class="wiki-rail"><details id="wiki-toc"><summary>강의 목차</summary><nav aria-label="강의 목차"><ol>${toc}</ol><a href="${route(sections.at(-1))}#coverage">마무리 문제</a>${sourceNav}</nav></details></aside><article class="wiki-article">${cur===sections[0]||location.hash==='#objectives'?goalsHtml:''}${figureHTML(cur.figure)}${cur.labPage?'':activity}${paragraphs}${extendedBook?`<section class="wiki-book"><h2>교재로 더 읽기</h2>${extendedBook}</section>`:''}${questions.map(v=>`<details class="wiki-exercise"><summary>${e(v.question)}</summary><p>${e(v.answer)}</p></details>`).join('')}<section class="wiki-related"><h2>관련 개념</h2><div class="wiki-links">${related}</div></section><nav class="card-actions wiki-review" aria-label="이 강의 연습"><a class="secondary" href="/lecture-practice.html#${id}">빈칸 연습</a><a class="secondary" href="/quiz.html?chapter=${id}">기본 OX</a><a class="secondary" href="/quiz.html?chapter=${id}&amp;mode=advanced">심화 OX</a><a class="secondary" href="/multi.html?chapter=${id}">다지선다</a><a class="secondary" href="/lecture-exam.html">전 범위 모의고사</a></nav>${last?assessment(goals,sections,route):''}<details class="wiki-notes" id="notes"><summary>내 메모</summary><label for="note-page">메모할 내용</label> <select id="note-page">${ids.map(n=>`<option value="${n}"${n===activePage?' selected':''}>${e(lessons[n-1].title)}</option>`).join('')}</select><textarea id="reflection" rows="3" aria-label="내 메모"></textarea><small id="save-message" role="status"></small></details><div class="wiki-end"><button class="lesson-button primary" id="mark" type="button" aria-pressed="false"></button><nav class="card-actions" aria-label="이전 다음 개념">${parentLink(sections[idx-1],'←')}${parentLink(sections[idx+1],'다음 →')}${last?'<a class="secondary" href="/lectures.html">강의 목록</a>':''}</nav></div></article></div>`;
   for(const details of root.querySelectorAll('.wiki-original')){
     details.addEventListener('toggle',()=>{
       const img=details.querySelector('img');
@@ -188,8 +223,9 @@ async function article(id,articles,objectives) {
   if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
 }
 try {
-  const [articles,goals]=await Promise.all([read('articles'),read('objectives')]);
   const id=query.get('lecture');
+  setupHeader(Object.hasOwn(courses,id)?id:null);
+  const [articles,goals]=await Promise.all([read('articles'),read('objectives')]);
   if(Object.hasOwn(courses,id))await article(id,articles,goals);else catalog(articles,goals);
 }catch(error){
   root.innerHTML='<h1>수업 자료를 열지 못했습니다</h1><button id="retry" class="lesson-button">다시 열기</button> <a href="/lectures.html">강의 목록</a>';

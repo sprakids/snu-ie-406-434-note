@@ -1,61 +1,42 @@
+/* Study pages supply the header, cards, controls, typography and theme. */
 .lecture-page {
-  --paper:#fff; --panel:#f5f7fb; --ink:#1d2836; --muted:#506077; --accent:#19398a; --edge:#d2dbe6;
-  --wash:#e0e9fb; --plot:#31569a; --point:#b85018; --second:#357b65; --bad:#a33438;
-  background:var(--paper); color:var(--ink);
+  --paper:var(--campus-surface,#fff); --panel:var(--campus-raised,#f3f6fa);
+  --ink:var(--campus-ink,#27313f); --muted:var(--campus-muted,#687585);
+  --accent:var(--campus-blue,#0f0f70); --edge:var(--campus-line,#e1e7ee);
+  --wash:var(--campus-soft,#f3f6fa); --plot:var(--accent);
+  --point:#ac571b; --second:#357b65; --bad:var(--campus-bad,#9b5c30);
 }
-html[data-theme=dark] .lecture-page {
-  --paper:#202123; --panel:#2b2c2e; --ink:#f3efe5; --muted:#c1bbaf; --accent:#f2cd69; --edge:#56544e;
-  --wash:#464035; --plot:#e7c26b; --point:#ff976b; --second:#87d8bf; --bad:#ff9390;
-}
-.lecture-main {width:min(1160px,100%);box-sizing:border-box;margin:0 auto;padding:clamp(19px,4vw,54px) clamp(16px,4vw,44px) 32px}
-.lecture-main *, .lecture-main *::before, .lecture-main *::after {box-sizing:border-box}
-.lecture-main h1,.lecture-main h2,.lecture-main h3,.lecture-intro p,.lesson-heading p,.lab-heading p {margin:0}
-.lecture-main h1,.lecture-main h2,.lecture-main h3 {color:var(--ink);line-height:1.4;letter-spacing:-.035em;word-break:keep-all}
-.lecture-main h1 {font-size:clamp(1.7rem,4.2vw,2.65rem)}
-.lecture-main h2 {font-size:clamp(1.21rem,2.6vw,1.56rem)}
-.lecture-main h3 {font-size:1.07rem}
-.lecture-main a {color:var(--accent);text-underline-offset:.2em}
-.lecture-intro>p,.lab-heading>p,.course-card>p,.lecture-main small {color:var(--muted)}
-.lecture-intro>p {margin-top:.75rem;line-height:1.75}
-.lecture-main .lecture-kicker {color:var(--accent);font-size:.82rem;font-weight:700;margin:0 0 .42rem;letter-spacing:.025em}
-.course-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:30px 0}
-.course-card,.lesson-lab,.lesson-reflect,.book-note,.slide-preview,.formula-card {border:1px solid var(--edge);border-radius:22px;corner-shape:squircle;background:var(--paper)}
-.course-card {padding:clamp(18px,3vw,30px);display:flex;align-items:flex-start;flex-direction:column}
-.course-card h2 a {color:var(--ink);text-decoration:none}
-.course-card>p {line-height:1.7;margin:.65rem 0}
-.course-card .course-progress {font-size:.81rem;margin:auto 0 12px;padding-top:12px}
-.lecture-actions,.reader-bottom,.reader-nav,.lab-transport {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.lecture-main .lesson-button,.lab-transport button {border:1px solid var(--edge);border-radius:12px;corner-shape:squircle;padding:8px 12px;background:var(--panel);color:var(--accent);text-decoration:none;font:inherit;font-size:.87rem;font-weight:bold;line-height:1.55;cursor:pointer;min-height:40px}
-.lecture-main .lesson-button.strong,.lab-transport [data-play] {background:var(--accent);border-color:var(--accent);color:var(--paper)}
-.lecture-main .lesson-button:hover,.lab-transport button:hover {border-color:var(--accent)}
-.lecture-main .lesson-button.off,.lab-transport button:disabled {opacity:.52;cursor:default}
+html[data-theme=dark] .lecture-page {--point:#ffac80;--second:#87d8bf}
+.wiki-tab {display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.lecture-main {width:100%}
+.lecture-main h1,.lecture-main h2,.lecture-main h3 {margin:0;line-height:1.5;letter-spacing:-.035em;word-break:keep-all}
+.lecture-main a:where(:not(.primary,.secondary)) {color:var(--accent);text-underline-offset:.19em}
+.lecture-main small {color:var(--muted)}
+.lecture-main .course-name a {color:inherit;text-decoration:none}
+.lecture-main .catalog-groups {padding:0;list-style:none}
+.catalog-groups li {display:inline}
+.catalog-groups li:not(:last-child)::after {content:' / ';padding:0 .2em;color:var(--muted)}
+.lecture-main .catalog-groups a {color:inherit;text-decoration:none}
+.lecture-main :is(.course-name,.catalog-groups) a:hover {text-decoration:underline}
+.course-card {min-width:0;display:flex;flex-direction:column}
+.course-card .chapter-meta {margin:auto 0 0}
 .lecture-main :is(button,a,input,select,textarea,summary):focus-visible {outline:3px solid var(--plot);outline-offset:3px}
-.part-link {font-size:.85rem;margin-top:12px}
-.reader-nav,.reader-bottom {justify-content:space-between}
-.reader-nav {border-bottom:1px solid var(--edge);padding-bottom:14px;margin-bottom:22px}
-.reader-nav a,.reader-nav label,.slide-preview figcaption,.book-note a {font-size:.88rem;font-weight:650}
-.reader-nav label {display:flex;gap:10px;align-items:center;max-width:100%;color:var(--muted)}
-.lecture-main select,.lecture-main textarea,.lab-controls input[type=number] {background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:10px;font:inherit;padding:7px 10px}
-.reader-nav select {max-width:min(60vw,380px)}
-.lesson-heading {margin-bottom:24px}
-.reader-columns {display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,38px);align-items:start;margin:25px 0}
-.lesson-copy,.course-card,.lab-drawing,.lab-controls {min-width:0}
-.lesson-copy p,.lesson-reflect p,.lesson-reflect label {line-height:1.85;overflow-wrap:anywhere}
-.lesson-copy>p {margin:.55rem 0 1.1rem}
-.book-note,.formula-card {background:var(--panel);padding:16px 19px;border-radius:15px}
-.book-note p,.formula-card p {margin:.55rem 0;font-size:.94rem}
-.lesson-model {margin-top:18px}
-.formula-card {margin-top:8px}
+.lecture-main select,.lecture-main textarea,.lecture-main input:not([type=range]) {
+  max-width:100%;border:1px solid var(--edge);background:var(--campus-field,#fff);color:var(--ink);font:inherit;padding:8px 12px
+}
+.lecture-main .lesson-button,.lab-transport button {
+  border:1px solid var(--edge);padding:9px 14px;background:var(--panel);color:var(--accent);font:inherit;
+  font-size:13px;font-weight:600;min-height:42px;cursor:pointer
+}
+.lecture-main .lesson-button.primary,.lab-transport [data-play] {border-color:var(--accent);background:var(--accent);color:var(--paper)}
+.lab-transport button:disabled {opacity:.52;cursor:default}
+.lab-transport {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lab-drawing,.lab-controls {min-width:0}
+.formula-card,.lesson-lab {border:1px solid var(--edge);border-radius:16px;background:var(--panel);padding:16px 20px}
+.formula-card {margin:12px 0;overflow-wrap:anywhere}
+.formula-card p {margin:.55rem 0;font-size:.94rem}
 .lecture-main .formula {font-family:ui-monospace,monospace;color:var(--accent);font-size:1.04rem;white-space:pre-line;line-height:1.7}
 .formula-check b {margin-right:4px}
-.slide-preview {margin:0;padding:7px;overflow:hidden;align-self:start}
-.slide-preview img {width:100%;height:auto;display:block;border-radius:14px;background:#fff}
-.slide-preview figcaption {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:9px;color:var(--muted)}
-.lesson-reflect,.lesson-lab {padding:clamp(16px,2.6vw,28px);background:var(--panel)}
-.lesson-reflect label,.lesson-reflect small,.lesson-lab small {display:block;margin:9px 0}
-.lesson-reflect textarea {width:100%;resize:vertical;min-height:80px}
-.lesson-reflect summary {cursor:pointer;font-weight:bold;color:var(--accent);padding:.6rem 0}
-.reader-bottom {margin:18px 0 32px}
 .lesson-lab {scroll-margin-top:12px}
 .lab-heading>p {line-height:1.75;margin-top:.4rem}
 .lab-layout {display:grid;grid-template-columns:minmax(0,2fr) minmax(175px,1fr);gap:clamp(14px,2vw,26px);align-items:center;margin:18px 0}
@@ -81,28 +62,14 @@ html[data-theme=dark] .lecture-page {
 .lesson-lab small {line-height:1.65;margin:12px 0 0}
 .lecture-main .policy-footer {margin-top:36px}
 @media(max-width:720px) {
-  .reader-columns,.course-grid,.lab-layout {grid-template-columns:1fr}
+  .lab-layout {grid-template-columns:1fr}
   .lab-controls {grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
   .lab-layout {gap:12px}
   .lab-transport input {order:4;flex-basis:100%;max-width:none}
-  .reader-nav select {font-size:16px}
-  .lesson-reflect textarea {font-size:16px}
+  .lecture-main select,.lecture-main textarea,.wiki-search input {font-size:16px}
 }
-@media(max-width:420px) {
-  .lecture-main {padding-inline:12px}
-  .lesson-lab {padding-inline:12px}
-  .reader-nav {align-items:flex-start;flex-direction:column}
-  .reader-nav select {max-width:73vw}
-}
-
-.goal-overview,.goal-audit {border:1px solid var(--edge);border-radius:16px;background:var(--panel);padding:14px 19px;margin:12px 0 20px;line-height:1.75}
-.goal-overview summary,.goal-check summary {cursor:pointer;color:var(--accent);font-weight:700}
-.goal-overview ol,.goal-audit ul {padding-inline-start:1.35rem}
-.goal-overview ul {padding-inline-start:1.15rem}
-.goal-overview li,.goal-audit li {margin:.35rem 0}
-.goal-overview a,.goal-check a {font-weight:650}
-.current-goal {color:var(--muted);font-size:.89rem;margin:0 0 16px;line-height:1.6}
-.current-goal strong {color:var(--accent);margin-right:8px}
+.goal-audit {border:1px solid var(--edge);border-radius:16px;background:var(--panel);padding:16px 20px;margin:16px 0 24px;line-height:1.75}
+.goal-check summary {cursor:pointer;color:var(--accent);font-weight:700}
 .goal-check {border-top:1px solid var(--edge);padding:16px 0 6px}
 .goal-check p {margin:.5rem 0}
 .goal-audit {scroll-margin:14px}
@@ -110,19 +77,16 @@ html[data-theme=dark] .lecture-page {
 
 /* Concept articles and course navigation */
 .lecture-main [hidden]{display:none!important}
-.wiki-search{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0 26px}
+.wiki-search{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:24px}
 .wiki-search label,.wiki-rail summary,.wiki-goals summary,.wiki-notes summary,.wiki-book summary,.wiki-exercise summary{font-weight:650}
-.wiki-search input{width:min(30rem,100%);padding:11px 16px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:14px}
-.lecture-main .catalog-groups{list-style:none;padding:0;margin:13px 0 22px;line-height:1.95}
-.catalog-groups a{text-decoration:none}
-.catalog-groups a:hover,.wiki-rail a:hover,.course-card h2 a:hover{text-decoration:underline}
-.course-card .lecture-actions{margin-top:auto}
+.wiki-search input{flex:1 1 12rem;min-width:0;padding:11px 16px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:14px}
+.wiki-rail a:hover{text-decoration:underline}
 .lecture-main .source-link,.page-image{font-size:.81rem;font-weight:600}
 .search-results{padding:0;list-style:none}
 .search-results li{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--edge);padding:12px 0}
 .wiki-breadcrumb{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.87rem;margin-bottom:22px}
-.wiki-layout{display:grid;grid-template-columns:minmax(175px,215px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.wiki-rail{position:sticky;top:14px;align-self:start;max-height:calc(100vh - 36px);overflow-y:auto;padding:8px 16px 10px 0;border-right:1px solid var(--edge);scrollbar-width:thin}
+.wiki-layout {display:grid;grid-template-columns:minmax(170px,210px) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.wiki-rail {position:sticky;top:16px;align-self:start;max-height:calc(100dvh - 200px);overflow:auto;padding:16px;border:1px solid var(--edge);border-radius:16px;background:var(--paper);scrollbar-width:thin}
 .wiki-rail summary,.wiki-goals summary,.wiki-notes summary,.wiki-book summary,.wiki-exercise summary{cursor:pointer;color:var(--accent)}
 .wiki-rail ol,.wiki-rail ul{list-style:none;padding:0;margin:0}
 .wiki-rail ol{counter-reset:unit}
@@ -132,17 +96,18 @@ html[data-theme=dark] .lecture-page {
 .wiki-rail a{display:block;text-decoration:none;font-size:.86rem;line-height:1.5;padding:6px 8px;color:var(--muted);border-radius:6px}
 .wiki-rail a[aria-current]{color:var(--accent);background:var(--wash);font-weight:700}
 .wiki-rail nav>a{margin-top:9px}
-.wiki-article{min-width:0;max-width:820px;color:var(--ink);line-height:1.85}
-.wiki-heading{margin-bottom:20px}
+.wiki-article{min-width:0;color:var(--ink);font-size:15px;line-height:1.85}
+.wiki-heading{margin:0 0 30px}
+.wiki-heading .wiki-lead {max-width:76ch}
 .wiki-heading h1{letter-spacing:-.045em}
-.wiki-article .wiki-lead{line-height:1.92;font-size:clamp(1.02rem,1.45vw,1.13rem);margin:13px 0 0;word-break:keep-all;overflow-wrap:anywhere}
+.wiki-heading .wiki-lead{line-height:1.92;font-size:clamp(1.02rem,1.45vw,1.13rem);margin:13px 0 0;word-break:keep-all;overflow-wrap:anywhere}
 .wiki-article .lesson-lab{margin:22px 0 28px;padding:clamp(12px,1.8vw,21px)}
 .wiki-article .lab-layout{grid-template-columns:minmax(0,1.9fr) minmax(148px,1fr)}
 .wiki-article .lab-caption{min-height:0}
 .wiki-article .lab-heading h2,.wiki-article .wiki-book h2,.wiki-article .wiki-related h2{font-size:1.12rem}
 .wiki-article .bar-letter{fill:var(--paper)}
-.wiki-pass{margin:24px 0;scroll-margin:20px}
-.wiki-pass>h3{border-bottom:1px solid var(--edge);padding-bottom:5px;font-size:1.2rem}
+.wiki-pass {margin:0 0 22px;padding:clamp(22px,2.5vw,30px);border:1px solid var(--edge);background:var(--paper);scroll-margin:16px;min-width:0}
+.wiki-pass>h3 {padding-bottom:15px;border-bottom:1px solid var(--edge);font:700 21px/1.55 "Gmarket Sans","Noto Sans KR",sans-serif;letter-spacing:-.045em}
 .wiki-pass>p:not(.wiki-citations){margin:9px 0;word-break:keep-all;overflow-wrap:anywhere}
 .wiki-citations,.wiki-links{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
 .wiki-pass .wiki-citations{margin:4px 0;font-size:.8rem}
@@ -177,14 +142,14 @@ html[data-theme=dark] .lecture-page {
 .concept-figure th{color:var(--accent)}
 @media(max-width:864px){
   .wiki-layout{display:block}
-  .wiki-rail{position:static;max-height:none;border:1px solid var(--edge);background:var(--panel);border-radius:12px;padding:9px 13px;margin-bottom:18px}
+  .wiki-rail{position:static;max-height:none;border:1px solid var(--edge);background:var(--paper);border-radius:12px;padding:9px 13px;margin-bottom:18px}
   .wiki-rail details[open] nav{max-height:50vh;overflow-y:auto}
 }
 @media(max-width:640px){
   .wiki-article .lab-layout{grid-template-columns:1fr}
   .concept-flow{grid-template-columns:1fr;gap:18px}
   .concept-flow li+li:before{content:'↓';left:48%;top:-21px}
-  .wiki-article .wiki-lead{word-break:normal}
+  .wiki-heading .wiki-lead{word-break:normal}
   .wiki-article .lab-controls:has(.lab-control:only-child){grid-template-columns:1fr}
   .wiki-article .lab-controls{gap:12px}
 }
@@ -207,3 +172,13 @@ html[data-theme=dark] .lecture-page {
 .wiki-exam {border-inline-start:3px solid var(--plot);padding:.2rem 1rem}
 .wiki-exam h4,.wiki-exam p {margin:.45rem 0}
 .wiki-review {margin:1.5rem 0}
+.wiki-end .card-actions {margin:0}
+.wiki-breadcrumb {flex-wrap:wrap}
+@media(max-width:480px){.wiki-pass{padding:20px 16px}.wiki-article .lab-controls{grid-template-columns:1fr}.wiki-search{align-items:stretch;flex-direction:column}.wiki-search input{flex:none;width:100%}}
+@media(max-height:540px){body.lecture-page{height:auto;min-height:100dvh;overflow:auto}.lecture-page .home-panel{overflow:visible}.wiki-rail{max-height:75vh}}
+
+@media print {
+  body.lecture-page,.lecture-page .home-panel {display:block;height:auto;overflow:visible}
+  .lecture-page .header-actions,.wiki-rail,.wiki-search,.wiki-end,.wiki-review {display:none}
+  .wiki-layout {display:block}
+}
