@@ -72,11 +72,21 @@ test('nine source documents have the PDF and every numbered slide',()=>{
   }
 });
 
-test('메인에서 세 가지 학습 경로를 연다', () => {
-  const landing = read('index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-  const routes = [...landing.matchAll(/<a\b[^>]+href="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(routes, ['/lectures.html', '/textbook-study.html', '/lecture-exam.html']);
-  for (const route of routes) assert.ok(read(route.slice(1)).includes('<main'));
+test('메인 상단 메뉴와 학습 카드는 같은 세 가지 학습 방식을 제공한다', () => {
+  const html = read('index.html');
+  const menus = [...html.matchAll(/<details name="study-menu">([\s\S]*?)<\/details>/g)].map(match => match[1]);
+  const names = ['강의 슬라이드로 학습', '교재로 학습', '문제 풀이'];
+  assert.deepEqual(menus.map(menu => menu.match(/<summary[^>]*>(.*?)<\/summary>/)[1]), names);
+  assert.deepEqual([...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map(match => match[1]), names);
+  for (const {id} of courses) assert.ok(menus[0].includes('/lectures.html?lecture=' + id + '"'));
+  for (const id of ['1-4','5','6','7','8-9','10']) assert.ok(menus[1].includes('/textbook-study.html#' + id + '"'));
+  const hrefs = markup => [...markup.matchAll(/<a\b[^>]+href="([^"]+)"/g)].map(match => match[1]);
+  const problemRoutes = ['/lecture-practice.html', '/quiz.html?chapter=1-4', '/multi.html?chapter=1-4', '/lecture-exam.html'];
+  assert.deepEqual(hrefs(menus[2]), problemRoutes);
+  assert.deepEqual(hrefs(html.match(/<nav class="problem-links"[^>]*>([\s\S]*?)<\/nav>/)[1]), problemRoutes);
+  for (const menu of menus) {
+    for (const route of hrefs(menu)) assert.ok(fs.existsSync(path.join(root, route.split(/[?#]/)[0].slice(1))));
+  }
 });
 
 test('강의 목록과 교재 목록은 공통 화면과 탭을 사용하고 예전 빈칸 주소도 연결한다',()=>{
