@@ -5,6 +5,11 @@
   html[data-theme] body[class*="campus-"]{background:var(--campus-bg);color:var(--campus-ink)}
   .campus-logo-art{display:grid;width:210px;height:70px;flex:none}
   .campus-logo-art .campus-brand-logo{grid-area:1/1;display:block;width:100%;height:100%;object-fit:contain}
+  /* Screen blending drops the blackened JPEG background and keeps the white logo. */
+  :where(.chapter-bar, .site-header, .info-header, .campus-textbook > header, .campus-utility-header) .campus-brand-logo:not(.campus-logo-dark) {
+    filter: grayscale(1) brightness(.8) contrast(1.68);
+    mix-blend-mode: screen;
+  }
   .campus-logo-art .campus-logo-dark{opacity:0}
   [data-theme=dark] .campus-logo-art .campus-brand-logo:not(.campus-logo-dark){opacity:0}
   [data-theme=dark] .campus-logo-art .campus-logo-dark{opacity:1}
