@@ -1,9 +1,14 @@
-/* These effects decorate controls without changing selection, focus or input. */
+/* Decorative surfaces never write to study inputs or change focus. */
 (() => {
   'use strict';
   const controls = 'button:not([data-theme-toggle]),.book-button,.card-actions a,.site-header nav a,.chapter-tabs a,.info-nav a,.info-header nav a,.button-link,.campus-multi .statement';
   const groups = '.tabs,.chapter-tabs,.info-nav,.campus-note .nav,.preset-list,.choices';
+  const menus = '[data-glass-group],[role=tablist],[role=menu],[role=radiogroup],[role=listbox],[role=group],nav,.header-actions,.card-actions,.statements,.question-nav,.controls';
+  const ownerSelector = menus + ',form,.chapter-card,[data-glass]';
+  const selected = '[aria-selected=true],[aria-current=page],[aria-pressed=true],.active,.chosen,.selected,.answer-selected';
+  const blocked = ':disabled,[aria-disabled=true],.selection-locked';
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  const rippleWidth = 300, rippleHeight = 84;
 
   function mark(root, selector, attribute) {
     if (root.matches(selector)) root.setAttribute(attribute, '');
@@ -19,83 +24,117 @@
   lens.className = 'campus-droplet';
   lens.setAttribute('aria-hidden', 'true');
   lens.inert = true;
-  // Keep the field neutral outside the lens. Fractional bounds work for both small tabs and full-width answers.
-  const optics = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  optics.classList.add('campus-optics');
-  optics.setAttribute('aria-hidden', 'true');
-  optics.setAttribute('focusable', 'false');
-  optics.innerHTML = `<defs>
-    <filter id="campus-droplet-optics" primitiveUnits="objectBoundingBox" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
-      <feFlood flood-color="#808000" result="neutral"/>
-      <feImage class="dome" href="/assets/droplet-field.svg" preserveAspectRatio="none" result="dome"/>
-      <feMerge result="field"><feMergeNode in="neutral"/><feMergeNode in="dome"/></feMerge>
-      <feDisplacementMap in="SourceGraphic" in2="field" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </defs>`;
-  document.body.append(optics, lens);
-  const dome = optics.querySelector('.dome');
-  const bend = optics.querySelector('feDisplacementMap');
+  document.body.append(lens);
   const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
-  let active = null, position, frame = 0, previousTime = 0, leaveTimer;
-  let pointerX, pointerY, keyboardLens = false;
+  let active, mode, position, frame = 0, lastTime = 0, leaveTimer;
+  let pointerX, pointerY, keyboard = false;
+  let menu = null, grouped = false;
+  const resize = new ResizeObserver(refreshGroup);
+
+  function refreshGroup() {
+    if (!active) return;
+    const owner = active.parentElement?.closest(ownerSelector);
+    menu = owner?.matches(menus) ? owner : null;
+    grouped = !!menu && Array.from(menu.querySelectorAll('[data-glass]')).some(other =>
+      other !== active && other.parentElement.closest(ownerSelector) === menu && other.getClientRects().length
+    );
+    schedule();
+  }
 
   function hide() {
     clearTimeout(leaveTimer);
     leaveTimer = 0;
     cancelAnimationFrame(frame);
-    frame = 0;
-    previousTime = 0;
-    active?.removeAttribute('data-droplet-target');
-    active = null;
+    frame = lastTime = 0;
+    if (active) {
+      resize.unobserve(active);
+      active.removeAttribute('data-droplet-target');
+    }
+    active = position = mode = menu = null;
     lens.classList.remove('visible');
   }
-  function leave() {
-    if (!leaveTimer) leaveTimer = setTimeout(hide, 85);
+  function inActiveMenu(node) {
+    return mode === 'glass' && menu && node?.closest?.(menus) === menu;
+  }
+  function leave(delay = 85) {
+    if (!leaveTimer) leaveTimer = setTimeout(hide, delay);
+  }
+  function schedule() {
+    if (active && !frame) frame = requestAnimationFrame(draw);
   }
 
   function draw(time) {
     frame = 0;
     if (!active) return;
-    const bounds = active.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return hide();
-    const width = Math.min(100, Math.max(1, bounds.width - 4));
-    const height = Math.min(44, Math.max(1, bounds.height - 4));
-    const cx = bounds.left + bounds.width / 2, cy = bounds.top + bounds.height / 2;
-    // Compact tabs cradle the whole label. On a large answer card the lens follows the pointer.
-    const targetX = pointerX ?? cx, targetY = pointerY ?? cy;
-    const goal = {
-      x: clamp(targetX, bounds.left + width / 2 + 1, bounds.right - width / 2 - 1),
-      y: clamp(targetY, bounds.top + height / 2 + 1, bounds.bottom - height / 2 - 1),
-      width, height
-    };
-    if (!position || Math.hypot(goal.x - position.x, goal.y - position.y) > 260) position = {...goal};
-    const dt = previousTime ? clamp(time - previousTime, 1, 40) : 16;
-    previousTime = time;
-    const follow = 1 - Math.exp(-dt / 49);
-    const dx = goal.x - position.x, dy = goal.y - position.y;
-    for (const k of ['x','y','width','height']) position[k] += (goal[k] - position[k]) * follow;
-    const stretchX = Math.min(15, Math.abs(dx) * .22), stretchY = Math.min(10, Math.abs(dy) * .20);
-    const w = position.width + stretchX - stretchY * .35;
-    const h = position.height + stretchY - stretchX * .25;
-    const x = position.x - w / 2, y = position.y - h / 2;
+    const rect = active.getBoundingClientRect();
+    const {left, top, width, height} = rect;
+    if (!width || !height || !active.isConnected || active.matches(blocked)) return hide();
+    const u = keyboard ? .5 : clamp((pointerX - left) / width, 0, 1);
+    const v = keyboard ? .5 : clamp((pointerY - top) / height, 0, 1);
+    const compactChoice = grouped && !active.matches('.chapter-card') && width < rippleWidth && height < rippleHeight;
+    const nextMode = compactChoice ? 'glass' : 'ripple';
+    if (mode !== nextMode) {
+      mode = nextMode;
+      if (mode === 'ripple') {
+        active.style.setProperty('--water-x', (u * width) + 'px');
+        active.style.setProperty('--water-y', (v * height) + 'px');
+        position = null;
+        lens.classList.remove('visible');
+      } else {
+        const style = getComputedStyle(active);
+        lens.style.borderRadius = style.getPropertyValue('--curve-radius') || style.borderRadius;
+        lens.style.cornerShape = style.cornerShape || 'squircle';
+        lens.classList.add('visible');
+      }
+      active.setAttribute('data-droplet-target', mode);
+    }
+    if (mode === 'ripple') return;
+
+    // Geometry follows the whole control. Pointer travel changes the light across it.
+    const goal = {x:left + width / 2, y:top + height / 2, w:width, h:height, u, v};
+    if (!position) {
+      position = {...goal, u:.35, v:.25};
+      const start = menu.querySelector('[data-glass]:is(' + selected + ')');
+      if (start && start !== active && start.parentElement.closest(ownerSelector) === menu) {
+        const from = start.getBoundingClientRect();
+        if (from.width > 0 && from.width < rippleWidth && from.height > 0 && from.height < rippleHeight) {
+          Object.assign(position, {x:from.left + from.width / 2, y:from.top + from.height / 2, w:from.width, h:from.height});
+        }
+      }
+    }
+    const dt = lastTime ? clamp(time - lastTime, 1, 48) : 16;
+    lastTime = time;
+    let moving = false;
+    for (const key of Object.keys(goal)) {
+      const light = key === 'u' || key === 'v';
+      const delta = goal[key] - position[key];
+      if (Math.abs(delta) > (light ? .002 : .08)) {
+        position[key] += delta * (1 - Math.exp(-dt / (light ? 86 : 45)));
+        moving = true;
+      } else position[key] = goal[key];
+    }
+    // A little elongation while crossing the gap, with no scaling of glyphs.
+    const stretchX = Math.min(9, Math.abs(goal.x - position.x) * .15);
+    const stretchY = Math.min(6, Math.abs(goal.y - position.y) * .12);
+    const w = position.w + stretchX, h = position.h + stretchY;
     lens.style.width = w + 'px';
     lens.style.height = h + 'px';
-    lens.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-    dome.setAttribute('x', (x - bounds.left) / bounds.width);
-    dome.setAttribute('y', (y - bounds.top) / bounds.height);
-    dome.setAttribute('width', w / bounds.width);
-    dome.setAttribute('height', h / bounds.height);
-    bend.setAttribute('scale', 5 / Math.max(bounds.width, bounds.height));
-    if (Math.max(Math.abs(dx), Math.abs(dy), Math.abs(w-width), Math.abs(h-height)) > .12) {
-      frame = requestAnimationFrame(draw);
-    } else {
-      previousTime = 0;
-    }
+    lens.style.transform = 'translate3d(' + (position.x - w / 2) + 'px,' + (position.y - h / 2) + 'px,0)';
+    lens.style.setProperty('--light-x', (12 + 47 * position.u) + '%');
+    lens.style.setProperty('--light-y', (-60 + 28 * position.v) + '%');
+    lens.style.setProperty('--return-x', (85 - 34 * position.u) + '%');
+    if (moving) schedule();
+    else lastTime = 0;
   }
 
-  function aim(event, keyboard = false) {
+  function aim(event, fromKeyboard = false) {
     const target = event.target.closest?.('[data-glass]');
-    if (reduced.matches || !target || target.matches(':disabled,[aria-disabled=true],.selection-locked') ||
+    if (!target && !fromKeyboard && inActiveMenu(event.target)) {
+      clearTimeout(leaveTimer);
+      leaveTimer = 0;
+      return;
+    }
+    if (reduced.matches || !target || target.matches(blocked) ||
         (target.matches('.statement') && event.target.closest('a'))) {
       if (active) leave();
       return;
@@ -103,34 +142,49 @@
     clearTimeout(leaveTimer);
     leaveTimer = 0;
     if (active !== target) {
-      if (!active) position = null;
-      active?.removeAttribute('data-droplet-target');
+      if (active) {
+        active.removeAttribute('data-droplet-target');
+        resize.unobserve(active);
+      }
+      const previousMenu = menu;
       active = target;
-      active.setAttribute('data-droplet-target', '');
-      lens.classList.add('visible');
+      mode = null;
+      refreshGroup();
+      if (menu !== previousMenu) position = null;
+      resize.observe(target);
     }
-    keyboardLens = keyboard;
-    pointerX = keyboard ? null : event.clientX;
-    pointerY = keyboard ? null : event.clientY;
-    if (!frame) frame = requestAnimationFrame(draw);
+    keyboard = fromKeyboard;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    schedule();
   }
   document.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') aim(e); }, {passive:true});
   document.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') aim(e); }, {passive:true});
-  document.addEventListener('pointerout', e => { if (active && !active.contains(e.relatedTarget)) leave(); }, {passive:true});
+  document.addEventListener('pointerout', e => { if (active && !active.contains(e.relatedTarget) && !inActiveMenu(e.relatedTarget)) leave(); }, {passive:true});
   document.addEventListener('pointerdown', e => { if (e.isPrimary) aim(e); }, {passive:true});
-  document.addEventListener('pointerup', e => { if (e.pointerType === 'touch') leave(); }, {passive:true});
+  document.addEventListener('pointerup', e => { if (e.pointerType === 'touch') leave(mode === 'ripple' ? 850 : 85); }, {passive:true});
   document.addEventListener('pointercancel', hide, {passive:true});
   document.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) aim(e, true); });
-  document.addEventListener('focusout', e => { if (keyboardLens && active?.contains(e.target)) leave(); });
-  document.addEventListener('scroll', hide, {capture:true, passive:true});
-  window.addEventListener('resize', hide);
+  document.addEventListener('focusout', e => { if (keyboard && active?.contains(e.target)) leave(); });
+  function realign() {
+    if (!active) return;
+    if (!keyboard && !active.contains(document.elementFromPoint(pointerX, pointerY))) return hide();
+    schedule();
+  }
+  document.addEventListener('scroll', realign, {capture:true, passive:true});
+  window.addEventListener('resize', refreshGroup);
   window.addEventListener('blur', hide);
   window.addEventListener('pagehide', hide);
   reduced.addEventListener('change', hide);
 
   scan(document.body);
   new MutationObserver(records => {
-    for (const record of records) for (const node of record.addedNodes) scan(node);
-    if (active && (!active.isConnected || active.matches(':disabled,[aria-disabled=true],.selection-locked'))) hide();
-  }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['disabled','aria-disabled']});
+    let menuChanged = false;
+    for (const record of records) {
+      for (const node of record.addedNodes) scan(node);
+      if (menu && menu.contains(record.target) && (record.type === 'childList' || record.attributeName === 'hidden')) menuChanged = true;
+    }
+    if (active && (!active.isConnected || active.matches(blocked))) hide();
+    else if (menuChanged) refreshGroup();
+  }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['disabled','aria-disabled','class','hidden']});
 })();
