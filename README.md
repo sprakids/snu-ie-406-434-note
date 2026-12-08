@@ -37,7 +37,8 @@ node --test tests/*.test.cjs
 
 ## 파일 구성
 
-- `index.html`: 메인 화면과 키워드 노트 탐색
+- `index.html`: 강의 슬라이드 학습, 교재 학습, 전범위 실전 모의고사 선택
+- `textbook-study.html`: 교재 장별 키워드 노트와 문제 목록
 - `chapter-*.html`: 키워드 빈칸 노트
 - `quiz*`, `multi*`, `study-retry.js`: 퀴즈 데이터·채점·다시 풀기
 - `textbook.html`, `assets/`: 교재 PDF·페이지 이미지·로고·글꼴

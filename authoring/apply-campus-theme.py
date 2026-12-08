@@ -9,7 +9,7 @@ LOGO_ART = '<span class="campus-logo-art">' + LOGO + '<img class="campus-brand-l
 TOGGLE = '<button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="다크 모드" data-theme-toggle title="다크 모드로 전환"><span class="theme-label" aria-hidden="true">다크 모드</span><span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span></button>'
 for path in ROOT.glob('*.html'):
     source = path.read_text(encoding='utf-8')
-    if path.name == 'index.html':
+    if path.name in ('index.html', 'textbook-study.html'):
         classes = 'campus-home'
         logo = '<img class="campus-brand-logo" src="/assets/snu-ie-logo.jpg" width="210" height="70" alt="서울대학교 산업공학과">'
         source = source.replace('<h1>산업공학의 이해 빈칸노트</h1>', '<h1 aria-label="산업공학의 이해 학습">' + logo + '<span class="campus-brand-caption">산업공학의 이해 학습</span></h1>')
@@ -32,7 +32,7 @@ for path in ROOT.glob('*.html'):
             current.append(value)
     source = source[:match.start()] + '<body class="' + ' '.join(current) + '">' + source[match.end():]
     if 'class="campus-logo-link"' not in source and ' campus-logo-link"' not in source:
-        if path.name == 'index.html':
+        if path.name in ('index.html', 'textbook-study.html'):
             source = source.replace(LOGO, LOGO_LINK, 1)
         elif path.name in ('quiz.html', 'multi.html'):
             source = source.replace('<a class="site-name" href="/">산업공학의 이해 빈칸노트</a>', '<a class="site-name campus-logo-link" href="/" aria-label="메인 화면으로 이동">' + LOGO + '<span class="campus-brand-caption">산업공학의 이해 학습</span></a>')
@@ -48,7 +48,7 @@ for path in ROOT.glob('*.html'):
     if 'class="campus-logo-art"' not in source:
         source = source.replace(LOGO, LOGO_ART, 1)
     if 'data-theme-toggle' not in source:
-        if path.name == 'index.html':
+        if path.name == 'textbook-study.html':
             source = re.sub(r'(<a class="book-button" id="open-textbook"[^>]*>.*?</a>)', lambda m: m[1] + TOGGLE, source, count=1)
         else:
             source = source.replace('</header>', TOGGLE + '</header>', 1)

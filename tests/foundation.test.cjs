@@ -35,7 +35,7 @@ test('통합 노트의 모든 등록 정답을 채점하며 조사·어미·반�
   }
 });
 test('통합 묶음 하나로 메인·OX·교재를 연결하고 기존 장 경로 유지', () => {
-  const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const index=fs.readFileSync(path.join(root,'textbook-study.html'),'utf8');
   for (const chapter of ['1-4','7','10']) {
     assert.ok(index.includes('id="tab-'+chapter+'"'));
     assert.ok(index.includes('data-src="/chapter-'+chapter+'.html"'));

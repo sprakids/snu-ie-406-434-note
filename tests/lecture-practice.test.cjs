@@ -72,8 +72,15 @@ test('nine source documents have the PDF and every numbered slide',()=>{
   }
 });
 
+test('메인에서 세 가지 학습 경로를 연다', () => {
+  const landing = read('index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  const routes = [...landing.matchAll(/<a\b[^>]+href="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(routes, ['/lectures.html', '/textbook-study.html', '/lecture-exam.html']);
+  for (const route of routes) assert.ok(read(route.slice(1)).includes('<main'));
+});
+
 test('강의 목록과 교재 목록은 공통 화면과 탭을 사용하고 예전 빈칸 주소도 연결한다',()=>{
-  const main=read('index.html'), hub=read('lecture-practice.html');
+  const main=read('textbook-study.html'), hub=read('lecture-practice.html');
   for (const file of ['study-home.css','study-home.js','campus.css','campus-effects.css','campus-theme.css']) {
     assert.ok(main.includes('/'+file) && hub.includes('/'+file));
   }

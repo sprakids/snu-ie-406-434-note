@@ -216,15 +216,15 @@ def content(course, advanced_only=False):
 
 
 def hub(stats):
-    # Reuse the live home shell and its actual textbook card, tab and panel markup.
-    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    # Reuse the textbook study shell and its actual textbook card, tab and panel markup.
+    html = (ROOT / 'textbook-study.html').read_text(encoding='utf-8')
     html = re.sub(r'<title>.*?</title>', '<title>강의별 문제 풀기 | 산업공학의 이해 학습</title>', html, count=1)
     description = 'IE01~IE08에서 공부할 강의를 고르고 빈칸, 기본 OX, 심화 OX, 사례형 다지선다를 풀어 보세요.'
     html = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{description}">', html, count=1)
-    html = html.replace('href="/lecture-practice.html">강의별 문제</a>', 'href="/">교재 학습</a>', 1)
+    html = html.replace('href="/lecture-practice.html">강의별 문제</a>', 'href="/textbook-study.html">교재 학습</a>', 1)
     html = html.replace('>교재 열기 ↗</a><button', '>수업자료 열기 ↗</a><button', 1)
-    html = html.replace('>메인</button>', ' aria-label="강의 목록">목록</button>', 1)
-    html = html.replace('aria-label="화면 선택"', 'aria-label="강의 선택"', 1)
+    html = html.replace('>교재 목록</button>', ' aria-label="강의 목록">목록</button>', 1)
+    html = html.replace('aria-label="교재 장 선택"', 'aria-label="강의 선택"', 1)
     html = re.sub(r'<div class="intro">.*?</div>', '<div class="intro"><p class="eyebrow">산업공학의 이해 / 406.434</p>'
                   f'<h2>강의별 문제 풀기</h2><p>{description}</p></div>', html, count=1, flags=re.S)
     html = html.replace('노트의 교재 쪽수', '노트의 슬라이드 번호')
@@ -301,7 +301,7 @@ def hub(stats):
 
     replace_span('<button type="button" id="tab-1-4"', '</div>', '\n'.join(tabs)+'\n      ')
     replace_span('<noscript>', '</noscript>', '<noscript>'+' / '.join(direct))
-    replace_span('<div class="study-paths">', '<section class="shortcuts" aria-label="학습 단축키">',
+    replace_span('<div class="chapters">', '<section class="shortcuts" aria-label="학습 단축키">',
                  '<div class="shortcuts"><a class="book-link" href="/lecture-exam.html">전 범위 실전 모의고사 →</a> <span>IE01~IE08 / OX 30문항</span></div><div class="chapters">\n'+'\n'.join(cards)+'\n</div>\n        ')
     replace_span('<section id="panel-1-4"', '</main>', '\n'.join(panels)+'\n  ')
     write('lecture-practice.html',html)

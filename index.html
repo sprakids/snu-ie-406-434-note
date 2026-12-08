@@ -1,7 +1,19 @@
 <!doctype html>
 <html lang="ko">
-<head><script src="/campus-theme.js"></script><script src="/study-chapters.js"></script>
+<head>
   <meta charset="utf-8">
+  <script src="/campus-theme.js"></script>
+  <script src="/study-chapters.js"></script>
+  <script>
+    function openBookmarkedChapter() {
+      const chapter = location.hash.slice(1);
+      if (IEChapters.has(chapter) || chapter === 'textbook-chapters') {
+        location.replace('/textbook-study.html' + location.search + location.hash);
+      }
+    }
+    openBookmarkedChapter();
+    window.addEventListener('hashchange', openBookmarkedChapter);
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#19398a">
   <link rel="icon" type="image/png" href="/assets/ie-icon.png?v=gold-crest" sizes="512x512">
@@ -11,72 +23,30 @@
   <meta name="description" content="서울대학교 산업공학의 이해(406.434) 학습 사이트. 강의 해설로 개념을 익히고, 교재와 강의별 문제, 전 범위 실전 모의고사로 복습하세요.">
   <link rel="stylesheet" href="/study-home.css">
 <link rel="stylesheet" href="/site-info.css"><script defer src="/site-info.js"></script><link rel="stylesheet" href="/campus.css"><link rel="stylesheet" href="/campus-effects.css"><script defer src="/campus-effects.js"></script><script defer src="/campus-navigation.js"></script><link rel="stylesheet" href="/campus-theme.css"><script defer src="/campus-curves.js"></script></head>
-<body class="campus-home">
+<body class="campus-home campus-landing">
   <header class="chapter-bar">
     <h1 aria-label="산업공학의 이해 학습"><a class="campus-logo-link" href="/" aria-label="메인 화면으로 이동"><span class="campus-logo-art"><img class="campus-brand-logo" src="/assets/snu-ie-logo.jpg" width="210" height="70" alt="서울대학교 산업공학과"><img class="campus-brand-logo campus-logo-dark" src="/assets/snu-ie-logo-dark.png" width="210" height="70" alt="" aria-hidden="true"></span></a><span class="campus-brand-caption">산업공학의 이해 학습</span></h1>
-    <div class="header-actions">
-      <div class="tabs" role="tablist" aria-label="화면 선택">
-        <button type="button" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" tabindex="0" data-chapter="home">메인</button>
-        <button type="button" id="tab-1-4" role="tab" aria-selected="false" aria-controls="panel-1-4" tabindex="-1" data-chapter="1-4">1~4장 통합</button>
-        <button type="button" id="tab-5" role="tab" aria-selected="false" aria-controls="panel-5" tabindex="-1" data-chapter="5">5장</button>
-        <button type="button" id="tab-6" role="tab" aria-selected="false" aria-controls="panel-6" tabindex="-1" data-chapter="6">6장</button>
-        <button type="button" id="tab-7" role="tab" aria-selected="false" aria-controls="panel-7" tabindex="-1" data-chapter="7">7장</button>
-        <button type="button" id="tab-8-9" role="tab" aria-selected="false" aria-controls="panel-8-9" tabindex="-1" data-chapter="8-9">8~9장 통합</button>
-        <button type="button" id="tab-10" role="tab" aria-selected="false" aria-controls="panel-10" tabindex="-1" data-chapter="10">10장</button>
-      </div>
-      <a class="book-button" href="/lectures.html">혼자서 공부하기</a><a class="book-button" href="/lecture-practice.html">강의별 문제</a>
-      <a class="book-button" id="open-quiz" href="/quiz.html?chapter=1-4">OX 퀴즈</a>
-      <a class="book-button" id="open-multi" href="/multi.html?chapter=1-4">다지선다</a>
-      <a class="book-button" id="open-textbook" href="/textbook.html?chapter=1-4&amp;page=23" target="_blank" rel="noopener">교재 열기 ↗</a><button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="다크 모드" data-theme-toggle title="다크 모드로 전환"><span class="theme-label" aria-hidden="true">다크 모드</span><span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span></button>
-    </div>
+    <button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="다크 모드" data-theme-toggle title="다크 모드로 전환"><span class="theme-label" aria-hidden="true">다크 모드</span><span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span></button>
   </header>
-  <noscript><a href="/chapter-8-9.html">8~9장 통합 노트</a> · <a href="/chapter-1-4.html">1~4장 통합 노트</a> · <a href="/chapter-5.html">5장 노트</a> · <a href="/chapter-6.html">6장 노트</a> · <a href="/chapter-7.html">7장 노트</a> · <a href="/chapter-10.html">10장 노트</a></noscript>
-  <main>
-    <section id="panel-home" class="home-panel" role="tabpanel" aria-labelledby="tab-home">
-      <div class="home-content">
-        <div class="intro">
-          <p class="eyebrow">산업공학의 이해 / 406.434</p>
-          <h2>산업공학의 이해 학습</h2>
-          <p>강의 해설로 개념을 익히고, 교재와 강의 문제로 연습하세요.<br>전 범위 모의고사에서는 어떤 개념을 더 공부할지 확인할 수 있습니다.</p>
-        </div>
-        <div class="study-paths">
-          <section class="shortcuts">
-            <h3>혼자서 공부하기</h3>
-            <p>강의 슬라이드를 한 장씩 보며 해설과 예제를 따라가세요. 모르는 개념을 검색하고, 내 풀이를 메모로 남길 수 있습니다.</p>
-            <div class="card-actions"><a class="primary" href="/lectures.html">공부할 강의 고르기 →</a></div>
-          </section>
-          <section class="shortcuts">
-            <h3>강의별 문제 풀기</h3>
-            <p>IE01~IE08에서 한 강의를 골라 빈칸, 기본 OX, 심화 OX, 사례형 다지선다를 풀어 보세요. 해설에서 근거 슬라이드를 열 수 있습니다.</p>
-            <div class="card-actions"><a class="primary" href="/lecture-practice.html">강의별 문제 고르기 →</a><a class="secondary" href="/textbook.html?lecture=ie01&amp;page=1" target="_blank" rel="noopener">IE01 강의자료 ↗</a></div>
-          </section>
-          <section class="shortcuts">
-            <h3>전 범위 실전 모의고사</h3>
-            <p>여덟 강의에서 뽑은 OX 30문항을 풀어 보세요. 제출하면 틀린 문제를 모아 보고, 해설에서 근거 슬라이드를 확인할 수 있습니다.</p>
-            <div class="card-actions"><a class="primary" href="/lecture-exam.html">모의고사 열기 →</a></div>
-          </section>
-        </div>
-        <h3 id="textbook-chapters">교재로 복습하기</h3>
-        <p>1~10장 중 공부할 범위를 고르세요. 각 장의 키워드를 빈칸에 써 보고, OX와 다지선다로 개념을 확인할 수 있습니다.</p>
-        <div class="chapters">
-          <article class="chapter-card foundation"><p class="chapter-number">CHAPTERS 01–04 · 통합</p><h3>1~4장 통합</h3><p class="chapter-description">산업공학의 기본부터 시스템 접근, 산업시스템 분석, 경영시스템 설계까지 한 노트에서 이어서 복습합니다.</p><p class="chapter-meta">103개 학습 항목 · 343개 키워드 · 교재 23–43 / 47–58 / 65–88 / 93–127쪽</p><div class="card-actions"><a class="primary" href="#1-4" aria-label="1~4장 키워드 학습">키워드 학습 →</a><a class="secondary" href="/quiz.html?chapter=1-4" aria-label="1~4장 OX 퀴즈">OX 퀴즈 · 480문항</a><a class="secondary" href="/multi.html?chapter=1-4" aria-label="1~4장 다지선다">다지선다 · 469문항</a><a class="secondary" href="/textbook.html?chapter=1-4&amp;page=23" target="_blank" rel="noopener" aria-label="1~4장 교재 열기">교재 열기 ↗</a></div></article>
-          <article class="chapter-card"><p class="chapter-number">CHAPTER 05</p><h3>제조시스템의 설계</h3><p class="chapter-description">주문 시점에 따른 생산방식, 공정 배치와 설비입지, 공급망 관리를 복습합니다.</p><p class="chapter-meta">92개 키워드 · 교재 133–161쪽</p><div class="card-actions"><a class="primary" href="#5" aria-label="5장 키워드 학습">키워드 학습 →</a><a class="secondary" href="/quiz.html?chapter=5" aria-label="5장 OX 퀴즈">OX 퀴즈 · 90문항</a><a class="secondary" href="/multi.html?chapter=5" aria-label="5장 다지선다">다지선다 · 109문항</a><a class="secondary" href="/textbook.html?chapter=5&amp;page=133" target="_blank" rel="noopener" aria-label="5장 교재 열기">교재 열기 ↗</a></div></article>
-          <article class="chapter-card"><p class="chapter-number">CHAPTER 06</p><h3>서비스시스템의 설계</h3><p class="chapter-description">서비스의 특성과 분류, 고객 접촉도에 따른 설계, 온라인서비스와 제품-서비스 통합을 복습합니다.</p><p class="chapter-meta">74개 키워드 · 교재 165–189쪽</p><div class="card-actions"><a class="primary" href="#6" aria-label="6장 키워드 학습">키워드 학습 →</a><a class="secondary" href="/quiz.html?chapter=6" aria-label="6장 OX 퀴즈">OX 퀴즈 · 78문항</a><a class="secondary" href="/multi.html?chapter=6" aria-label="6장 다지선다">다지선다 · 91문항</a><a class="secondary" href="/textbook.html?chapter=6&amp;page=165" target="_blank" rel="noopener" aria-label="6장 교재 열기">교재 열기 ↗</a></div></article>
-          <article class="chapter-card"><p class="chapter-number">CHAPTER 07</p><h3>경제성 분석</h3><p class="chapter-description">경제성의 기본 개념부터 현금흐름과 경제성 평가까지, 교재 순서대로 복습합니다.</p><p class="chapter-meta">70개 학습 항목 · 교재 195–241쪽</p><div class="card-actions"><a class="primary" href="#7" aria-label="7장 키워드 학습">키워드 학습 →</a><a class="secondary" href="/quiz.html?chapter=7" aria-label="7장 OX 퀴즈">OX 퀴즈 · 332문항</a><a class="secondary" href="/multi.html?chapter=7" aria-label="7장 다지선다">다지선다 · 260문항</a><a class="secondary" href="/textbook.html?chapter=7&amp;page=195" target="_blank" rel="noopener" aria-label="7장 교재 열기">교재 열기 ↗</a></div></article>
-          <article class="chapter-card"><p class="chapter-number">CHAPTERS 08–09 · 통합</p><h3>8~9장 통합</h3><p class="chapter-description">선형계획·심플렉스부터 확률분포·회귀분석·시뮬레이션까지, 수리·통계 분석을 이어서 복습합니다.</p><p class="chapter-meta">102개 학습 항목 · 235개 키워드 · 교재 249–262 / 267–295쪽</p><div class="card-actions"><a class="primary" href="#8-9" aria-label="8~9장 키워드 학습">키워드 학습 →</a><a class="secondary" href="/quiz.html?chapter=8-9" aria-label="8~9장 OX 퀴즈">OX 퀴즈 · 456문항</a><a class="secondary" href="/multi.html?chapter=8-9" aria-label="8~9장 다지선다">다지선다 · 374문항</a><a class="secondary" href="/textbook.html?chapter=8-9&amp;page=249" target="_blank" rel="noopener" aria-label="8~9장 교재 열기">교재 열기 ↗</a></div></article>
-          <article class="chapter-card"><p class="chapter-number">CHAPTER 10</p><h3>인적자원관리</h3><p class="chapter-description">인간심리학·생리학부터 작업관리와 인간중심설계까지, 교재 흐름에 따라 복습합니다.</p><p class="chapter-meta">67개 학습 항목 · 교재 303–353쪽</p><div class="card-actions"><a class="primary" href="#10" aria-label="10장 키워드 학습">키워드 학습 →</a><a class="secondary" href="/quiz.html?chapter=10" aria-label="10장 OX 퀴즈">OX 퀴즈 · 358문항</a><a class="secondary" href="/multi.html?chapter=10" aria-label="10장 다지선다">다지선다 · 311문항</a><a class="secondary" href="/textbook.html?chapter=10&amp;page=303" target="_blank" rel="noopener" aria-label="10장 교재 열기">교재 열기 ↗</a></div></article>
-        </div>
-        <section class="shortcuts" aria-label="학습 단축키"><h3>빈칸 학습 단축키</h3><div class="shortcut-list"><p><kbd>Enter</kbd> 채점 후 다음 칸</p><p><kbd>Shift</kbd> + <kbd>Enter</kbd> 이전 칸</p><p><kbd>C</kbd> 정답 표시 / 숨김</p></div><p class="home-footer">C는 입력칸 밖에서 작동합니다. 문장 입력칸은 Ctrl/⌘ + Enter로 채점하고 이동합니다.</p></section>
-        <p class="home-footer">학습 기록은 이 브라우저에 자동 저장됩니다. 노트의 교재 쪽수를 누르면 해당 페이지가 열립니다.</p><div class="policy-footer"><nav aria-label="사이트 안내" data-policy-links><a href="/privacy.html" class="privacy-link">개인정보처리방침</a><a href="/terms.html">이용안내·약관</a><a href="/about.html">자료 출처·운영자</a><a href="/help.html">학습기록 관리·도움말</a></nav><p class="operator">운영 · 산업공학과 26학번 김예준 · <a href="mailto:sprakids@snu.ac.kr">sprakids@snu.ac.kr</a></p><p>개인 학습용 서비스 · 교재와 원자료의 권리는 각 권리자에게 있습니다.</p></div>
-      </div>
-    </section>
-    <section id="panel-1-4" class="chapter-panel" role="tabpanel" aria-labelledby="tab-1-4" hidden><iframe data-src="/chapter-1-4.html" title="1~4장 통합 빈칸 노트"></iframe></section>
-    <section id="panel-5" class="chapter-panel" role="tabpanel" aria-labelledby="tab-5" hidden><iframe data-src="/chapter-5.html" title="5장 제조시스템의 설계 빈칸 노트"></iframe></section>
-    <section id="panel-6" class="chapter-panel" role="tabpanel" aria-labelledby="tab-6" hidden><iframe data-src="/chapter-6.html" title="6장 서비스시스템의 설계 빈칸 노트"></iframe></section>
-    <section id="panel-7" class="chapter-panel" role="tabpanel" aria-labelledby="tab-7" hidden><iframe data-src="/chapter-7.html" title="7장 경제성 분석 빈칸 노트"></iframe></section>
-    <section id="panel-8-9" class="chapter-panel" role="tabpanel" aria-labelledby="tab-8-9" hidden><iframe data-src="/chapter-8-9.html" title="8~9장 통합 빈칸 노트"></iframe></section>
-    <section id="panel-10" class="chapter-panel" role="tabpanel" aria-labelledby="tab-10" hidden><iframe data-src="/chapter-10.html" title="10장 인적자원관리 빈칸 노트"></iframe></section>
+  <main class="home-panel">
+    <nav class="home-content study-paths" aria-label="학습 방식">
+      <a class="chapter-card button-link study-path" href="/lectures.html" aria-labelledby="path-slides">
+        <h2 id="path-slides">강의 슬라이드로 학습</h2>
+        <span>IE01~IE08 해설과 강의별 문제</span>
+        <span class="path-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-card button-link study-path" href="/textbook-study.html" aria-labelledby="path-textbook">
+        <h2 id="path-textbook">교재로 학습</h2>
+        <span>1~10장 빈칸 노트, OX, 다지선다</span>
+        <span class="path-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-card button-link study-path" href="/lecture-exam.html" aria-labelledby="path-exam">
+        <h2 id="path-exam">전범위 실전 모의고사</h2>
+        <span>여덟 강의에서 출제한 OX 30문항</span>
+        <span class="path-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
   </main>
-  <script src="/study-home.js"></script>
+  <footer class="policy-footer"><nav aria-label="사이트 안내" data-policy-links><a href="/privacy.html" class="privacy-link">개인정보처리방침</a><a href="/terms.html">이용안내·약관</a><a href="/about.html">자료 출처·운영자</a><a href="/help.html">학습기록 관리·도움말</a></nav><p class="operator">운영 · 산업공학과 26학번 김예준 · <a href="mailto:sprakids@snu.ac.kr">sprakids@snu.ac.kr</a></p><p>개인 학습용 서비스 · 교재와 원자료의 권리는 각 권리자에게 있습니다.</p></footer>
 </body>
 </html>

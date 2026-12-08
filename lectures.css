@@ -193,7 +193,9 @@ html[data-theme=dark] .lecture-page {--point:#ffac80;--second:#87d8bf}
 .wiki-page-nav a {padding:.3rem 0}
 .wiki-page-nav a[rel="next"] {margin-inline-start:auto}
 
+.lecture-page .catalog-practice {display:none}
 @media screen and (max-width:864px), screen and (hover:none) and (pointer:coarse) {
+  .lecture-page .catalog-practice {display:flex}
   .campus-home.lecture-page .chapter-bar {
     flex-wrap:nowrap;
     gap:8px;

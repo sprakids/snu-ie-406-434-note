@@ -151,7 +151,7 @@ def build(chapter, bank, reviewed):
     (ROOT / f'quiz-data-{chapter}.json').write_text(encode(ox) + '\n', encoding='utf-8')
     runpy.run_path(str(HERE / 'build-multi-bank.py'))['build'](chapter)
     multi = json.loads((ROOT / f'multi-data-{chapter}.json').read_text(encoding='utf-8'))
-    home_path = ROOT / 'index.html'
+    home_path = ROOT / 'textbook-study.html'
     home = home_path.read_text(encoding='utf-8')
     pattern = rf'(<article class="chapter-card"><p class="chapter-number">CHAPTER 0{chapter}</p>)(.*?)(</article>)'
     def counts(match):

@@ -4,7 +4,7 @@ import json
 
 ROOT = Path(__file__).resolve().parent.parent
 
-p = ROOT / 'index.html'
+p = ROOT / 'textbook-study.html'
 s = p.read_text(encoding='utf-8')
 if 'id="open-multi"' not in s:
     s = s.replace('      <a class="book-button" id="open-textbook"', '      <a class="book-button" id="open-multi" href="/multi.html?chapter=1-4">다지선다</a>\n      <a class="book-button" id="open-textbook"')

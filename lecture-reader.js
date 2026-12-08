@@ -143,6 +143,7 @@ function catalog(articles,objectives) {
   });
   root.innerHTML=`<header class="intro"><h1 class="wiki-title">혼자서 공부하기</h1>
     <p>강의를 고르거나 개념을 검색하세요. 슬라이드마다 해설을 읽고, 예제를 풀며 내 메모를 남길 수 있습니다.</p></header>
+    <div class="card-actions catalog-practice"><a class="secondary" href="/lecture-practice.html">강의별 문제</a></div>
     <form class="shortcuts wiki-search" role="search"><label for="concept-query">개념 찾기</label>
     <input type="search" id="concept-query" placeholder="현재가치, 재고, SWOT" autocomplete="off"></form>
     <div id="hits" aria-live="polite"></div><div class="chapters course-grid">${cards.join('')}</div>`;
