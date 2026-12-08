@@ -1,6 +1,36 @@
 /* Academic typography with the existing rounded, uncluttered study layout. */
 @font-face{font-family:"Gmarket Sans";src:url('/assets/fonts/gmarket-sans-bold.woff') format('woff');font-style:normal;font-weight:700;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url('/assets/fonts/noto-sans-kr.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+/* Fixed outlines keep UI text at the same weight in DOM and SVG renderers. */
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("/assets/fonts/noto-sans-kr.woff2") format("woff2");
+  font-weight: 100 349;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("/assets/fonts/noto-sans-kr-regular.woff2") format("woff2");
+  font-weight: 350 499;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("/assets/fonts/noto-sans-kr-semibold.woff2") format("woff2");
+  font-weight: 500 649;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("/assets/fonts/noto-sans-kr-bold.woff2") format("woff2");
+  font-weight: 650 799;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("/assets/fonts/noto-sans-kr.woff2") format("woff2");
+  font-weight: 800 900;
+  font-display: swap;
+}
 @font-face{font-family:Montserrat;src:url('/assets/fonts/montserrat.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 @media screen{
   :root{--campus-blue:#0f0f70;--campus-menu:#19398a;--campus-ink:#27313f;--campus-muted:#687585;--campus-line:#e1e7ee;--campus-soft:#f3f6fa}
