@@ -27,17 +27,28 @@
   const svgNS = 'http://www.w3.org/2000/svg';
   const rim = document.createElementNS(svgNS, 'svg');
   const contour = document.createElementNS(svgNS, 'path');
+  const edge = document.createElementNS(svgNS, 'path');
+  edge.setAttribute('class', 'glass-edge');
+  const face = document.createElement('div');
+  face.className = 'campus-droplet-face';
   rim.setAttribute('focusable', 'false');
-  rim.append(contour);
-  lens.append(rim);
+  rim.append(contour, edge);
+  face.append(rim);
+  lens.append(face);
   document.body.append(lens);
   const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
   let active, mode, position, frame = 0, lastTime = 0, leaveTimer;
   let pointerX, pointerY, keyboard = false;
   let menu = null, grouped = false;
+  let touchId = null, lensRadius = 0;
   let choices = [];
   const inkLayers = new Map();
   const resize = new ResizeObserver(refreshGroup);
+
+  function curve(w, h, radius) {
+    const r = Math.min(radius, w / 2, h / 2);
+    return `M${r} 0H${w-r}C${w} 0 ${w} 0 ${w} ${r}V${h-r}C${w} ${h} ${w} ${h} ${w-r} ${h}H${r}C0 ${h} 0 ${h} 0 ${h-r}V${r}C0 0 0 0 ${r} 0Z`;
+  }
 
   function refreshGroup() {
     if (!active) return;
@@ -50,7 +61,13 @@
     schedule();
   }
 
+  function releaseTouch() {
+    touchId = null;
+    active?.removeAttribute('data-campus-lift');
+  }
+
   function hide() {
+    releaseTouch();
     clearTimeout(leaveTimer);
     leaveTimer = 0;
     cancelAnimationFrame(frame);
@@ -206,8 +223,7 @@
         lens.classList.remove('visible');
       } else {
         const style = getComputedStyle(active);
-        lens.style.borderRadius = style.getPropertyValue('--curve-radius') || style.borderRadius;
-        lens.style.cornerShape = style.cornerShape || 'squircle';
+        lensRadius = parseFloat(style.getPropertyValue('--curve-radius')) || parseFloat(style.borderTopLeftRadius) || 0;
         lens.classList.add('visible');
       }
       active.setAttribute('data-droplet-target', mode);
@@ -221,7 +237,7 @@
       const start = menu.querySelector('[data-glass]:is(' + selected + ')');
       if (start && start !== active && start.parentElement.closest(ownerSelector) === menu) {
         const from = start.getBoundingClientRect();
-        if (from.width > 0 && from.width < rippleWidth && from.height > 0 && from.height < rippleHeight) {
+        if (from.width > 0 && (from.width < rippleWidth || listRow) && from.height > 0 && from.height < rippleHeight) {
           Object.assign(position, {x:from.left + from.width / 2, y:from.top + from.height / 2, w:from.width, h:from.height});
         }
       }
@@ -244,6 +260,10 @@
     const x = position.x - w / 2, y = position.y - h / 2;
     lens.style.width = w + 'px';
     lens.style.height = h + 'px';
+    // The same vector silhouette clips the highlights in WebKit and Chromium.
+    const outline = curve(w, h, lensRadius);
+    face.style.clipPath = "path('" + outline + "')";
+    edge.setAttribute('d', outline);
     lens.style.setProperty('--rim-depth', clamp(h * .18, 4, 8) + 'px');
     lens.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
     if (listRow) {
@@ -260,22 +280,24 @@
     else lastTime = 0;
   }
 
-  function aim(event, fromKeyboard = false) {
-    const target = event.target.closest?.('[data-glass]');
-    if (!target && !fromKeyboard && inActiveMenu(event.target)) {
+  function aim(event, fromKeyboard = false, hit = event.target) {
+    const target = hit?.closest?.('[data-glass]');
+    if (!target && !fromKeyboard && event.type !== 'pointerdown' && inActiveMenu(hit)) {
       clearTimeout(leaveTimer);
       leaveTimer = 0;
       return;
     }
     if (reduced.matches || !target || target.matches(blocked) ||
-        (target.matches('.statement') && event.target.closest('a'))) {
-      if (active) leave();
+        (target.matches('.statement') && hit.closest('a'))) {
+      if (event.pointerType === 'touch' && event.type === 'pointerdown') hide();
+      else if (active) leave();
       return;
     }
     clearTimeout(leaveTimer);
     leaveTimer = 0;
     if (active !== target) {
       if (active) {
+        active.removeAttribute('data-campus-lift');
         active.removeAttribute('data-droplet-target');
         resize.unobserve(active);
       }
@@ -286,26 +308,49 @@
       if (menu !== previousMenu) position = null;
       resize.observe(target);
     }
+    if (active.matches('a.study-path')) active.setAttribute('data-campus-lift', event.pointerType || 'keyboard');
     keyboard = fromKeyboard;
     pointerX = event.clientX;
     pointerY = event.clientY;
     schedule();
+    return true;
   }
-  document.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') aim(e); }, {passive:true});
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'touch') return aim(e);
+    if (touchId !== e.pointerId || !active) return;
+    // Touch implicitly captures the initial button, even over another menu item.
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    if (active.contains(hit) || inActiveMenu(hit)) aim(e, false, hit);
+    else hide();
+  }, {passive:true});
   document.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') aim(e); }, {passive:true});
-  document.addEventListener('pointerout', e => { if (active && !active.contains(e.relatedTarget) && !inActiveMenu(e.relatedTarget)) leave(); }, {passive:true});
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType !== 'touch' && active && !active.contains(e.relatedTarget) && !inActiveMenu(e.relatedTarget)) leave();
+  }, {passive:true});
   document.addEventListener('pointerdown', e => {
-    if (!e.isPrimary) return;
-    aim(e);
+    if (!e.isPrimary) { if (e.pointerType === 'touch') hide(); return; }
+    if (!aim(e)) return;
+    if (e.pointerType === 'touch') {
+      touchId = e.pointerId;
+      // Paint even if the finger lifts before the next animation frame.
+      cancelAnimationFrame(frame);
+      draw(performance.now());
+    }
     if (reduced.matches || mode !== 'ripple' || !active?.matches('a.study-path') || !active.contains(e.target)) return;
     const box = active.getBoundingClientRect();
     active.style.setProperty('--water-x', (e.clientX - box.left) / box.width * 100 + '%');
     active.style.setProperty('--water-y', (e.clientY - box.top) / box.height * 100 + '%');
-    const wave = active.getAnimations({subtree:true}).find(a => a.animationName === 'campus-water-drop');
+    const wave = active.getAnimations?.({subtree:true})?.find(a => a.animationName === 'campus-water-drop');
     if (wave) { wave.currentTime = 0; wave.play(); }
   }, {passive:true});
-  document.addEventListener('pointerup', e => { if (e.pointerType === 'touch') leave(mode === 'ripple' ? 850 : 85); }, {passive:true});
-  document.addEventListener('pointercancel', hide, {passive:true});
+  document.addEventListener('pointerup', e => {
+    if (e.pointerId !== touchId) return;
+    releaseTouch();
+    leave(mode === 'ripple' ? 850 : 420);
+  }, {passive:true});
+  document.addEventListener('pointercancel', e => {
+    if (e.pointerType !== 'touch' || e.pointerId === touchId) hide();
+  }, {passive:true});
   document.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) aim(e, true); });
   document.addEventListener('focusout', e => { if (keyboard && active?.contains(e.target)) leave(); });
   function realign() {
@@ -315,6 +360,8 @@
   }
   document.addEventListener('scroll', realign, {capture:true, passive:true});
   window.addEventListener('resize', refreshGroup);
+  window.visualViewport?.addEventListener('resize', realign, {passive:true});
+  window.visualViewport?.addEventListener('scroll', realign, {passive:true});
   window.addEventListener('blur', hide);
   window.addEventListener('pagehide', hide);
   reduced.addEventListener('change', hide);
