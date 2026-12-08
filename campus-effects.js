@@ -1,7 +1,7 @@
 /* Decorative surfaces never write to study inputs or change focus. */
 (() => {
   'use strict';
-  const controls = 'button:not([data-theme-toggle]),.book-button,.landing-menu .menu-links > a,.card-actions a,.site-header nav a,.chapter-tabs a,.info-nav a,.info-header nav a,.button-link,.campus-multi .statement';
+  const controls = 'button:not([data-theme-toggle]),.book-button,.landing-menu .menu-links > a,#wiki-toc nav a,.card-actions a,.site-header nav a,.chapter-tabs a,.info-nav a,.info-header nav a,.button-link,.campus-multi .statement';
   const groups = '.tabs,.chapter-tabs,.info-nav,.campus-note .nav,.preset-list,.choices';
   const menus = '[data-glass-group],[role=tablist],[role=menu],[role=radiogroup],[role=listbox],[role=group],nav,.landing-menu .menu-links,.header-actions,.card-actions,.statements,.question-nav,.controls';
   const ownerSelector = menus + ',form,.chapter-card,[data-glass]';
@@ -24,7 +24,6 @@
   lens.className = 'campus-droplet';
   lens.setAttribute('aria-hidden', 'true');
   lens.inert = true;
-  // Only the control's outline is projected into the glass. Its label stays in the DOM.
   const svgNS = 'http://www.w3.org/2000/svg';
   const rim = document.createElementNS(svgNS, 'svg');
   const contour = document.createElementNS(svgNS, 'path');
@@ -36,15 +35,18 @@
   let active, mode, position, frame = 0, lastTime = 0, leaveTimer;
   let pointerX, pointerY, keyboard = false;
   let menu = null, grouped = false;
+  let choices = [];
+  const inkLayers = new Map();
   const resize = new ResizeObserver(refreshGroup);
 
   function refreshGroup() {
     if (!active) return;
     const owner = active.parentElement?.closest(ownerSelector);
     menu = owner?.matches(menus) ? owner : null;
-    grouped = !!menu && Array.from(menu.querySelectorAll('[data-glass]')).some(other =>
-      other !== active && other.parentElement.closest(ownerSelector) === menu && other.getClientRects().length
-    );
+    choices = menu ? Array.from(menu.querySelectorAll('[data-glass]')).filter(item =>
+      item.parentElement.closest(ownerSelector) === menu && item.getClientRects().length
+    ) : [];
+    grouped = choices.length > 1;
     schedule();
   }
 
@@ -58,6 +60,8 @@
       active.removeAttribute('data-droplet-target');
     }
     active = position = mode = menu = null;
+    choices = [];
+    clearInk();
     lens.classList.remove('visible');
   }
   function inActiveMenu(node) {
@@ -68,6 +72,100 @@
   }
   function schedule() {
     if (active && !frame) frame = requestAnimationFrame(draw);
+  }
+
+  const graphemes = typeof Intl.Segmenter === 'function' && new Intl.Segmenter('ko', {granularity:'grapheme'});
+
+  function clearInk(item) {
+    for (const [control, layer] of inkLayers) {
+      if (item && control !== item) continue;
+      control.removeAttribute('data-refracted-ink');
+      layer.host.remove();
+      inkLayers.delete(control);
+    }
+  }
+
+  // Measure the original line breaks before painting vector glyphs over the same text.
+  // A hidden-from-AT shadow tree keeps the link's accessible name and textContent intact.
+  function makeInk(control, rect) {
+    const walker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+    const host = document.createElement('span');
+    host.className = 'campus-glass-ink';
+    host.setAttribute('aria-hidden', 'true');
+    host.inert = true;
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('width', '100%');
+    svg.setAttribute('height', '100%');
+    svg.style.overflow = 'visible';
+    const shadow = host.attachShadow({mode:'closed'});
+    control.append(host);
+    const origin = host.getBoundingClientRect();
+    const controlColor = getComputedStyle(control).color;
+    const range = document.createRange(), runs = [], glyphs = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode, parent = node.parentElement;
+      if (!node.data.trim() || parent.closest('svg, textarea, select, script, style')) continue;
+      const style = getComputedStyle(parent);
+      if (style.visibility !== 'visible') continue;
+      const group = document.createElementNS(svgNS, 'g');
+      for (const key of ['fontFamily','fontWeight','fontSize','fontStyle','fontVariationSettings']) group.style[key] = style[key];
+      // Resolve currentColor from the source, including selected and dark-theme states.
+      group.style.fill = parent === control || style.color === controlColor ? 'currentColor' : style.color;
+      svg.append(group);
+      const run = [];
+      for (const {index, segment} of graphemes.segment(node.data)) {
+        if (!segment.trim()) continue;
+        range.setStart(node, index);
+        range.setEnd(node, index + segment.length);
+        const box = range.getBoundingClientRect();
+        if (!box.width || !box.height) continue;
+        const text = document.createElementNS(svgNS, 'text');
+        text.textContent = segment;
+        group.append(text);
+        run.push({text, left:box.left-origin.left, baseline:box.top-origin.top,
+          cx:box.left-origin.left+box.width/2, cy:box.top-origin.top+box.height/2});
+      }
+      if (run.length) runs.push(run);
+    }
+    shadow.append(svg);
+    for (const run of runs) {
+      const ascent = -run[0].text.getExtentOfChar(0).y;
+      for (const glyph of run) { glyph.baseline += ascent; glyphs.push(glyph); }
+    }
+    const layer = {host, glyphs, width:rect.width, height:rect.height, ox:origin.left-rect.left, oy:origin.top-rect.top};
+    inkLayers.set(control, layer);
+    if (glyphs.length) control.setAttribute('data-refracted-ink', '');
+    return layer;
+  }
+
+  function refractInk(x, y, w, h, u, v) {
+    if (!graphemes) return;
+    const covered = new Map();
+    for (const control of choices) {
+      const box = control.getBoundingClientRect();
+      if (box.height < rippleHeight && box.left < x+w && box.right > x && box.top < y+h && box.bottom > y &&
+          !control.matches(blocked + ',.chapter-card')) covered.set(control, box);
+    }
+    for (const control of inkLayers.keys()) if (!covered.has(control)) clearInk(control);
+    // A smooth dome with zero displacement and slope at its boundary. Its local
+    // derivative bends and stretches each glyph outline directly at display resolution.
+    for (const [control, box] of covered) {
+      let layer = inkLayers.get(control);
+      if (layer && (layer.width !== box.width || layer.height !== box.height)) { clearInk(control); layer = null; }
+      layer ||= makeInk(control, box);
+      for (const g of layer.glyphs) {
+        const nx = (box.left + layer.ox + g.cx - x) * 2/w - 1;
+        const ny = (box.top + layer.oy + g.cy - y) * 2/h - 1;
+        const ax = Math.max(0, 1-nx*nx), ay = Math.max(0, 1-ny*ny);
+        const dome = ax*ax*ay*ay;
+        const dx = 3.4*nx + 2.6*(u-.5), dy = 3.4*ny - 2.2 + 2*(v-.5);
+        const slopeX = -8*nx*ax*ay*ay/w, slopeY = -8*ny*ay*ax*ax/h;
+        const a = 1 + (6.8/w)*dome + dx*slopeX, b = dy*slopeX;
+        const c = dx*slopeY, d = 1 + (6.8/h)*dome + dy*slopeY;
+        const lx = g.left-g.cx, ly = g.baseline-g.cy;
+        g.text.setAttribute('transform', `matrix(${a} ${b} ${c} ${d} ${g.cx+dx*dome+a*lx+c*ly} ${g.cy+dy*dome+b*lx+d*ly})`);
+      }
+    }
   }
 
   function refractOutline(rect, x, y, w, h, u, v) {
@@ -95,7 +193,7 @@
     if (!width || !height || !active.isConnected || active.matches(blocked)) return hide();
     const u = keyboard ? .5 : clamp((pointerX - left) / width, 0, 1);
     const v = keyboard ? .5 : clamp((pointerY - top) / height, 0, 1);
-    const listRow = menu?.matches('.landing-menu .menu-links');
+    const listRow = menu?.matches('.landing-menu .menu-links, #wiki-toc nav');
     const compactChoice = grouped && !active.matches('.chapter-card') && height < rippleHeight && (width < rippleWidth || listRow);
     const nextMode = compactChoice ? 'glass' : 'ripple';
     if (mode !== nextMode) {
@@ -104,6 +202,7 @@
         active.style.setProperty('--water-x', (u * width) + 'px');
         active.style.setProperty('--water-y', (v * height) + 'px');
         position = null;
+        clearInk();
         lens.classList.remove('visible');
       } else {
         const style = getComputedStyle(active);
@@ -138,7 +237,7 @@
         moving = true;
       } else position[key] = goal[key];
     }
-    // A little elongation while crossing the gap, with no scaling of glyphs.
+    // The glass stretches briefly while crossing the gap.
     const stretchX = Math.min(9, Math.abs(goal.x - position.x) * .15);
     const stretchY = Math.min(6, Math.abs(goal.y - position.y) * .12);
     const w = position.w + stretchX, h = position.h + stretchY;
@@ -149,9 +248,11 @@
     lens.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
     if (listRow) {
       const panel = menu.getBoundingClientRect();
-      lens.style.clipPath = `inset(${Math.max(0, panel.top - y)}px 0 ${Math.max(0, y + h - panel.bottom)}px 0)`;
+      const rail = menu.closest('.wiki-rail')?.getBoundingClientRect() || panel;
+      lens.style.clipPath = `inset(${Math.max(0, Math.max(panel.top, rail.top) - y)}px 0 ${Math.max(0, y + h - Math.min(panel.bottom, rail.bottom))}px 0)`;
     } else lens.style.clipPath = '';
     refractOutline(rect, x, y, w, h, position.u, position.v);
+    refractInk(x, y, w, h, position.u, position.v);
     lens.style.setProperty('--light-x', (12 + 47 * position.u) + '%');
     lens.style.setProperty('--light-y', (-60 + 28 * position.v) + '%');
     lens.style.setProperty('--return-x', (85 - 34 * position.u) + '%');
@@ -193,7 +294,16 @@
   document.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') aim(e); }, {passive:true});
   document.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') aim(e); }, {passive:true});
   document.addEventListener('pointerout', e => { if (active && !active.contains(e.relatedTarget) && !inActiveMenu(e.relatedTarget)) leave(); }, {passive:true});
-  document.addEventListener('pointerdown', e => { if (e.isPrimary) aim(e); }, {passive:true});
+  document.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) return;
+    aim(e);
+    if (reduced.matches || mode !== 'ripple' || !active?.matches('a.study-path') || !active.contains(e.target)) return;
+    const box = active.getBoundingClientRect();
+    active.style.setProperty('--water-x', (e.clientX - box.left) / box.width * 100 + '%');
+    active.style.setProperty('--water-y', (e.clientY - box.top) / box.height * 100 + '%');
+    const wave = active.getAnimations({subtree:true}).find(a => a.animationName === 'campus-water-drop');
+    if (wave) { wave.currentTime = 0; wave.play(); }
+  }, {passive:true});
   document.addEventListener('pointerup', e => { if (e.pointerType === 'touch') leave(mode === 'ripple' ? 850 : 85); }, {passive:true});
   document.addEventListener('pointercancel', hide, {passive:true});
   document.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) aim(e, true); });
@@ -208,15 +318,20 @@
   window.addEventListener('blur', hide);
   window.addEventListener('pagehide', hide);
   reduced.addEventListener('change', hide);
+  document.fonts?.addEventListener('loadingdone', () => { clearInk(); schedule(); });
+  new MutationObserver(() => { clearInk(); schedule(); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
   scan(document.body);
   new MutationObserver(records => {
     let menuChanged = false;
     for (const record of records) {
+      if (record.type === 'childList' && [...record.addedNodes, ...record.removedNodes].every(n => n.classList?.contains('campus-glass-ink'))) continue;
+      const changed = record.target.parentElement?.closest('[data-refracted-ink]') || record.target.closest?.('[data-refracted-ink]');
+      if (changed && inkLayers.has(changed)) { clearInk(changed); schedule(); }
       for (const node of record.addedNodes) scan(node);
       if (menu && menu.contains(record.target) && (record.type === 'childList' || record.attributeName === 'hidden')) menuChanged = true;
     }
     if (active && (!active.isConnected || active.matches(blocked))) hide();
     else if (menuChanged) refreshGroup();
-  }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['disabled','aria-disabled','class','hidden']});
+  }).observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['disabled','aria-disabled','aria-current','aria-pressed','aria-selected','class','hidden','open']});
 })();

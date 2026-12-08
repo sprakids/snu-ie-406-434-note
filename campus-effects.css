@@ -21,7 +21,23 @@
     background: linear-gradient(155deg, rgb(255 255 255 / .18), rgb(255 255 255 / .06)) !important;
   }
 
-  /* The curved reflections are drawn at display resolution. Text stays on its own surface. */
+  html[data-theme] body.lecture-page #wiki-toc nav a[data-glass] {
+    --curve-radius: 7px;
+    background-image: none !important;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #wiki-toc nav a[data-droplet-target=glass] { text-decoration: none; }
+  .campus-glass-ink {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  [data-refracted-ink] { -webkit-text-fill-color: transparent; }
+  /* The rim and the glyphs are painted separately at display resolution. */
   .campus-droplet {
     --light-x: 30%;
     --light-y: -50%;
@@ -91,8 +107,23 @@
     45% { opacity: .5; transform: translate(-50%,-50%) scale(.85,.65); border-radius: 55% 45% 48% 52%; }
     100% { opacity: 0; transform: translate(-50%,-50%) scale(1.9,1.5); border-radius: 50%; }
   }
+  .campus-landing a.study-path[data-droplet-target=ripple]::after {
+    width: 215px;
+    height: 215px;
+    border: 2px solid rgb(72 123 188 / .55);
+    background: radial-gradient(circle, transparent 29%, rgb(91 151 215 / .13) 47%, rgb(87 144 212 / .32) 59%, rgb(255 255 255 / .55) 65%, transparent 72%);
+  }
+  html[data-theme=dark] body.campus-landing a.study-path[data-droplet-target=ripple]::after {
+    border-color: rgb(241 202 110 / .68);
+    background: radial-gradient(circle, transparent 29%, rgb(235 192 87 / .14) 47%, rgb(240 199 100 / .35) 59%, rgb(255 235 174 / .48) 65%, transparent 72%);
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .campus-landing a.study-path:hover { transform: translateY(-2px) scale(1.018); }
+    .campus-landing a.study-path:active { transform: scale(.995); }
+  }
   @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-    .campus-droplet, [data-droplet-target=ripple]::after { display: none; }
+    .campus-droplet, .campus-glass-ink, [data-droplet-target=ripple]::after { display: none; }
+    [data-refracted-ink] { -webkit-text-fill-color: currentColor; }
   }
 }
-@media print { .campus-droplet, [data-droplet-target=ripple]::after { display: none; } }
+@media print { .campus-droplet, .campus-glass-ink, [data-droplet-target=ripple]::after { display: none; } }
