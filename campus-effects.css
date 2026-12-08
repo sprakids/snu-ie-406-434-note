@@ -7,13 +7,27 @@
   body[class*="campus-"] [data-glass-group]>[data-glass]{color:var(--glass-item-color);background-color:transparent;background-image:none!important;border-color:transparent;border-radius:12px;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
   body[class*="campus-"] [data-glass-group]>[data-glass]:is([aria-selected=true],[aria-current=page],.active,.chosen,.selected){color:var(--glass-selected-color);font-weight:700;background-color:var(--glass-selected-fill);background-image:linear-gradient(155deg,var(--glass-selected-sheen),rgba(255,255,255,.035) 60%,rgba(132,166,218,.06))!important;border-color:var(--glass-selected-border);-webkit-backdrop-filter:blur(12px) saturate(145%);backdrop-filter:blur(12px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(136,162,205,.13),0 3px 8px rgba(22,48,92,.1)}
   @media(max-width:450px){body.campus-home .tabs[data-glass-group]{padding:3px 5px;gap:2px}body.campus-home .tabs[data-glass-group]>:is(button,a:where(.wiki-tab)){font-size:11px;padding:6px 4px}}
+  html[data-theme] body.campus-landing .landing-menu :is(summary.book-button, .menu-links > a) {
+    --curve-line: transparent;
+    border-color: transparent;
+    background: transparent !important;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-theme] body.campus-landing .landing-menu details[open] > summary.book-button {
+    --curve-line: var(--campus-focus, #c0d3ff);
+    border-color: var(--curve-line);
+    background: linear-gradient(155deg, rgb(255 255 255 / .18), rgb(255 255 255 / .06)) !important;
+  }
+
   /* The curved reflections are drawn at display resolution. Text stays on its own surface. */
   .campus-droplet {
     --light-x: 30%;
     --light-y: -50%;
     --return-x: 65%;
     --glint: 255 255 255;
-    --rim: 106 166 188;
+    --rim: 65 114 167;
     position: fixed;
     z-index: 9999;
     inset: 0 auto auto 0;
@@ -23,24 +37,43 @@
     pointer-events: none;
     border-radius: 24px;
     corner-shape: squircle;
+    overflow: hidden;
+    --edge: #000, #000 48%, transparent;
+    --rim-mask:
+      linear-gradient(to bottom, var(--edge)) top / 100% var(--rim-depth) no-repeat,
+      linear-gradient(to top, var(--edge)) bottom / 100% var(--rim-depth) no-repeat,
+      linear-gradient(to right, var(--edge)) left / var(--rim-depth) 100% no-repeat,
+      linear-gradient(to left, var(--edge)) right / var(--rim-depth) 100% no-repeat;
+    -webkit-mask: var(--rim-mask);
+    mask: var(--rim-mask);
     opacity: 0;
     visibility: hidden;
     background:
       radial-gradient(ellipse 76% 112% at var(--light-x) var(--light-y),
-        rgb(var(--glint) / .48), rgb(var(--glint) / .18) 46%, rgb(var(--glint) / .25) 54%, transparent 72%),
+        rgb(var(--glint) / .58), rgb(var(--glint) / .15) 43%, rgb(var(--glint) / .55) 54%, transparent 74%),
       radial-gradient(ellipse 85% 80% at var(--return-x) 125%,
-        transparent 35%, rgb(var(--rim) / .10) 56%, rgb(var(--glint) / .22) 67%, transparent 87%),
-      linear-gradient(160deg, rgb(var(--rim) / .09), transparent 42% 66%, rgb(var(--rim) / .12));
+        transparent 31%, rgb(var(--rim) / .31) 53%, rgb(var(--glint) / .48) 67%, transparent 87%),
+      linear-gradient(160deg, rgb(var(--rim) / .18), transparent 42% 66%, rgb(var(--rim) / .22));
     box-shadow:
       inset 0 1px 1px rgb(var(--glint) / .86),
       inset 1px 0 2px rgb(var(--glint) / .46),
-      inset -1px -1px 2px rgb(var(--rim) / .38),
+      inset -1px -1px 2px rgb(var(--rim) / .55),
       inset 0 -2.5px 3px rgb(var(--glint) / .42),
       0 3px 7px -3px rgb(25 40 67 / .22);
     transition: opacity 150ms ease-out, visibility 0s 150ms;
   }
+  .campus-droplet svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgb(var(--rim) / .58);
+    stroke-width: 1.25px;
+    filter: drop-shadow(0 1px .65px rgb(var(--glint) / .85));
+  }
   .campus-droplet.visible { opacity: 1; visibility: visible; transition-delay: 0s; }
-  [data-theme=dark] .campus-droplet { --glint: 255 243 212; --rim: 195 163 90; }
+  [data-theme=dark] .campus-droplet { --glint: 255 243 212; --rim: 205 170 87; }
 
   /* This wave starts at the entry point once and stays within a large card's outline. */
   [data-droplet-target=ripple]::after {

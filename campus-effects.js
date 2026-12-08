@@ -1,11 +1,11 @@
 /* Decorative surfaces never write to study inputs or change focus. */
 (() => {
   'use strict';
-  const controls = 'button:not([data-theme-toggle]),.book-button,.card-actions a,.site-header nav a,.chapter-tabs a,.info-nav a,.info-header nav a,.button-link,.campus-multi .statement';
+  const controls = 'button:not([data-theme-toggle]),.book-button,.landing-menu .menu-links > a,.card-actions a,.site-header nav a,.chapter-tabs a,.info-nav a,.info-header nav a,.button-link,.campus-multi .statement';
   const groups = '.tabs,.chapter-tabs,.info-nav,.campus-note .nav,.preset-list,.choices';
-  const menus = '[data-glass-group],[role=tablist],[role=menu],[role=radiogroup],[role=listbox],[role=group],nav,.header-actions,.card-actions,.statements,.question-nav,.controls';
+  const menus = '[data-glass-group],[role=tablist],[role=menu],[role=radiogroup],[role=listbox],[role=group],nav,.landing-menu .menu-links,.header-actions,.card-actions,.statements,.question-nav,.controls';
   const ownerSelector = menus + ',form,.chapter-card,[data-glass]';
-  const selected = '[aria-selected=true],[aria-current=page],[aria-pressed=true],.active,.chosen,.selected,.answer-selected';
+  const selected = '[aria-selected=true],[aria-current=page],[aria-pressed=true],details[open] > summary,.active,.chosen,.selected,.answer-selected';
   const blocked = ':disabled,[aria-disabled=true],.selection-locked';
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   const rippleWidth = 300, rippleHeight = 84;
@@ -24,6 +24,13 @@
   lens.className = 'campus-droplet';
   lens.setAttribute('aria-hidden', 'true');
   lens.inert = true;
+  // Only the control's outline is projected into the glass. Its label stays in the DOM.
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const rim = document.createElementNS(svgNS, 'svg');
+  const contour = document.createElementNS(svgNS, 'path');
+  rim.setAttribute('focusable', 'false');
+  rim.append(contour);
+  lens.append(rim);
   document.body.append(lens);
   const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
   let active, mode, position, frame = 0, lastTime = 0, leaveTimer;
@@ -63,6 +70,23 @@
     if (active && !frame) frame = requestAnimationFrame(draw);
   }
 
+  function refractOutline(rect, x, y, w, h, u, v) {
+    // Bend the actual four edges inward. The apex follows the light as the lens slides.
+    const left = rect.left - x, top = rect.top - y;
+    const right = left + rect.width, bottom = top + rect.height;
+    const radius = Math.min(rect.width, rect.height) * .22;
+    const cx = clamp(w * (.24 + .52 * u), left + radius, right - radius);
+    const cy = clamp(h * (.26 + .48 * v), top + radius, bottom - radius);
+    const bendX = Math.min(15, w * .21), bendY = Math.min(13, h * .30);
+    contour.setAttribute('d', [
+      `M ${left + radius} ${top} Q ${cx} ${top + bendY} ${right - radius} ${top}`,
+      `Q ${right} ${top} ${right} ${top + radius} Q ${right - bendX} ${cy} ${right} ${bottom - radius}`,
+      `Q ${right} ${bottom} ${right - radius} ${bottom} Q ${cx} ${bottom - bendY} ${left + radius} ${bottom}`,
+      `Q ${left} ${bottom} ${left} ${bottom - radius} Q ${left + bendX} ${cy} ${left} ${top + radius}`,
+      `Q ${left} ${top} ${left + radius} ${top} Z`
+    ].join(' '));
+  }
+
   function draw(time) {
     frame = 0;
     if (!active) return;
@@ -71,7 +95,8 @@
     if (!width || !height || !active.isConnected || active.matches(blocked)) return hide();
     const u = keyboard ? .5 : clamp((pointerX - left) / width, 0, 1);
     const v = keyboard ? .5 : clamp((pointerY - top) / height, 0, 1);
-    const compactChoice = grouped && !active.matches('.chapter-card') && width < rippleWidth && height < rippleHeight;
+    const listRow = menu?.matches('.landing-menu .menu-links');
+    const compactChoice = grouped && !active.matches('.chapter-card') && height < rippleHeight && (width < rippleWidth || listRow);
     const nextMode = compactChoice ? 'glass' : 'ripple';
     if (mode !== nextMode) {
       mode = nextMode;
@@ -117,9 +142,16 @@
     const stretchX = Math.min(9, Math.abs(goal.x - position.x) * .15);
     const stretchY = Math.min(6, Math.abs(goal.y - position.y) * .12);
     const w = position.w + stretchX, h = position.h + stretchY;
+    const x = position.x - w / 2, y = position.y - h / 2;
     lens.style.width = w + 'px';
     lens.style.height = h + 'px';
-    lens.style.transform = 'translate3d(' + (position.x - w / 2) + 'px,' + (position.y - h / 2) + 'px,0)';
+    lens.style.setProperty('--rim-depth', clamp(h * .18, 4, 8) + 'px');
+    lens.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    if (listRow) {
+      const panel = menu.getBoundingClientRect();
+      lens.style.clipPath = `inset(${Math.max(0, panel.top - y)}px 0 ${Math.max(0, y + h - panel.bottom)}px 0)`;
+    } else lens.style.clipPath = '';
+    refractOutline(rect, x, y, w, h, position.u, position.v);
     lens.style.setProperty('--light-x', (12 + 47 * position.u) + '%');
     lens.style.setProperty('--light-y', (-60 + 28 * position.v) + '%');
     lens.style.setProperty('--return-x', (85 - 34 * position.u) + '%');
